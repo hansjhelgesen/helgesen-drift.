@@ -1,7 +1,1 @@
-Helgesen Drift Web v0.2 – TESTVERSJON
-
-Åpne index.html i Safari for å se grensesnittet. For full PWA/offline-støtte må appen kjøres på localhost eller publiseres på HTTPS.
-
-Nytt i 0.2: Pause/fortsett, Bytt kunde (lagrer forrige kunde), prosjektregister, produktregister, kundenummer, sikkerhetskopi med nye data.
-
-VIKTIG: Ingen automatisk GPS-sporing med låst iPhone. Dette er ikke en produksjonsklar app. All lagring er lokal i nettleseren og kan gå tapt ved sletting av nettstedsdata. Eksporter JSON-sikkerhetskopier regelmessig. Ikke importer data fra Swift-appen direkte.
+Helgesen Drift Web 0.3\nOppdatering: Prosjektvalg og produktvalg i arbeidsklokka, prosjektbeskrivelse i prosjektregisteret.\nTa sikkerhetskopi på iPhone og Mac før oppdatering. Last opp alle filene til samme GitHub-repository, erstatt eksisterende filer. Data lagres lokalt per enhet.\n
