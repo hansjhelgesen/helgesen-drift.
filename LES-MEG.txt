@@ -1,1 +1,39 @@
-Helgesen Drift Web 0.3\nOppdatering: Prosjektvalg og produktvalg i arbeidsklokka, prosjektbeskrivelse i prosjektregisteret.\nTa sikkerhetskopi på iPhone og Mac før oppdatering. Last opp alle filene til samme GitHub-repository, erstatt eksisterende filer. Data lagres lokalt per enhet.\n
+Helgesen Drift Web 0.4 – SYNKRONISERING, TESTUTKAST 4
+
+IKKE PUBLISER PÅ GITHUB ENNÅ. Testversjon – ingen test på faktiske Mac-/iPhone-enheter er utført.
+
+Inneholder redigering av kunder, timer, prosjekter, produkter og kjørebok, prosjekter uten kunde, grønn dialog, kundebytte med liste og Firebase Email/Password + Firestore-synk.
+
+Sikkerhet:
+- Behold begge JSON-sikkerhetskopiene fra 0.3.
+- Bruk samme Firebase-konto på begge enheter.
+- Firestore-regler må begrense /users/{uid}/... til innlogget uid.
+- Appen laster ned serverdata før første opplasting. Lokale poster med samme ID og ulikt innhold kopieres med ny ID for å unngå overskriving. Dette kan gi dubletter som må kontrolleres.
+- Aktiv klokke synkroniseres IKKE.
+- Synkronisering krever Firebase web-konfigurasjon på hver enhet, internett og innlogging.
+- Import av JSON-sikkerhetskopi erstatter lokal data og bør IKKE brukes mens synkronisering er på.
+
+Kjent begrensning: Synkronisering er ennå ikke ende-til-ende-testet, spesielt ikke samtidig redigering på to enheter, offline-konflikter eller Safari PWA. Ikke bruk med viktige produksjonsdata før slike tester er gjennomført.
+
+TEST 5: Gjenoppretting sperres også etter utlogging dersom enheten har vært synkronisert, for å unngå uventet sletting av skydata. Korrigert omdøping av prosjekter uten kundetilknytning. Bedre status ved ventende endringer.
+
+TEST 6: Første synkronisering håndterer også kollisjoner der den lokale posten allerede ligger i utboksen. Lokal kopi får ny ID og eksisterende serverpost overskrives ikke. Ignorerer foreldede Firestore-cache-snapshots. Oppstart venter på at IndexedDB faktisk er klar.
+
+TEST 7: Ved første pålogging fjernes lokale slettemarkeringer for ID-er som finnes i skyen, slik at en sletting gjort før tilkobling ikke sletter skydata. Overføring avventer også hvis innlogget konto byttes.
+
+TESTUTKAST 8 (23.11.2026): Sikrere gjenoppkobling ved Firebase-kontobytte under oppstart; synkstatus viser ikke feilaktig fullført ved kontobytte; kontroll av produktpris ved redigering; forbedret kobling når prosjekt flyttes fra ingen kunde til en kunde. Syntakskontroll utført. Nettlesertest i dette miljøet ble blokkert; ingen praktisk Firebase-test utført. IKKE PUBLISER ENNÅ.
+
+TESTUTKAST 10 – 23.11.2026
+Seks automatiserte simuleringstester av synkronisering med en falsk Firestore-tjeneste: sammenføying av ulike registreringer, ID-kollisjon, slettemarkør ved første tilkobling, oppdateringer fra skyen, lokal redigering og lokal sletting. Alle bestått. Dette er IKKE en test mot ekte Firebase eller Safari/iPhone. IKKE publiser på GitHub før praktisk testing og kontroll av sikkerhetskopier.
+
+TESTUTKAST 11: Ved mistet Firebase-tilkobling prøver appen nå å koble til igjen automatisk når den åpnes på nytt, nettet kommer tilbake eller etter opptil ca. 30 sekunder. Test med ekte Firebase og to enheter gjenstår. Ikke publiser ennå.
+
+Testutkast 12: Oppstart av Firebase-synkronisering venter nå eksplisitt til lokal IndexedDB-tilstand er ferdig lest, for å unngå å tolke en tom starttilstand som reelle slettinger.
+
+Testutkast 13 (23.11.2026): 9 automatiserte offline synkroniseringstester bestått. Avviser ugyldige skydokumenter slik at disse ikke skjuler lokale registreringer. Ekte Firebase og Mac/iPhone er ikke testet. IKKE publiser denne pakken ennå.
+
+Testutkast 14: Hindrer at foreldet lokal synkroniseringskø overskriver en identisk skyregistrering ved første innlogging. En ny simulert test dekker dette. Ingen ekte Firebase-test gjennomført.
+
+TESTUTKAST 15 (23.11.2026): Korrigert redigering av prosjekter: Når et prosjekt uten kunde knyttes til en kunde senere, blir ikke historiske timeregistreringer automatisk flyttet til den nye kunden. Det bevarer korrekt kundehistorikk. 10 simulerte synkroniseringstester bestått, samt JavaScript-syntakskontroll. Ekte Firebase og Safari/iPhone må fortsatt testes. IKKE publiser som produksjonsversjon.
+
+TESTUTKAST 16: Brukeren har bekreftet at begge enheter bare inneholder testdata. To nye simulerte tester dekker helt tom oppstart og opplasting av alle fem datatyper. Dette er IKKE praktisk test med ekte Firebase.
