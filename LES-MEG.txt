@@ -1,1 +1,7 @@
-Helgesen Drift Web 0.3\nOppdatering: Prosjektvalg og produktvalg i arbeidsklokka, prosjektbeskrivelse i prosjektregisteret.\nTa sikkerhetskopi på iPhone og Mac før oppdatering. Last opp alle filene til samme GitHub-repository, erstatt eksisterende filer. Data lagres lokalt per enhet.\n
+Helgesen Drift Web 0.4 – 2. desember 2026
+
+Publiser filene samlet i originalens GitHub Pages-mappe. Behold tidligere versjon i Git-historikken og sikkerhetskopiene separat.
+Firebase: samme konto på begge enheter, regler begrenset til egen UID. Kontroller oppsett og innlogging under Data. Aktiv arbeidsklokke er lokal; lagrede timer synkroniseres. Ikke importer sikkerhetskopier mens synkronisering er aktiv. Gamle lokale data kan bli lastet opp ved første innlogging.
+
+Testet av bruker på Mac og iPhone: oppretting, redigering og sletting av registreringer, lagret arbeidsøkt, offline oppretting og gjenoppkobling, gjenåpning. 12 simulerte synkroniseringstester bestått. Samtidige endringer og offline-konflikter er ikke fullstendig testet.
+Denne pakken har oppdaterte versjonstekster og separat service-worker-cache. Oppdateringsmekanismen må testes på originaladressen etter publisering. Ikke slett nettstedsdata eller avinstaller appen for å oppdatere.
