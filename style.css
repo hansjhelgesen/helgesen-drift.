@@ -4,3 +4,6 @@
 
 /* 0.4: synlige grønne redigeringsvinduer */
 dialog{background:#0c3523;color:#f0fff1;border:2px solid #7fc765;border-radius:16px;width:min(92vw,520px);max-height:85vh;overflow:auto;padding:22px;box-shadow:0 15px 55px #0009}dialog::backdrop{background:#001b12b8}dialog input,dialog select,dialog textarea{background:#20583a;color:#fff;border:2px solid #8cce78}dialog label{font-size:14px}dialog .actions button{min-width:100px}button.edit{background:#245638;color:#fff;padding:9px 12px;font-size:12px}input:focus,select:focus,textarea:focus{outline:2px solid #a4f35c}button:focus-visible{outline:3px solid #fff}
+
+/* Mobil: alle menyvalg synlige uten vannrett rulling. */
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 6px;overflow:visible;white-space:normal}nav button{min-width:0;padding:12px 2px;font-size:12px;white-space:nowrap}nav button[data-tab="settings"]{grid-column:span 2}}
