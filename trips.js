@@ -3,7 +3,7 @@
 const q=id=>document.getElementById(id);
 const phone=/iPhone|iPod/.test(navigator.userAgent);
 const key='helgesen-active-trip-v1';
-let active=null,busy=false;
+let active=null,busy=false,stopped=false;
 try{active=JSON.parse(localStorage.getItem(key)||'null')}catch{}
 function show(){q('tripToggle').textContent=active?'Stopp tur':'Start tur';q('tripToggle').disabled=busy;q('tripStatus').textContent=active?'Tur pågår fra '+active.from:'Ingen aktiv tur.'}
 async function address(){
@@ -45,11 +45,16 @@ window.addEventListener('load',()=>{
  q('exportTrips').onclick=exportTrips;
  if(!phone)return;
  q('mobileTrip').hidden=false;show();
+ const reminder=document.createElement('div');reminder.setAttribute('role','alert');reminder.hidden=true;reminder.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);left:8px;right:8px;z-index:9999;background:#fff3cd;color:#302400;border:2px solid #b68a20;border-radius:12px;padding:14px;box-shadow:0 4px 15px #0005';
+ reminder.innerHTML='<strong>Du har en aktiv kjøretur</strong><p>Husk å stoppe turen når du er fremme.</p><button type="button" class="primary">Åpne kjørebok</button><button type="button" class="secondary">Lukk varsel</button>';document.body.append(reminder);
+ const buttons=reminder.querySelectorAll('button');buttons[0].onclick=()=>{document.querySelector('nav button[data-tab="trips"]').click();reminder.hidden=true};buttons[1].onclick=()=>{reminder.hidden=true};
+ function checkReminder(){if(!active||stopped){reminder.hidden=true;return}if(busy||document.visibilityState!=='visible')return;const now=Date.now();if(now-active.started<30*60000||now-(active.lastReminder||0)<15*60000)return;active.lastReminder=now;localStorage.setItem(key,JSON.stringify(active));reminder.hidden=false}
+ setInterval(checkReminder,15000);document.addEventListener('visibilitychange',checkReminder);window.addEventListener('pageshow',checkReminder);checkReminder();
  const f=q('tripForm');
  q('tripToggle').onclick=async()=>{if(busy)return;busy=true;show();q('tripStatus').textContent='Henter GPS og adresse…';try{
- if(!active){const started=Date.now(),point=await address();active={started,...point};localStorage.setItem(key,JSON.stringify(active));f.elements.from.value=active.from;f.elements.date.value=new Date(started).toLocaleDateString('sv-SE')}
- else{const end=await address();f.elements.date.value=new Date(active.started).toLocaleDateString('sv-SE');f.elements.from.value=active.from;f.elements.to.value=end.from;f.elements.km.value='';q('tripStatus').textContent='Beregner kjørelengde…';try{f.elements.km.value=await routeKm(active,end)}catch(e){alert('Kunne ikke beregne kjørelengde. Oppgi kilometer manuelt.')}f.elements.purpose.focus();q('tripStatus').textContent='Oppgi kilometer og formål, og lagre turen.'}
+ if(!active){stopped=false;const started=Date.now(),point=await address();active={started,...point};localStorage.setItem(key,JSON.stringify(active));f.elements.from.value=active.from;f.elements.date.value=new Date(started).toLocaleDateString('sv-SE')}
+ else{const end=await address();stopped=true;reminder.hidden=true;f.elements.date.value=new Date(active.started).toLocaleDateString('sv-SE');f.elements.from.value=active.from;f.elements.to.value=end.from;f.elements.km.value='';q('tripStatus').textContent='Beregner kjørelengde…';try{f.elements.km.value=await routeKm(active,end)}catch(e){alert('Kunne ikke beregne kjørelengde. Oppgi kilometer manuelt.')}f.elements.purpose.focus();q('tripStatus').textContent='Oppgi kilometer og formål, og lagre turen.'}
  }catch(e){alert('Kunne ikke hente GPS. Kontroller posisjonstillatelse, eller registrer turen manuelt.')}finally{busy=false;show();if(active&&f.elements.to.value)q('tripStatus').textContent='Kontroller beregnet kjørelengde, fyll inn formål og lagre turen.'}};
- f.addEventListener('submit',()=>{if(active){active=null;localStorage.removeItem(key);show()}});
+ f.addEventListener('submit',()=>{if(active){active=null;stopped=false;reminder.hidden=true;localStorage.removeItem(key);show()}});
 });
 })();
