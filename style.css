@@ -10,3 +10,25 @@ dialog{background:#0c3523;color:#f0fff1;border:2px solid #7fc765;border-radius:1
 
 /* Mobil: tydelige, separate menyknapper. */
 @media(max-width:600px){nav{gap:6px;padding:10px 8px;border-bottom:1px solid #346344}nav button{background:#123e29;border:1px solid #3b694a;border-radius:10px;color:#e0f3e3;min-height:44px;box-shadow:0 2px 3px #00170f55}nav button.active{background:#a4f35c;color:#092611;border-color:#b5ff82;box-shadow:0 2px 5px #00170f66}nav button:active{transform:translateY(1px)}}
+
+/* Grafitt og oransje – Helgesen Drift */
+:root{color:#f5f5f5;background:#202124}
+header{background:#252628;border-color:#55565a}header small{color:#ff9c29}header p,.version{color:#ddd;border-color:#666}
+nav{background:#292a2d;border-color:#555}
+body nav button{background:#38393c!important;color:#f4f4f4!important;border:1px solid #646568!important;border-radius:10px}
+body nav button.active{background:#ff9824!important;color:#21170b!important;border-color:#ffb45d!important}
+.card{background:#f1f2f4;color:#202124;border-color:#c8c9cc;box-shadow:0 3px 10px #0003}
+.card small,.item small{color:#51545a}
+.card p,.card .note,.card label{color:#41444a}
+input,select,textarea{background:#fff;color:#202124;border-color:#a4a6ab}
+button.primary{background:#f7941d;color:#20160a}
+button.secondary,button.edit{background:#383a3e;color:#fff}
+button.delete{background:#873b35;color:#fff}
+.item{border-color:#c8c9cc}
+dialog{background:#f1f2f4;color:#202124;border-color:#f7941d}
+dialog p,dialog label{color:#303238}
+dialog input,dialog select,dialog textarea{background:#fff;color:#202124;border-color:#a4a6ab}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #e67e00}
+.card .warning{background:#fff0d5;color:#654000}
+.note{color:#d0d0d0}
+button:disabled{opacity:.5}
