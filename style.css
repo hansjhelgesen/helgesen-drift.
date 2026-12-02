@@ -7,3 +7,6 @@ dialog{background:#0c3523;color:#f0fff1;border:2px solid #7fc765;border-radius:1
 
 /* Mobil: alle menyvalg synlige uten vannrett rulling. */
 @media(max-width:600px){nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 6px;overflow:visible;white-space:normal}nav button{min-width:0;padding:12px 2px;font-size:12px;white-space:nowrap}nav button[data-tab="settings"]{grid-column:span 2}}
+
+/* Mobil: tydelige, separate menyknapper. */
+@media(max-width:600px){nav{gap:6px;padding:10px 8px;border-bottom:1px solid #346344}nav button{background:#123e29;border:1px solid #3b694a;border-radius:10px;color:#e0f3e3;min-height:44px;box-shadow:0 2px 3px #00170f55}nav button.active{background:#a4f35c;color:#092611;border-color:#b5ff82;box-shadow:0 2px 5px #00170f66}nav button:active{transform:translateY(1px)}}
