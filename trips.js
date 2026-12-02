@@ -10,7 +10,13 @@ async function address(){
  const p=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000,maximumAge:0}));
  const {latitude:lat,longitude:lon}=p.coords;
  const fallback=lat.toFixed(5)+', '+lon.toFixed(5);
- try{const r=await fetch('https://ws.geonorge.no/adresser/v1/punktsok?lat='+lat+'&lon='+lon+'&radius=100&treffPerSide=1',{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Adresseoppslag');const a=(await r.json()).adresser?.[0];return a?[a.adressetekst,a.postnummer,a.poststed].filter(Boolean).join(', '):fallback}catch{return fallback}
+ try{const r=await fetch('https://ws.geonorge.no/adresser/v1/punktsok?lat='+lat+'&lon='+lon+'&radius=100&treffPerSide=1',{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Adresseoppslag');const a=(await r.json()).adresser?.[0];return {lat,lon,from:a?[a.adressetekst,a.postnummer,a.poststed].filter(Boolean).join(', '):fallback}}catch{return {lat,lon,from:fallback}}
+}
+async function routeKm(a,b){
+ if(!Number.isFinite(a.lat)||!Number.isFinite(a.lon))throw Error('Startposisjon mangler');
+ const url='https://routing.openstreetmap.de/routed-car/route/v1/driving/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false&steps=false';
+ const r=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Ruteoppslag feilet');
+ const data=await r.json(),m=data.routes?.[0]?.distance;if(data.code!=='Ok'||!Number.isFinite(m))throw Error('Ingen kjørerute funnet');return (m/1000).toFixed(1);
 }
 function pdf(rows){
  const objects=['',''];const add=s=>{objects.push(s);return objects.length};const font=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
@@ -41,9 +47,9 @@ window.addEventListener('load',()=>{
  q('mobileTrip').hidden=false;show();
  const f=q('tripForm');
  q('tripToggle').onclick=async()=>{if(busy)return;busy=true;show();q('tripStatus').textContent='Henter GPS og adresse…';try{
- if(!active){const started=Date.now(),from=await address();active={started,from};localStorage.setItem(key,JSON.stringify(active));f.elements.from.value=from;f.elements.date.value=new Date(started).toLocaleDateString('sv-SE')}
- else{const to=await address();f.elements.date.value=new Date(active.started).toLocaleDateString('sv-SE');f.elements.from.value=active.from;f.elements.to.value=to;f.elements.km.value='';f.elements.purpose.focus();q('tripStatus').textContent='Oppgi kilometer og formål, og lagre turen.'}
- }catch(e){alert('Kunne ikke hente GPS. Kontroller posisjonstillatelse, eller registrer turen manuelt.')}finally{busy=false;show();if(active&&f.elements.to.value)q('tripStatus').textContent='Oppgi faktisk kjørelengde og formål. Trykk Lagre kjøretur.'}};
+ if(!active){const started=Date.now(),point=await address();active={started,...point};localStorage.setItem(key,JSON.stringify(active));f.elements.from.value=active.from;f.elements.date.value=new Date(started).toLocaleDateString('sv-SE')}
+ else{const end=await address();f.elements.date.value=new Date(active.started).toLocaleDateString('sv-SE');f.elements.from.value=active.from;f.elements.to.value=end.from;f.elements.km.value='';q('tripStatus').textContent='Beregner kjørelengde…';try{f.elements.km.value=await routeKm(active,end)}catch(e){alert('Kunne ikke beregne kjørelengde. Oppgi kilometer manuelt.')}f.elements.purpose.focus();q('tripStatus').textContent='Oppgi kilometer og formål, og lagre turen.'}
+ }catch(e){alert('Kunne ikke hente GPS. Kontroller posisjonstillatelse, eller registrer turen manuelt.')}finally{busy=false;show();if(active&&f.elements.to.value)q('tripStatus').textContent='Kontroller beregnet kjørelengde, fyll inn formål og lagre turen.'}};
  f.addEventListener('submit',()=>{if(active){active=null;localStorage.removeItem(key);show()}});
 });
 })();
