@@ -49,3 +49,10 @@ body nav button svg{width:23px;height:23px}
 body nav button.active{background:#38393c!important;color:#ff9c29!important}
 body nav button[hidden]{display:none!important}
 @media(min-width:700px){.mainMenu{grid-template-columns:repeat(2,minmax(0,1fr))}.menuTile:last-child{grid-column:1/-1}}
+
+/* Dempede varme gråflater */
+.menuTile,.card,dialog{background:#d6d3cf;border-color:#b8b5b1}
+input,select,textarea,dialog input,dialog select,dialog textarea{background:#e5e2de;border-color:#aaa6a1}
+.menuTile svg{color:#b85d00}
+.item{border-color:#b8b5b1}
+dialog{border-color:#f7941d}
