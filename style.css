@@ -61,3 +61,8 @@ dialog{border-color:#f7941d}
 #entryForm label{min-width:0}
 #entryForm input[type="date"]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
 #entryForm input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
+
+/* Hovedmenyen erstatter synlig bunnnavigasjon. Behold interne navigasjonsknapper for eksisterende funksjoner. */
+body nav{display:none!important}
+main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.backToMenu{display:block;background:#383a3e;color:#ffb15c;border:1px solid #666;margin:0 0 14px;padding:10px 16px;font-size:14px;min-height:44px}
