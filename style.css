@@ -66,3 +66,19 @@ dialog{border-color:#f7941d}
 body nav{display:none!important}
 main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .backToMenu{display:block;background:#383a3e;color:#ffb15c;border:1px solid #666;margin:0 0 14px;padding:10px 16px;font-size:14px;min-height:44px}
+
+/* Alternativ 2: oransje hovedmeny, grafitt og varme gråflater */
+:root{background:#26282b}
+header{background:#252628;border-bottom:2px solid #f79428}
+.menuTile{background:#f79428;color:#202124;border-color:#ffad50}
+.menuTile svg,.menuTile small,.menuTile .chevron{color:#202124}
+@media(hover:hover){.menuTile:hover{background:#ffad50}}
+.menuTile:active{background:#e98319}
+.card{border-color:#b98a58}
+.card h2,dialog h2{color:#984500}
+.card small{color:#854100}
+.card .item small{color:#51545a}
+button.primary{background:#f79428;color:#202124}
+button.secondary,button.edit{border:1px solid #c77b32}
+.backToMenu{border-color:#f79428;color:#ffad50}
+.menuTile:focus-visible{outline:3px solid #fff;outline-offset:2px}
