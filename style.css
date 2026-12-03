@@ -56,3 +56,8 @@ input,select,textarea,dialog input,dialog select,dialog textarea{background:#e5e
 .menuTile svg{color:#b85d00}
 .item{border-color:#b8b5b1}
 dialog{border-color:#f7941d}
+
+/* Datofelt: hold innenfor kortet også på iPhone */
+#entryForm label{min-width:0}
+#entryForm input[type="date"]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+#entryForm input[type="date"]::-webkit-date-and-time-value{text-align:left;min-width:0}
