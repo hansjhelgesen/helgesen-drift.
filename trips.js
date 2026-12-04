@@ -44,10 +44,10 @@ function exportTrips(){
 window.addEventListener('load',()=>{
  q('exportTrips').onclick=exportTrips;
  if(!phone)return;
- q('mobileTrip').hidden=false;show();
+ q('mobileTrip').hidden=false;show();if(active)if(q('tripEntryPanel'))q('tripEntryPanel').open=true;
  const reminder=document.createElement('div');reminder.setAttribute('role','alert');reminder.hidden=true;reminder.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);left:8px;right:8px;z-index:9999;background:#fff3cd;color:#302400;border:2px solid #b68a20;border-radius:12px;padding:14px;box-shadow:0 4px 15px #0005';
  reminder.innerHTML='<strong>Du har en aktiv kjøretur</strong><p>Husk å stoppe turen når du er fremme.</p><button type="button" class="primary">Åpne kjørebok</button><button type="button" class="secondary">Lukk varsel</button>';document.body.append(reminder);
- const buttons=reminder.querySelectorAll('button');buttons[0].onclick=()=>{document.querySelector('nav button[data-tab="trips"]').click();reminder.hidden=true};buttons[1].onclick=()=>{reminder.hidden=true};
+ const buttons=reminder.querySelectorAll('button');buttons[0].onclick=()=>{if(q('tripEntryPanel'))q('tripEntryPanel').open=true;document.querySelector('nav button[data-tab="trips"]').click();reminder.hidden=true};buttons[1].onclick=()=>{reminder.hidden=true};
  function checkReminder(){if(!active||stopped){reminder.hidden=true;return}if(busy||document.visibilityState!=='visible')return;const now=Date.now();if(now-active.started<30*60000||now-(active.lastReminder||0)<15*60000)return;active.lastReminder=now;localStorage.setItem(key,JSON.stringify(active));reminder.hidden=false}
  setInterval(checkReminder,15000);document.addEventListener('visibilitychange',checkReminder);window.addEventListener('pageshow',checkReminder);checkReminder();
  const f=q('tripForm');
