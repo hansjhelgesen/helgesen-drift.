@@ -36,7 +36,7 @@
    if(client.name===a.client)return alert('Dette er allerede valgt kunde.');
    if(!confirm(`Lagre tiden på ${a.client||'uten kunde'} og fortsette på ${client.name}?`))return;
    const now=Date.now(),hours=duration(a)/3600000;
-   if(hours>0)state.entries.push({id:uid(),date:new Date(a.started).toLocaleDateString('sv-SE'),client:a.client,place:a.place,project:a.project,product:a.product||'',note:a.note||'',materials:a.materials||[],...entryTimes(a,now,hours*3600000),hours:Math.round(hours*10000)/10000});
+   if(hours>0)state.entries.push({id:uid(),date:new Date(a.started).toLocaleDateString('sv-SE'),client:a.client,place:a.place,project:a.project,product:a.product||'',note:a.note||'',materials:a.materials||[],...entryTimes(a,now,hours*3600000),hours:roundWorkHours(hours)});
    state.active={started:now,segmentStart:now,elapsedMs:0,paused:a.paused,client:client.name,place:a.place,project:'',product:'',note:''};
    await save();render();alert('Kunde byttet. Tiden på forrige kunde er lagret. Velg prosjekt og produkt for den nye kunden når økten er stoppet.');
   };
