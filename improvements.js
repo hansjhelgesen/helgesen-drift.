@@ -48,7 +48,7 @@ if(editType==='projects'){
   if(state.active?.project===oldName&&(!oldClient||state.active.client===oldClient)){state.active.project=newName;if(data.client)state.active.client=data.client;}
  }
 }
-for(const [k,v] of Object.entries(data))x[k]=['hours','km','price','vat'].includes(k)?Number(v):k==='pauseMinutes'?(data.startTime&&data.endTime?Number(v||0):''):v.trim();await save();q('editDialog').close();render()};
+for(const [k,v] of Object.entries(data))x[k]=['hours','km','price','vat'].includes(k)?Number(v):k==='pauseMinutes'?(data.startTime&&data.endTime?Math.round(Number(v||0)):''):v.trim();await save();q('editDialog').close();render()};
 // Redigering i modal; stopp gammel prosjektprompt før den kjører.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-item]');if(!b)return;e.stopImmediatePropagation();openEditor(b.dataset.editItem,b.dataset.id)},true);
 q('manualClient').addEventListener('change',()=>refreshProjects(q('manualProject'),q('manualClient').value));
