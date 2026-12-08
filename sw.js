@@ -7,3 +7,12 @@ self.addEventListener('fetch',e=>{
  if(!e.request.url.startsWith(self.registration.scope))return;
  e.respondWith(fetch(e.request,{cache:'reload'}).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone());}return r;}).catch(async()=>{const c=await caches.open(CACHE);return (await c.match(e.request))||(e.request.mode==='navigate'?await c.match('./index.html'):undefined)||Response.error();}));
 });
+
+self.addEventListener('push',e=>{
+  let m={};try{m=e.data?.json()||{}}catch{}
+  e.waitUntil(self.registration.showNotification(String(m.title||'Helgesen Drift'),{body:String(m.body||'Nytt snøvarsel'),tag:String(m.tag||'snow-alert'),icon:'./icon.svg',data:{url:self.registration.scope}}));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const w=windows.find(x=>x.url.startsWith(self.registration.scope));if(w)return w.focus();return self.clients.openWindow(self.registration.scope)})());
+});
