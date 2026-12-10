@@ -38,3 +38,6 @@ Kunder, prosjekter og produkter får sammenleggbare rader i index.html (ced53606
 
 ## 10. desember 2026 – hurtigvalg for snøbrøyting
 index.html (c6ebf8b2): skjul prosjekt i Klokka og Bytt kunde, behold historikk og eksisterende aktiv økt. Nye økter får tomt prosjekt. Hurtigknapp Snøbrøyting velger eksisterende timeprodukt med dette navnet, grønn ved valgt; vanlig produktvalg beholdt. Ved bytte av kunde videreføres Snøbrøyting som forhåndsvalg dersom tilgjengelig. Ingen automatisk opprettelse av produkt eller endring av pris. Ny JavaScript syntakskontroll bestått, commit bekreftet; publisering og iPhone-test gjenstår. Ingen nye kostnader.
+
+## 10. desember 2026 – riktig brøyteprodukt
+Hurtigknappen velger nå eksisterende timeprodukt Snøbrøyting med traktor (b7b6a1fe), også ved kundebytte. Knappetekst uendret. Ingen produktdata eller priser endret. Publisering og iPhone-test gjenstår.
