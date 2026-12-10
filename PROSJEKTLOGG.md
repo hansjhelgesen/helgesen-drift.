@@ -62,3 +62,5 @@ Cloudflare Worker utvidet av bruker etter forhåndsvisning med snowDays (date, s
 Separat kalender med Firebase-poster, dag/uke/måned, avtaler og ukentlig gjentakelse. Rettet oppstart slik at kalenderen venter på deferred app.js. Varsling, slumring og enhetstest gjenstår.
 
 Kalender koblet til autentisert /calendar-alert i eksisterende Worker. Slumre 5/15/30/60, stopp og avbestilling. Bruker har publisert Worker med minuttrigger. Push går til eksisterende abonnementer; generisk varseltekst. Enhetstest og direkte åpning av avtale gjenstår. Ved delvis lagringsfeil vises beskjed.
+
+Kalendervarsel mottatt på låst iPhone ifølge bruker. Nytt slumrevindu åpnes via calendarId fra eksisterende Worker, service worker release4, valg 5/15/30/60, utført og avslutt. Ingen Cloudflare-endring. Enhetstest gjenstår.
