@@ -1,0 +1,92 @@
+# Helgesen Drift – prosjektlogg
+
+Opprettet 10. desember 2026.
+
+## Ufravikelige krav
+- All drift, publisering og videreutvikling skal være gratis. Ingen betalte API-er, servere eller abonnementer. Kontroller gratis kvoter før endringer; stopp dersom kostnader kan oppstå.
+- Bevar eksisterende funksjoner, design, registreringer og synkronisering.
+- Gjør godkjente endringer direkte i GitHub. Eier skal normalt ikke redigere kode selv. Vis designforslag før større endringer.
+- Forklar på enkelt norsk. Test endringer og kontroller publisering. Oppdater prosjektloggen etter hver endring.
+- Offentlig repository: ingen passord, hemmeligheter eller kundedata i loggen.
+
+## Teknisk oppsett
+Repository hansjhelgesen/helgesen-drift. (punktum inkludert), gren main. Webapp/PWA WEB 0.4. GitHub Pages er tidligere oppgitt som publiseringsløsning, men workflow må verifiseres. Firebase Authentication/Firestore og lokal lagring. Identifiserte filer: app.js, extra.js, improvements.js, sync.js, trips.js, workmode.js og service worker. Eksakt varslingsserver, kvoter og værintervall må kontrolleres i kode.
+
+## Eksisterende funksjoner
+Klokka med kunde, prosjekt, produkt, pause og løpende opptjent beløp; kunder, prosjekter, produkter, timer, kjørebok med GPS og manuell registrering, PDF-eksport av kjørebok, månedsrapport, JSON-sikkerhetskopi, CSV-eksport, Firebase-synkronisering og snøvarsling. GPS i bakgrunnen på låst iPhone er ikke pålitelig. Design: mørk bakgrunn, oransje logo og menyknapper, snøvarslingsboks, Data-knapp og ikke eksporterte timer eks. mva. Full funksjonskartlegging gjenstår.
+
+## Siste kjente endringer 8. desember 2026
+- 561da118: norske værtekster og sammenleggbar timevisning.
+- 24ae1d28: publiseringspakke og ventetid.
+- 3e0a719f og 38fd21d7: mottak og sikker aktivering av snøvarsler, bevar varslingsregistrering.
+- 249fb0af og 60482f30: rettelser i service worker og aktiveringsknapp.
+- c3d9172a: justerbar snøvarslingsgrense.
+- 02b0abee: aktiv snøvarsling og gjeldende grense på hovedsiden. Skjermbilde bekrefter aktiv status og 2 cm.
+
+## Neste steg (forslag, ikke implementert)
+Færre tastetrykk: smart hurtigstart, gjenta siste arbeidsøkt, favorittkunder, standard arbeidsbeskrivelser, navigasjon, arbeidsliste, dagsoppsummering, GPS-kundeforslag og varsel ved glemt klokke. Bare gratis løsninger. Bevar eksisterende hovedmeny og design.
+
+## Overføring til ny samtale
+Skriv: Fortsett med Helgesen Drift. Les PROSJEKTLOGG.md i GitHub-repository hansjhelgesen/helgesen-drift. på main før vi går videre.
+Les logg, gjeldende kode og historikk. Ikke start på nytt. Loggen er ikke sikkerhetskopi av brukerdata. Opprettelse av loggen endrer ikke appkode; publisering og push-levering er ikke testet i denne samtalen.
+
+## 10. desember 2026 – Klokka
+Arbeidssted skjult i aktiv klokke i index.html (ed2e9bb8). Feltets ID og lagringslogikk beholdt for kompatibilitet. Manuell registrering og historikk uendret. Ingen nye kostnader. GitHub-commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
+
+## 10. desember 2026 – kompakte registre
+Kunder, prosjekter og produkter får sammenleggbare rader i index.html (ced53606). Navn synlig, trykk for eksisterende detaljer og knapper. Én åpen rad per register. Eksisterende DOM-knapper og datalogikk beholdt. Ingen nye tjenester eller kostnader. Commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
+
+## 10. desember 2026 – hurtigvalg for snøbrøyting
+index.html (c6ebf8b2): skjul prosjekt i Klokka og Bytt kunde, behold historikk og eksisterende aktiv økt. Nye økter får tomt prosjekt. Hurtigknapp Snøbrøyting velger eksisterende timeprodukt med dette navnet, grønn ved valgt; vanlig produktvalg beholdt. Ved bytte av kunde videreføres Snøbrøyting som forhåndsvalg dersom tilgjengelig. Ingen automatisk opprettelse av produkt eller endring av pris. Ny JavaScript syntakskontroll bestått, commit bekreftet; publisering og iPhone-test gjenstår. Ingen nye kostnader.
+
+## 10. desember 2026 – riktig brøyteprodukt
+Hurtigknappen velger nå eksisterende timeprodukt Snøbrøyting med traktor (b7b6a1fe), også ved kundebytte. Knappetekst uendret. Ingen produktdata eller priser endret. Publisering og iPhone-test gjenstår.
+
+## 10. desember 2026 – Nullstill Klokka
+Nullstillknapp øverst til høyre (d2476985). Bekreftelse før aktiv økt forkastes, inkludert notat og produkter. Tømmer kunde, produkt og skjulte felt, nullstiller klokke og løpende beløp. Lagrede timer uendret. Ingen nye kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
+
+## 10. desember 2026 – utvidet kundekort
+index.html (c187d959): sammenleggbar ny kunde, alle avtalte adresse- og kontaktfelter, redigering av eksisterende kunder og visning av utfylte felter i sammenleggbar kundeliste. Kundenavn eneste obligatoriske felt. Navneendring oppdaterer timer, prosjekter og aktiv økt. Beholder eksisterende Velg/Rediger/Slett, ingen kommunikasjonsknapper. Ingen nye kostnader. Commit bekreftet; publisering, synk og iPhone-test gjenstår.
+
+## 10. desember 2026 – hold skjermen våken
+index.html (ee157be0): Screen Wake Lock ved aktiv arbeidsøkt, inkludert pause og kundebytte, frigjøres ved stopp/nullstilling eller skjult app. Forsøker å gjenoppta ved retur til appen. Nettleser og iOS kan avvise ved lavt batteri eller andre systembegrensninger. Ingen endring i lagrede data eller kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
+
+
+## 2026-12-10 – Snøprognose 7 dager
+Cloudflare Worker utvidet av bruker etter forhåndsvisning med snowDays (date, snow). index.html viser kompakt ukedagslinje på hovedsiden og erstatter 48-timerslinjen i detaljene. 24-timersvarsel og push beholdt. Lang linje avkortes på hovedsiden; full tekst i utvidet panel. Publisering og enhetstest gjenstår.
+
+- Rettelse: Worker leverer 7–8 kalenderdatoer for syvdagersperioden. Validerer snow7Complete og godtar begge lengder. Bekreftet via brukerens skjermbilde av produksjonsdata. Appvisning gjenstår å teste.
+
+
+## Arbeidskalender
+Separat kalender med Firebase-poster, dag/uke/måned, avtaler og ukentlig gjentakelse. Rettet oppstart slik at kalenderen venter på deferred app.js. Varsling, slumring og enhetstest gjenstår.
+
+Kalender koblet til autentisert /calendar-alert i eksisterende Worker. Slumre 5/15/30/60, stopp og avbestilling. Bruker har publisert Worker med minuttrigger. Push går til eksisterende abonnementer; generisk varseltekst. Enhetstest og direkte åpning av avtale gjenstår. Ved delvis lagringsfeil vises beskjed.
+
+Kalendervarsel mottatt på låst iPhone ifølge bruker. Nytt slumrevindu åpnes via calendarId fra eksisterende Worker, service worker release4, valg 5/15/30/60, utført og avslutt. Ingen Cloudflare-endring. Enhetstest gjenstår.
+
+Rettet åpning av slumrevindu: service worker release5 navigerer med avtale-ID i URL også for eksisterende vindu; reserve-ID fra push-tag; venter på avtaledata. Worker-koden bekreftet å sende calendarId. Ny iPhone-test gjenstår.
+
+Kalenderknappen og Data-knappen har nå lik bredde med to like grid-kolonner. Kun visuell endring. iPhone-test gjenstår.
+
+Rettet konflikt mellom gammel generell redigeringshandler i improvements.js og utvidet kunderedigering i index.html. Generell handler hopper nå over clients, slik at alle 13 kundefelter vises ved redigering. Andre registre uendret. Enhetstest gjenstår.
+
+Kameraknapp i Klokka, før/under/etter, lokal IndexedDB for bilder, delingsmeny for lagring i iPhone Bilder. photoSession-ID følger arbeidsøkten via entryTimes ved stopp og kundebytte; ingen prosjektkobling eller bildeopplasting. Galleri under Timer. Lokale bilder inngår ikke i backup. iPhone-test gjenstår.
+
+Flyttet kameraknappen fra oppstartssiden til aktiv arbeidsmodus, før produkt/notat og stopp. Samme bildebehandling beholdt. Enhetstest gjenstår.
+
+Arbeidsbilde: tre like brede faseknapper, valgt oransje, Lagre åpner iOS delingsmeny direkte fra trykket og lagrer lokal øktkopi. Før er standard. iOS krever fortsatt Lagre bilde i systemmenyen. Enhetstest gjenstår.
+
+Bildegalleri under Timer: mørk dialog, like brede Lagre bilde og Slett bilde, Lukk i full bredde. Slett fjerner kun lokal øktkopi etter bekreftelse. Enhetstest gjenstår.
+
+Bildeoversikt: Før/Under/Etter med antall, miniatyrer i to kolonner, enkeltbilde med lagre og slett etter bekreftelse, tilbake og lukk. Åpner første kategori med bilder. Enhetstest gjenstår.
+
+Arbeidsbilde: avkryssing Lagre også i Bilder på iPhone, av som standard. Uten avkryssing lagres kun lokal øktkopi og dialog lukkes. Med avkryssing åpnes systemets delingsmeny. Enhetstest gjenstår.
+
+Skjul kameraets filvelger med display:none!important slik at global input-stil ikke viser den. Kameraknapp og bilder beholdes. Enhetstest gjenstår.
+
+Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedmeny. Skjul Pause/Bytt kunde på oppstartssiden. Favorittknapp i kunderegister, boolean favorite på kunde, hurtigvalg i to kolonner i Klokka. Enhetstest og synkroniseringstest gjenstår.
+
+Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv kunde utelates. Velger kunde uten å bekrefte byttet automatisk. Enhetstest gjenstår.
+
+Bytt kunde: fjernet duplisert favorittscript, beholdt én visning nederst etter Lagre og bytt/Avbryt. Enhetstest gjenstår.
