@@ -50,3 +50,7 @@ index.html (c187d959): sammenleggbar ny kunde, alle avtalte adresse- og kontaktf
 
 ## 10. desember 2026 – hold skjermen våken
 index.html (ee157be0): Screen Wake Lock ved aktiv arbeidsøkt, inkludert pause og kundebytte, frigjøres ved stopp/nullstilling eller skjult app. Forsøker å gjenoppta ved retur til appen. Nettleser og iOS kan avvise ved lavt batteri eller andre systembegrensninger. Ingen endring i lagrede data eller kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
+
+
+## 2026-12-10 – Snøprognose 7 dager
+Cloudflare Worker utvidet av bruker etter forhåndsvisning med snowDays (date, snow). index.html viser kompakt ukedagslinje på hovedsiden og erstatter 48-timerslinjen i detaljene. 24-timersvarsel og push beholdt. Lang linje avkortes på hovedsiden; full tekst i utvidet panel. Publisering og enhetstest gjenstår.
