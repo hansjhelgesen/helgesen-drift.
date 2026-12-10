@@ -35,3 +35,6 @@ Arbeidssted skjult i aktiv klokke i index.html (ed2e9bb8). Feltets ID og lagring
 
 ## 10. desember 2026 – kompakte registre
 Kunder, prosjekter og produkter får sammenleggbare rader i index.html (ced53606). Navn synlig, trykk for eksisterende detaljer og knapper. Én åpen rad per register. Eksisterende DOM-knapper og datalogikk beholdt. Ingen nye tjenester eller kostnader. Commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
+
+## 10. desember 2026 – hurtigvalg for snøbrøyting
+index.html (c6ebf8b2): skjul prosjekt i Klokka og Bytt kunde, behold historikk og eksisterende aktiv økt. Nye økter får tomt prosjekt. Hurtigknapp Snøbrøyting velger eksisterende timeprodukt med dette navnet, grønn ved valgt; vanlig produktvalg beholdt. Ved bytte av kunde videreføres Snøbrøyting som forhåndsvalg dersom tilgjengelig. Ingen automatisk opprettelse av produkt eller endring av pris. Ny JavaScript syntakskontroll bestått, commit bekreftet; publisering og iPhone-test gjenstår. Ingen nye kostnader.
