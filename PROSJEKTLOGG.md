@@ -54,3 +54,5 @@ index.html (ee157be0): Screen Wake Lock ved aktiv arbeidsøkt, inkludert pause o
 
 ## 2026-12-10 – Snøprognose 7 dager
 Cloudflare Worker utvidet av bruker etter forhåndsvisning med snowDays (date, snow). index.html viser kompakt ukedagslinje på hovedsiden og erstatter 48-timerslinjen i detaljene. 24-timersvarsel og push beholdt. Lang linje avkortes på hovedsiden; full tekst i utvidet panel. Publisering og enhetstest gjenstår.
+
+- Rettelse: Worker leverer 7–8 kalenderdatoer for syvdagersperioden. Validerer snow7Complete og godtar begge lengder. Bekreftet via brukerens skjermbilde av produksjonsdata. Appvisning gjenstår å teste.
