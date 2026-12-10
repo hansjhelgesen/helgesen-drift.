@@ -29,3 +29,6 @@ Færre tastetrykk: smart hurtigstart, gjenta siste arbeidsøkt, favorittkunder, 
 ## Overføring til ny samtale
 Skriv: Fortsett med Helgesen Drift. Les PROSJEKTLOGG.md i GitHub-repository hansjhelgesen/helgesen-drift. på main før vi går videre.
 Les logg, gjeldende kode og historikk. Ikke start på nytt. Loggen er ikke sikkerhetskopi av brukerdata. Opprettelse av loggen endrer ikke appkode; publisering og push-levering er ikke testet i denne samtalen.
+
+## 10. desember 2026 – Klokka
+Arbeidssted skjult i aktiv klokke i index.html (ed2e9bb8). Feltets ID og lagringslogikk beholdt for kompatibilitet. Manuell registrering og historikk uendret. Ingen nye kostnader. GitHub-commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
