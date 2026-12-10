@@ -78,3 +78,5 @@ Flyttet kameraknappen fra oppstartssiden til aktiv arbeidsmodus, før produkt/no
 Arbeidsbilde: tre like brede faseknapper, valgt oransje, Lagre åpner iOS delingsmeny direkte fra trykket og lagrer lokal øktkopi. Før er standard. iOS krever fortsatt Lagre bilde i systemmenyen. Enhetstest gjenstår.
 
 Bildegalleri under Timer: mørk dialog, like brede Lagre bilde og Slett bilde, Lukk i full bredde. Slett fjerner kun lokal øktkopi etter bekreftelse. Enhetstest gjenstår.
+
+Bildeoversikt: Før/Under/Etter med antall, miniatyrer i to kolonner, enkeltbilde med lagre og slett etter bekreftelse, tilbake og lukk. Åpner første kategori med bilder. Enhetstest gjenstår.
