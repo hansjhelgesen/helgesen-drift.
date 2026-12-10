@@ -50,7 +50,7 @@ if(editType==='projects'){
 }
 for(const [k,v] of Object.entries(data))x[k]=['hours','km','price','vat'].includes(k)?Number(v):k==='pauseMinutes'?(data.startTime&&data.endTime?Math.round(Number(v||0)):''):v.trim();await save();q('editDialog').close();render()};
 // Redigering i modal; stopp gammel prosjektprompt før den kjører.
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-item]');if(!b)return;e.stopImmediatePropagation();openEditor(b.dataset.editItem,b.dataset.id)},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-item]');if(!b||b.dataset.editItem==='clients')return;e.stopImmediatePropagation();openEditor(b.dataset.editItem,b.dataset.id)},true);
 q('manualClient').addEventListener('change',()=>refreshProjects(q('manualProject'),q('manualClient').value));
 q('projectForm').onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,client=q('projectClient').value,name=f.elements.name.value.trim(),description=f.elements.description.value.trim();if(!name)return;if(state.projects.some(p=>p.client===client&&p.name.toLowerCase()===name.toLowerCase()))return alert('Prosjektet finnes allerede for denne kunden.');state.projects.push({id:uid(),client,name,description});await save();f.reset();render()};
 // Synkroniser prosjekt- og produktvalg med aktiv arbeidsøkt, så valg ved bytte beholdes.
