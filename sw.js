@@ -1,4 +1,4 @@
-const CACHE='helgesen-drift-production-v04-release3';
+const CACHE='helgesen-drift-production-v04-release4';
 const ASSETS=['./','./index.html','./style.css','./app.js','./extra.js','./improvements.js','./sync.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
@@ -10,9 +10,9 @@ self.addEventListener('fetch',e=>{
 
 self.addEventListener('push',e=>{
   let m={};try{m=e.data?.json()||{}}catch{}
-  e.waitUntil(self.registration.showNotification(String(m.title||'Helgesen Drift'),{body:String(m.body||'Nytt snøvarsel'),tag:String(m.tag||'snow-alert'),icon:'./icon.svg',data:{url:self.registration.scope}}));
+  e.waitUntil(self.registration.showNotification(String(m.title||'Helgesen Drift'),{body:String(m.body||'Nytt snøvarsel'),tag:String(m.tag||'snow-alert'),icon:'./icon.svg',data:{url:self.registration.scope,calendarId:typeof m.calendarId==='string'?m.calendarId:null}}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
-  e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const w=windows.find(x=>x.url.startsWith(self.registration.scope));if(w)return w.focus();return self.clients.openWindow(self.registration.scope)})());
+  e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const w=windows.find(x=>x.url.startsWith(self.registration.scope));const id=e.notification.data?.calendarId;if(id){const url=new URL(self.registration.scope);url.searchParams.set('calendarAlert',id);if(w){await w.focus();w.postMessage({type:'calendar-reminder',id});return;}return self.clients.openWindow(url.href)}if(w)return w.focus();return self.clients.openWindow(self.registration.scope)})());
 });
