@@ -86,3 +86,5 @@ Arbeidsbilde: avkryssing Lagre også i Bilder på iPhone, av som standard. Uten 
 Skjul kameraets filvelger med display:none!important slik at global input-stil ikke viser den. Kameraknapp og bilder beholdes. Enhetstest gjenstår.
 
 Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedmeny. Skjul Pause/Bytt kunde på oppstartssiden. Favorittknapp i kunderegister, boolean favorite på kunde, hurtigvalg i to kolonner i Klokka. Enhetstest og synkroniseringstest gjenstår.
+
+Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv kunde utelates. Velger kunde uten å bekrefte byttet automatisk. Enhetstest gjenstår.
