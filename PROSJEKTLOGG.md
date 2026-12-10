@@ -72,3 +72,5 @@ Kalenderknappen og Data-knappen har nå lik bredde med to like grid-kolonner. Ku
 Rettet konflikt mellom gammel generell redigeringshandler i improvements.js og utvidet kunderedigering i index.html. Generell handler hopper nå over clients, slik at alle 13 kundefelter vises ved redigering. Andre registre uendret. Enhetstest gjenstår.
 
 Kameraknapp i Klokka, før/under/etter, lokal IndexedDB for bilder, delingsmeny for lagring i iPhone Bilder. photoSession-ID følger arbeidsøkten via entryTimes ved stopp og kundebytte; ingen prosjektkobling eller bildeopplasting. Galleri under Timer. Lokale bilder inngår ikke i backup. iPhone-test gjenstår.
+
+Flyttet kameraknappen fra oppstartssiden til aktiv arbeidsmodus, før produkt/notat og stopp. Samme bildebehandling beholdt. Enhetstest gjenstår.
