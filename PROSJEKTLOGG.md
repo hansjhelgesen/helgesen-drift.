@@ -1,0 +1,31 @@
+# Helgesen Drift – prosjektlogg
+
+Opprettet 10. desember 2026.
+
+## Ufravikelige krav
+- All drift, publisering og videreutvikling skal være gratis. Ingen betalte API-er, servere eller abonnementer. Kontroller gratis kvoter før endringer; stopp dersom kostnader kan oppstå.
+- Bevar eksisterende funksjoner, design, registreringer og synkronisering.
+- Gjør godkjente endringer direkte i GitHub. Eier skal normalt ikke redigere kode selv. Vis designforslag før større endringer.
+- Forklar på enkelt norsk. Test endringer og kontroller publisering. Oppdater prosjektloggen etter hver endring.
+- Offentlig repository: ingen passord, hemmeligheter eller kundedata i loggen.
+
+## Teknisk oppsett
+Repository hansjhelgesen/helgesen-drift. (punktum inkludert), gren main. Webapp/PWA WEB 0.4. GitHub Pages er tidligere oppgitt som publiseringsløsning, men workflow må verifiseres. Firebase Authentication/Firestore og lokal lagring. Identifiserte filer: app.js, extra.js, improvements.js, sync.js, trips.js, workmode.js og service worker. Eksakt varslingsserver, kvoter og værintervall må kontrolleres i kode.
+
+## Eksisterende funksjoner
+Klokka med kunde, prosjekt, produkt, pause og løpende opptjent beløp; kunder, prosjekter, produkter, timer, kjørebok med GPS og manuell registrering, PDF-eksport av kjørebok, månedsrapport, JSON-sikkerhetskopi, CSV-eksport, Firebase-synkronisering og snøvarsling. GPS i bakgrunnen på låst iPhone er ikke pålitelig. Design: mørk bakgrunn, oransje logo og menyknapper, snøvarslingsboks, Data-knapp og ikke eksporterte timer eks. mva. Full funksjonskartlegging gjenstår.
+
+## Siste kjente endringer 8. desember 2026
+- 561da118: norske værtekster og sammenleggbar timevisning.
+- 24ae1d28: publiseringspakke og ventetid.
+- 3e0a719f og 38fd21d7: mottak og sikker aktivering av snøvarsler, bevar varslingsregistrering.
+- 249fb0af og 60482f30: rettelser i service worker og aktiveringsknapp.
+- c3d9172a: justerbar snøvarslingsgrense.
+- 02b0abee: aktiv snøvarsling og gjeldende grense på hovedsiden. Skjermbilde bekrefter aktiv status og 2 cm.
+
+## Neste steg (forslag, ikke implementert)
+Færre tastetrykk: smart hurtigstart, gjenta siste arbeidsøkt, favorittkunder, standard arbeidsbeskrivelser, navigasjon, arbeidsliste, dagsoppsummering, GPS-kundeforslag og varsel ved glemt klokke. Bare gratis løsninger. Bevar eksisterende hovedmeny og design.
+
+## Overføring til ny samtale
+Skriv: Fortsett med Helgesen Drift. Les PROSJEKTLOGG.md i GitHub-repository hansjhelgesen/helgesen-drift. på main før vi går videre.
+Les logg, gjeldende kode og historikk. Ikke start på nytt. Loggen er ikke sikkerhetskopi av brukerdata. Opprettelse av loggen endrer ikke appkode; publisering og push-levering er ikke testet i denne samtalen.
