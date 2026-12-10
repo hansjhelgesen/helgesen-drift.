@@ -41,3 +41,6 @@ index.html (c6ebf8b2): skjul prosjekt i Klokka og Bytt kunde, behold historikk o
 
 ## 10. desember 2026 – riktig brøyteprodukt
 Hurtigknappen velger nå eksisterende timeprodukt Snøbrøyting med traktor (b7b6a1fe), også ved kundebytte. Knappetekst uendret. Ingen produktdata eller priser endret. Publisering og iPhone-test gjenstår.
+
+## 10. desember 2026 – Nullstill Klokka
+Nullstillknapp øverst til høyre (d2476985). Bekreftelse før aktiv økt forkastes, inkludert notat og produkter. Tømmer kunde, produkt og skjulte felt, nullstiller klokke og løpende beløp. Lagrede timer uendret. Ingen nye kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
