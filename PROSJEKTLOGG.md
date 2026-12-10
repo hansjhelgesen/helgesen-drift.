@@ -84,3 +84,5 @@ Bildeoversikt: Før/Under/Etter med antall, miniatyrer i to kolonner, enkeltbild
 Arbeidsbilde: avkryssing Lagre også i Bilder på iPhone, av som standard. Uten avkryssing lagres kun lokal øktkopi og dialog lukkes. Med avkryssing åpnes systemets delingsmeny. Enhetstest gjenstår.
 
 Skjul kameraets filvelger med display:none!important slik at global input-stil ikke viser den. Kameraknapp og bilder beholdes. Enhetstest gjenstår.
+
+Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedmeny. Skjul Pause/Bytt kunde på oppstartssiden. Favorittknapp i kunderegister, boolean favorite på kunde, hurtigvalg i to kolonner i Klokka. Enhetstest og synkroniseringstest gjenstår.
