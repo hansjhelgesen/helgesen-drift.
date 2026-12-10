@@ -1,4 +1,4 @@
-const CACHE='helgesen-drift-production-v04-release4';
+const CACHE='helgesen-drift-production-v04-release5';
 const ASSETS=['./','./index.html','./style.css','./app.js','./extra.js','./improvements.js','./sync.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
@@ -14,5 +14,5 @@ self.addEventListener('push',e=>{
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
-  e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const w=windows.find(x=>x.url.startsWith(self.registration.scope));const id=e.notification.data?.calendarId;if(id){const url=new URL(self.registration.scope);url.searchParams.set('calendarAlert',id);if(w){await w.focus();w.postMessage({type:'calendar-reminder',id});return;}return self.clients.openWindow(url.href)}if(w)return w.focus();return self.clients.openWindow(self.registration.scope)})());
+  e.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});const w=windows.find(x=>x.url.startsWith(self.registration.scope));const id=e.notification.data?.calendarId||(e.notification.tag.startsWith('calendar-')?e.notification.tag.slice(9):null);if(id){const url=new URL(self.registration.scope);url.searchParams.set('calendarAlert',id);if(w){const next=await w.navigate(url.href);if(next)return next.focus();return self.clients.openWindow(url.href);}return self.clients.openWindow(url.href)}if(w)return w.focus();return self.clients.openWindow(self.registration.scope)})());
 });
