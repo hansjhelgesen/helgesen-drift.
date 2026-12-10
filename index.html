@@ -64,7 +64,7 @@ setInterval(connect,1500);connect();draw();
 </script>
 <script>
 window.addEventListener('load',()=>{
-const q=id=>document.getElementById(id),camera=q('clockCamera'),input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('capture','environment');input.hidden=true;document.body.append(input);
+const q=id=>document.getElementById(id),camera=q('clockCamera'),input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('capture','environment');input.hidden=true;input.style.setProperty('display','none','important');document.body.append(input);
 let session=null,dbPromise;
 function db(){return dbPromise||(dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('helgesen-local-photos',1);r.onupgradeneeded=()=>{const store=r.result.createObjectStore('photos',{keyPath:'id'});store.createIndex('session','session')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}))}
 async function op(mode,fn){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction('photos',mode),r=fn(t.objectStore('photos'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('Lagring avbrutt'))})}
