@@ -44,3 +44,6 @@ Hurtigknappen velger nå eksisterende timeprodukt Snøbrøyting med traktor (b7b
 
 ## 10. desember 2026 – Nullstill Klokka
 Nullstillknapp øverst til høyre (d2476985). Bekreftelse før aktiv økt forkastes, inkludert notat og produkter. Tømmer kunde, produkt og skjulte felt, nullstiller klokke og løpende beløp. Lagrede timer uendret. Ingen nye kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
+
+## 10. desember 2026 – utvidet kundekort
+index.html (c187d959): sammenleggbar ny kunde, alle avtalte adresse- og kontaktfelter, redigering av eksisterende kunder og visning av utfylte felter i sammenleggbar kundeliste. Kundenavn eneste obligatoriske felt. Navneendring oppdaterer timer, prosjekter og aktiv økt. Beholder eksisterende Velg/Rediger/Slett, ingen kommunikasjonsknapper. Ingen nye kostnader. Commit bekreftet; publisering, synk og iPhone-test gjenstår.
