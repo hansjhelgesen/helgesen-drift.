@@ -32,3 +32,6 @@ Les logg, gjeldende kode og historikk. Ikke start på nytt. Loggen er ikke sikke
 
 ## 10. desember 2026 – Klokka
 Arbeidssted skjult i aktiv klokke i index.html (ed2e9bb8). Feltets ID og lagringslogikk beholdt for kompatibilitet. Manuell registrering og historikk uendret. Ingen nye kostnader. GitHub-commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
+
+## 10. desember 2026 – kompakte registre
+Kunder, prosjekter og produkter får sammenleggbare rader i index.html (ced53606). Navn synlig, trykk for eksisterende detaljer og knapper. Én åpen rad per register. Eksisterende DOM-knapper og datalogikk beholdt. Ingen nye tjenester eller kostnader. Commit bekreftet; publisering og funksjonstest på iPhone gjenstår.
