@@ -47,3 +47,6 @@ Nullstillknapp øverst til høyre (d2476985). Bekreftelse før aktiv økt forkas
 
 ## 10. desember 2026 – utvidet kundekort
 index.html (c187d959): sammenleggbar ny kunde, alle avtalte adresse- og kontaktfelter, redigering av eksisterende kunder og visning av utfylte felter i sammenleggbar kundeliste. Kundenavn eneste obligatoriske felt. Navneendring oppdaterer timer, prosjekter og aktiv økt. Beholder eksisterende Velg/Rediger/Slett, ingen kommunikasjonsknapper. Ingen nye kostnader. Commit bekreftet; publisering, synk og iPhone-test gjenstår.
+
+## 10. desember 2026 – hold skjermen våken
+index.html (ee157be0): Screen Wake Lock ved aktiv arbeidsøkt, inkludert pause og kundebytte, frigjøres ved stopp/nullstilling eller skjult app. Forsøker å gjenoppta ved retur til appen. Nettleser og iOS kan avvise ved lavt batteri eller andre systembegrensninger. Ingen endring i lagrede data eller kostnader. Commit bekreftet; publisering og iPhone-test gjenstår.
