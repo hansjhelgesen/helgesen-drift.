@@ -76,3 +76,5 @@ Kameraknapp i Klokka, før/under/etter, lokal IndexedDB for bilder, delingsmeny 
 Flyttet kameraknappen fra oppstartssiden til aktiv arbeidsmodus, før produkt/notat og stopp. Samme bildebehandling beholdt. Enhetstest gjenstår.
 
 Arbeidsbilde: tre like brede faseknapper, valgt oransje, Lagre åpner iOS delingsmeny direkte fra trykket og lagrer lokal øktkopi. Før er standard. iOS krever fortsatt Lagre bilde i systemmenyen. Enhetstest gjenstår.
+
+Bildegalleri under Timer: mørk dialog, like brede Lagre bilde og Slett bilde, Lukk i full bredde. Slett fjerner kun lokal øktkopi etter bekreftelse. Enhetstest gjenstår.
