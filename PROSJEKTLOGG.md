@@ -74,3 +74,5 @@ Rettet konflikt mellom gammel generell redigeringshandler i improvements.js og u
 Kameraknapp i Klokka, før/under/etter, lokal IndexedDB for bilder, delingsmeny for lagring i iPhone Bilder. photoSession-ID følger arbeidsøkten via entryTimes ved stopp og kundebytte; ingen prosjektkobling eller bildeopplasting. Galleri under Timer. Lokale bilder inngår ikke i backup. iPhone-test gjenstår.
 
 Flyttet kameraknappen fra oppstartssiden til aktiv arbeidsmodus, før produkt/notat og stopp. Samme bildebehandling beholdt. Enhetstest gjenstår.
+
+Arbeidsbilde: tre like brede faseknapper, valgt oransje, Lagre åpner iOS delingsmeny direkte fra trykket og lagrer lokal øktkopi. Før er standard. iOS krever fortsatt Lagre bilde i systemmenyen. Enhetstest gjenstår.
