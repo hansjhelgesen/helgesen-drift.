@@ -80,3 +80,5 @@ Arbeidsbilde: tre like brede faseknapper, valgt oransje, Lagre åpner iOS deling
 Bildegalleri under Timer: mørk dialog, like brede Lagre bilde og Slett bilde, Lukk i full bredde. Slett fjerner kun lokal øktkopi etter bekreftelse. Enhetstest gjenstår.
 
 Bildeoversikt: Før/Under/Etter med antall, miniatyrer i to kolonner, enkeltbilde med lagre og slett etter bekreftelse, tilbake og lukk. Åpner første kategori med bilder. Enhetstest gjenstår.
+
+Arbeidsbilde: avkryssing Lagre også i Bilder på iPhone, av som standard. Uten avkryssing lagres kun lokal øktkopi og dialog lukkes. Med avkryssing åpnes systemets delingsmeny. Enhetstest gjenstår.
