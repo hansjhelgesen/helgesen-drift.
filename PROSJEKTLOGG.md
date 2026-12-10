@@ -66,3 +66,5 @@ Kalender koblet til autentisert /calendar-alert i eksisterende Worker. Slumre 5/
 Kalendervarsel mottatt på låst iPhone ifølge bruker. Nytt slumrevindu åpnes via calendarId fra eksisterende Worker, service worker release4, valg 5/15/30/60, utført og avslutt. Ingen Cloudflare-endring. Enhetstest gjenstår.
 
 Rettet åpning av slumrevindu: service worker release5 navigerer med avtale-ID i URL også for eksisterende vindu; reserve-ID fra push-tag; venter på avtaledata. Worker-koden bekreftet å sende calendarId. Ny iPhone-test gjenstår.
+
+Kalenderknappen og Data-knappen har nå lik bredde med to like grid-kolonner. Kun visuell endring. iPhone-test gjenstår.
