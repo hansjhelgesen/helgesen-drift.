@@ -90,3 +90,5 @@ Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedme
 Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv kunde utelates. Velger kunde uten å bekrefte byttet automatisk. Enhetstest gjenstår.
 
 Bytt kunde: fjernet duplisert favorittscript, beholdt én visning nederst etter Lagre og bytt/Avbryt. Enhetstest gjenstår.
+
+Kundebytte avslutter og lagrer gammel økt med bilder, notat og produkter. Ny kunde velges i Klokka med tidligere produkt, men ingen aktiv økt før Start arbeidsdag. Skjulte produktvalg og bekreftelse i byttedialog. Enhetstest gjenstår.
