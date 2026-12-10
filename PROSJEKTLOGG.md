@@ -88,3 +88,5 @@ Skjul kameraets filvelger med display:none!important slik at global input-stil i
 Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedmeny. Skjul Pause/Bytt kunde på oppstartssiden. Favorittknapp i kunderegister, boolean favorite på kunde, hurtigvalg i to kolonner i Klokka. Enhetstest og synkroniseringstest gjenstår.
 
 Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv kunde utelates. Velger kunde uten å bekrefte byttet automatisk. Enhetstest gjenstår.
+
+Fjernet generelle og utdaterte infotekster i Klokka, Data og værpanel. Skjult clockHint, beholdt status, GPS/personvern/kildeinformasjon og sikkerhetsadvarsler. Enhetstest gjenstår.
