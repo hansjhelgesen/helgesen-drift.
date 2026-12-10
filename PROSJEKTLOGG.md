@@ -68,3 +68,5 @@ Kalendervarsel mottatt på låst iPhone ifølge bruker. Nytt slumrevindu åpnes 
 Rettet åpning av slumrevindu: service worker release5 navigerer med avtale-ID i URL også for eksisterende vindu; reserve-ID fra push-tag; venter på avtaledata. Worker-koden bekreftet å sende calendarId. Ny iPhone-test gjenstår.
 
 Kalenderknappen og Data-knappen har nå lik bredde med to like grid-kolonner. Kun visuell endring. iPhone-test gjenstår.
+
+Rettet konflikt mellom gammel generell redigeringshandler i improvements.js og utvidet kunderedigering i index.html. Generell handler hopper nå over clients, slik at alle 13 kundefelter vises ved redigering. Andre registre uendret. Enhetstest gjenstår.
