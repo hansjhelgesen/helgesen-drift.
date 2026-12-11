@@ -106,3 +106,7 @@ Snøoversikt: sammenleggbare snødager, intervall, temperatur, akkumulert snø o
 
 ### 2026-12-11 – Snøhistorikk
 Knapp under snøprognosen. Sesong 1. oktober–30. april, gruppering per dato/kunde, registrerte timer, brøyteoppdrag, beløp med dagens produktpris eks. mva., eksportstatus og PDF. Leser eksisterende registreringer for Snøbrøyting med traktor uten å endre data. JavaScript syntakskontroll utført; publisering og enhetstest gjenstår.
+
+
+### 2026-12-11 – Slå sammen timer
+Reversibel gruppering via mergeId på originale økter. Samme kunde/dato/prosjekt/produkt/arbeidssted, kun ikke eksporterte. CSV samler arbeid, materiallinjer og PDF beholder originaløkter. Eksportvalg følger gruppen. Syntakskontroll utført, enhetstest og Tripletex-import gjenstår.
