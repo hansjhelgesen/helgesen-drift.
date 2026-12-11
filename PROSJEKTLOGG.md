@@ -96,3 +96,5 @@ Favorittvalg flyttet til trykkbar stjerne foran kundenavn i lukket kundeliste. O
 Tidsavrunding under Data: faktisk tid (sekunder) standard, nærmeste 5/15 eller opp 15. Lokal innstilling per enhet. Nye økter og manuelle timer bruker felles avrunding; CSV/PDF bruker billingEnd og lagrede timer. Tidligere registreringer beholdes. Enhets- og eksporttest gjenstår.
 
 PDF-fakturavedlegg: kompakt tabell per produkt, dato, fra/til via billingEnd, pause, timer og valgfritt beløp. Notater, arbeidssted, prosjekt og varer beholdes. Gjentatt kunde/periode og kolonneoverskrifter ved sideskift. CSV uendret. PDF-visuell test og iPhone-test gjenstår.
+
+Ny standard min15: positiv arbeidstid minst 900 sekunder, deretter faktisk tid i sekunder. Ny lokal innstillingsnøkkel gjør at alle enheter starter med ny standard; øvrige valg fortsatt tilgjengelige. Felles avrundingsfunksjon og eksisterende billingEnd for eksport. Historiske timer uendret. Enhets- og eksporttest gjenstår.
