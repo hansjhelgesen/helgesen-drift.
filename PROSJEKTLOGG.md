@@ -92,3 +92,5 @@ Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv k
 Fjernet generelle og utdaterte infotekster i Klokka, Data og værpanel. Skjult clockHint, beholdt status, GPS/personvern/kildeinformasjon og sikkerhetsadvarsler. Enhetstest gjenstår.
 
 Favorittvalg flyttet til trykkbar stjerne foran kundenavn i lukket kundeliste. Oransje fylt eller grå tom stjerne. Eksisterende favorittdata beholdes. Enhetstest gjenstår.
+
+Tidsavrunding under Data: faktisk tid (sekunder) standard, nærmeste 5/15 eller opp 15. Lokal innstilling per enhet. Nye økter og manuelle timer bruker felles avrunding; CSV/PDF bruker billingEnd og lagrede timer. Tidligere registreringer beholdes. Enhets- og eksporttest gjenstår.
