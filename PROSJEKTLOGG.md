@@ -102,3 +102,7 @@ Ny standard min15: positiv arbeidstid minst 900 sekunder, deretter faktisk tid i
 Stoppknapp i aktiv arbeidsøkt krever sammenhengende hold i 2 sekunder med visuell fremdrift. Avbrytes ved slipp, bevegelse utenfor knapp, skjult app eller avbrutt berøring. Eksisterende lagringsfunksjon beholdt. iPhone-test gjenstår.
 
 Snøoversikt: sammenleggbare snødager, intervall, temperatur, akkumulert snø og estimert grense. Støtter snowPeriods fra worker, faller tilbake på eksisterende hours; manglende detaljer merkes. Worker må eventuelt utvides for hele 7 dager. Enhetstest gjenstår.
+
+
+### 2026-12-11 – Snøhistorikk
+Knapp under snøprognosen. Sesong 1. oktober–30. april, gruppering per dato/kunde, registrerte timer, brøyteoppdrag, beløp med dagens produktpris eks. mva., eksportstatus og PDF. Leser eksisterende registreringer for Snøbrøyting med traktor uten å endre data. JavaScript syntakskontroll utført; publisering og enhetstest gjenstår.
