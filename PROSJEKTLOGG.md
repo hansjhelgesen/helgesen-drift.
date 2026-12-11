@@ -94,3 +94,5 @@ Fjernet generelle og utdaterte infotekster i Klokka, Data og værpanel. Skjult c
 Favorittvalg flyttet til trykkbar stjerne foran kundenavn i lukket kundeliste. Oransje fylt eller grå tom stjerne. Eksisterende favorittdata beholdes. Enhetstest gjenstår.
 
 Tidsavrunding under Data: faktisk tid (sekunder) standard, nærmeste 5/15 eller opp 15. Lokal innstilling per enhet. Nye økter og manuelle timer bruker felles avrunding; CSV/PDF bruker billingEnd og lagrede timer. Tidligere registreringer beholdes. Enhets- og eksporttest gjenstår.
+
+PDF-fakturavedlegg: kompakt tabell per produkt, dato, fra/til via billingEnd, pause, timer og valgfritt beløp. Notater, arbeidssted, prosjekt og varer beholdes. Gjentatt kunde/periode og kolonneoverskrifter ved sideskift. CSV uendret. PDF-visuell test og iPhone-test gjenstår.
