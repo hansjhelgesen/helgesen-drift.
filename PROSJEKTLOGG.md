@@ -90,3 +90,5 @@ Klokka: skjul tre statistikkbokser uten å fjerne beregningsgrunnlag for hovedme
 Bytt kunde: oransje favorittknapper i to kolonner over vanlig kundevalg. Aktiv kunde utelates. Velger kunde uten å bekrefte byttet automatisk. Enhetstest gjenstår.
 
 Fjernet generelle og utdaterte infotekster i Klokka, Data og værpanel. Skjult clockHint, beholdt status, GPS/personvern/kildeinformasjon og sikkerhetsadvarsler. Enhetstest gjenstår.
+
+Favorittvalg flyttet til trykkbar stjerne foran kundenavn i lukket kundeliste. Oransje fylt eller grå tom stjerne. Eksisterende favorittdata beholdes. Enhetstest gjenstår.
