@@ -110,3 +110,7 @@ Knapp under snøprognosen. Sesong 1. oktober–30. april, gruppering per dato/ku
 
 ### 2026-12-11 – Slå sammen timer
 Reversibel gruppering via mergeId på originale økter. Samme kunde/dato/prosjekt/produkt/arbeidssted, kun ikke eksporterte. CSV samler arbeid, materiallinjer og PDF beholder originaløkter. Eksportvalg følger gruppen. Syntakskontroll utført, enhetstest og Tripletex-import gjenstår.
+
+
+### 2026-12-16 – Fremhevet sjudagersvarsel
+Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i sammendrag og utvidet snøpanel. Sammendraget kan brytes over flere linjer. Ingen endring i varslingslogikk. Enhetstest gjenstår.
