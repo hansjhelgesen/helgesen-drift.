@@ -114,3 +114,5 @@ Reversibel gruppering via mergeId på originale økter. Samme kunde/dato/prosjek
 
 ### 2026-12-16 – Fremhevet sjudagersvarsel
 Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i sammendrag og utvidet snøpanel. Sammendraget kan brytes over flere linjer. Ingen endring i varslingslogikk. Enhetstest gjenstår.
+
+2026-12-16: Endret fremhevet sjudagersvarsel fra oransje til lys rød for kontrast mot mørk bakgrunn.
