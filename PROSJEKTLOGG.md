@@ -120,3 +120,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-16: Diskret animert snøfall i snøvarslingsboksen ved positiv 24t- eller sjudagersprognose. CSS, ingen eksterne tjenester, ingen blokkering av trykk, respekterer redusert bevegelse. Enhetstest gjenstår.
 
 2026-12-16: Flyttet snølaget inn i synlig summary (lukket details skjuler øvrige barn), større og tydeligere fnugg. Ved redusert bevegelse vises statiske fnugg. iPhone-test gjenstår.
+
+2026-12-16: Alle animerte snøfnugg vises som snøkrystaller, ikke prikker, størrelse 15–23 px.
