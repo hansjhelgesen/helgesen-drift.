@@ -116,3 +116,5 @@ Reversibel gruppering via mergeId på originale økter. Samme kunde/dato/prosjek
 Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i sammendrag og utvidet snøpanel. Sammendraget kan brytes over flere linjer. Ingen endring i varslingslogikk. Enhetstest gjenstår.
 
 2026-12-16: Endret fremhevet sjudagersvarsel fra oransje til lys rød for kontrast mot mørk bakgrunn.
+
+2026-12-16: Diskret animert snøfall i snøvarslingsboksen ved positiv 24t- eller sjudagersprognose. CSS, ingen eksterne tjenester, ingen blokkering av trykk, respekterer redusert bevegelse. Enhetstest gjenstår.
