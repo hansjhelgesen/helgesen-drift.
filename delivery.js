@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const q=id=>document.getElementById(id), el=(tag,t)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e};
+const q=id=>document.getElementById(id), el=(tag,t)=>{const e=document.createElement(tag);if(tag==='dialog')e.classList.add('hd-delivery-dialog');if(t!==undefined)e.textContent=t;return e};
 const day=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 let db, rows=[], selected=day(), owner='', edit=null;
 const account=()=>window.firebase?.apps?.find(a=>a.name==='helgesen-drift-v04')?.auth().currentUser?.uid||'';
