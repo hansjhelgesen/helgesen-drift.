@@ -168,3 +168,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 2.6 – én navigasjonsknapp til Google Maps med bilmodus og navigasjonsforespørsel. Innebygd kart beholdt. Syntaks kontrollert, iPhone-test gjenstår.
 
 2026-12-22: Versjon 2.7 – tydelig merket valgfri ønsket leveringstid ved avhuking av kunde. Feltets omslag skjules når kunden ikke er valgt. Eksisterende lagring per levering og tidssortering beholdt. Syntaks kontrollert; iPhone-test gjenstår.
+
+2026-12-22: Versjon 2.8 – gratis søk i Brønnøysundregistrenes enheter og underenheter ved kundenavn, Kartverkets adressesøk ved gateadresse. Valg fyller tilgjengelige felter i nytt kundeskjema. Manuell registrering beholdt. Syntaks kontrollert; API og iPhone ikke testet.
