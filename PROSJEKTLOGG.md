@@ -130,3 +130,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Komprimert hovedmeny på mobil, skjult undertekster (aktiv klokke beholdes), mindre snøpanel og beløpsfelt. Wake Lock bare aktiv økt med Snøbrøyting med traktor eller åpen aktiv leveringsmodus. Start/Avslutt leveringer, lukking avslutter modus. iOS kan avvise wake lock; enhetstest gjenstår.
 
 2026-12-22: Tydelige hvite feltnavn, mørke inndatafelt og hjelpetekster i leveringsskjema. iPhone-test gjenstår.
+
+2026-12-22: Mottakersøk fra tre tegn, lokale favoritter/tidligere leveringer og gratis Brønnøysund underenheter API. Fyller navn, adresse og tilgjengelig telefon. Ingen privatpersonoppslag. Syntaks kontrollert; API og iPhone-test gjenstår.
