@@ -156,3 +156,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 2.0 – kompakt arbeidsliste med tre antallsfelt, eget leveringsvindu, Geonorge og OpenStreetMap kart med navigasjonsreserve, bilder og bekreftelse tilbake til listen. Favorittvalg fjernet fra leveringskort. Syntaks kontrollert; kart, CSP og iPhone-visning ikke testet.
 
 2026-12-22: Versjon 2.1 – fokus på overskrift ved åpning av leveranseliste, dagens dato velges automatisk. Datovelger beholdes for manuelt valg. Syntaks kontrollert; iPhone-test gjenstår.
+
+2026-12-22: Versjon 2.2 – skjermlås hindres i leveringsdetaljer åpnet fra arbeidslisten, ikke i selve listen. Bekreftet levert lagres før retur til oppdatert liste. Snøbrøyting uendret. Syntaks kontrollert, iPhone-test gjenstår.
