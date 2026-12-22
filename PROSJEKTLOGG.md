@@ -142,3 +142,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 1.3 – åpner favorittplanlegging automatisk når dagens liste er tom; Lag dagens leveranseliste, separat arbeidsliste med tillegg fra favoritter, manuell registrering, redigering/sletting og eksisterende kronologisk sortering. Eksisterende leveranser beholdes, ingen overskriving. Syntaks kontrollert, iPhone-test gjenstår.
 
 2026-12-22: Versjon 1.4 – egen inngangsmeny Planlegg leveranser, Dagens leveranseliste, Favoritter. Direkte opprettelse av favoritt uten levering, tilbakeknapp og justert datofelt. Syntaks kontrollert; iPhone-test gjenstår.
+
+2026-12-22: Versjon 1.5 – synlig rediger/slett, utførte leveranser samlet per valgt dato, månedsrapport PDF med alle statuser, deling via systemets e-post/delemeny (mottaker må velges manuelt), nedlasting som reserve. Bilder ikke inkludert i PDF. Syntaks kontrollert; PDF-visning og iPhone-test gjenstår.
