@@ -162,3 +162,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 2.3 – fjernet start/stopp leveringer og tilhørende avslutningsbekreftelse. Automatisk skjermlåsfunksjon i leveringsdetaljer beholdt. Syntaks kontrollert, iPhone-test gjenstår.
 
 2026-12-22: Versjon 2.4 – tydelig Tilbake-knapp ved valg av leveringssteder, lukker uten lagring. Syntaks kontrollert, iPhone-test gjenstår.
+
+2026-12-22: Versjon 2.5 – felles breddebegrensninger for alle vareleveringsdialoger, dato/tid/måned og øvrige inndata, knapper og kart. Avkrysningsbokser unntatt. JavaScript syntaks kontrollert; iPhone-visning gjenstår.
