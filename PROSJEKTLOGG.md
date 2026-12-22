@@ -140,3 +140,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 1.2 – tillater flere leveringer til samme mottaker samme dag med bekreftelse før lagring. Synlig dato, valgt-antall, avkrysningsbokser og mørkt datofelt. Syntaks kontrollert; iPhone-test gjenstår.
 
 2026-12-22: Versjon 1.3 – åpner favorittplanlegging automatisk når dagens liste er tom; Lag dagens leveranseliste, separat arbeidsliste med tillegg fra favoritter, manuell registrering, redigering/sletting og eksisterende kronologisk sortering. Eksisterende leveranser beholdes, ingen overskriving. Syntaks kontrollert, iPhone-test gjenstår.
+
+2026-12-22: Versjon 1.4 – egen inngangsmeny Planlegg leveranser, Dagens leveranseliste, Favoritter. Direkte opprettelse av favoritt uten levering, tilbakeknapp og justert datofelt. Syntaks kontrollert; iPhone-test gjenstår.
