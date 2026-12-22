@@ -136,3 +136,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Synlig appversjon 1.0 innført som ny referanse for Helgesen Drift. Øk versjonsnummer ved hver fremtidig publisert appoppdatering og loggfør endringene. Interne database- og Firebase-versjoner beholdes uendret.
 
 2026-12-22: Versjon 1.1 – Velg nye leveringer: flervalg fra favoritter på valgt dato, valgfri leveringstid per mottaker, samlet lokal transaksjon, sperrer allerede registrert navn/adresse samme dag i flervalg. Ingen kopiering av ordre, bilder eller status. Syntaks kontrollert, iPhone-test gjenstår.
+
+2026-12-22: Versjon 1.2 – tillater flere leveringer til samme mottaker samme dag med bekreftelse før lagring. Synlig dato, valgt-antall, avkrysningsbokser og mørkt datofelt. Syntaks kontrollert; iPhone-test gjenstår.
