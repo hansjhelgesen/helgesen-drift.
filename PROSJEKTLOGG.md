@@ -146,3 +146,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 1.5 – synlig rediger/slett, utførte leveranser samlet per valgt dato, månedsrapport PDF med alle statuser, deling via systemets e-post/delemeny (mottaker må velges manuelt), nedlasting som reserve. Bilder ikke inkludert i PDF. Syntaks kontrollert; PDF-visning og iPhone-test gjenstår.
 
 2026-12-22: Versjon 1.6 – egen leveringshistorikk med utførte leveranser gruppert etter registrert leveringsdato, nyeste først, eksisterende redigering/bilder/gjenåpning, PDF-månedsrapport flyttet hit. Dagens liste viser bare ikke utførte. Rapportens alle statuser beholdes. Syntaks kontrollert, iPhone-test gjenstår.
+
+2026-12-22: Versjon 1.7 – kunderegister med søk, redigering og favorittstjerne. Eksisterende maler regnes som favoritter, nye kunder ikke som standard. Planlegging viser favoritter med valg for alle. Import ikke implementert ennå. Lokal lagring uendret; syntaks kontrollert, iPhone-test gjenstår.
