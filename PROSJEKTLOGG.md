@@ -150,3 +150,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Versjon 1.7 – kunderegister med søk, redigering og favorittstjerne. Eksisterende maler regnes som favoritter, nye kunder ikke som standard. Planlegging viser favoritter med valg for alle. Import ikke implementert ennå. Lokal lagring uendret; syntaks kontrollert, iPhone-test gjenstår.
 
 2026-12-22: Versjon 1.8 – etter vellykket bildelagring vises bekreftelsesdialog med Merk som levert, Ta et bilde til og Tilbake til leveransen. Ingen automatisk leveringsbekreftelse. Syntaks kontrollert; iPhone-test gjenstår.
+
+2026-12-22: Versjon 1.9 – kunderegister visuelt tilpasset godkjent skisse: to antallsfelt, faner, søk, kundekort med navn/poststed og stjerner. Importknapp avventer importfunksjon. Syntaks kontrollert, visuell iPhone-test gjenstår.
