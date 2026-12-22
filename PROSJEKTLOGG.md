@@ -124,3 +124,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-16: Alle animerte snøfnugg vises som snøkrystaller, ikke prikker, størrelse 15–23 px.
 
 2026-12-22: Varelevering test 1: egen knapp, separat lokal IndexedDB per innlogget UID, dato, mottaker, adresse, telefon, ordre, varer, navigasjon, komprimerte bilder, levert/avvik, redigering/sletting. Ingen skysynk eller backup ennå; kun fiktive testdata før sikkerhetsgjennomgang. JS syntakskontroll utført; enhetstest gjenstår.
+
+2026-12-22: Varelevering test 2: gratis Geonorge adressesøk med manuell reserve, valgfri leveringstid og kronologisk sortering, lokale favorittmaler uten bilder, ordrenummer eller leveringsstatus. Syntaks kontrollert, API og iPhone ikke testet.
