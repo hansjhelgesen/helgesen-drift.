@@ -132,3 +132,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 2026-12-22: Tydelige hvite feltnavn, mørke inndatafelt og hjelpetekster i leveringsskjema. iPhone-test gjenstår.
 
 2026-12-22: Mottakersøk fra tre tegn, lokale favoritter/tidligere leveringer og gratis Brønnøysund underenheter API. Fyller navn, adresse og tilgjengelig telefon. Ingen privatpersonoppslag. Syntaks kontrollert; API og iPhone-test gjenstår.
+
+2026-12-22: Synlig appversjon 1.0 innført som ny referanse for Helgesen Drift. Øk versjonsnummer ved hver fremtidig publisert appoppdatering og loggfør endringene. Interne database- og Firebase-versjoner beholdes uendret.
