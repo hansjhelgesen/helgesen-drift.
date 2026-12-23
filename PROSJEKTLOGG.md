@@ -175,3 +175,5 @@ Ved forventet snø vises sjudagerslinjen i oransje, 17 px og fet skrift, både i
 
 
 2026-12-23: Versjon 3.0 – valgfri leveringsrekkefølge (positivt heltall) i manuell registrering, redigering og flervalg av kunder. Nummererte leveranser sorteres numerisk først, deretter følger øvrige leveranser etter ønsket klokkeslett. Bekreftet levert lagrer fortsatt faktisk tidspunkt i eksisterende completed-felt; knappen sperres mens lagring pågår. Faktisk klokkeslett vises i historikk, detaljer og kompakt PDF med egen statuskolonne, dato ved levering på annen dag enn planlagt, alle statuser og eksisterende ordre-/vare-/merknadsopplysninger. Ingen endring i lagring, tidligere data eller kostnader. Syntaks, sortering, tidsformat og PDF testet lokalt med fiktive leveranser (60 leveranser: 6 til 3 sider), inkludert lang tekst; enhetstest på iPhone gjenstår.
+
+2026-12-23: Versjon 3.1 – økt høyde på de oransje hovedmenyknappene på mobil, responsivt opptil 58 px etter skjermhøyden. Mindre skjermer beholder kompakt visning, aktiv klokke, snøvarsel, beløpsfelt og øvrige sider er uendret. iPhone-visning gjenstår.
