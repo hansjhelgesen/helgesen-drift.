@@ -11,14 +11,114 @@ function actualTime(x,withDate=false){if(x.status!=='done'||!x.completed)return 
 const account=()=>window.firebase?.apps?.find(a=>a.name==='helgesen-drift-v04')?.auth().currentUser?.uid||'';
 const openDB=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('helgesen-delivery-test',1);r.onupgradeneeded=()=>r.result.createObjectStore('deliveries',{keyPath:'key'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 const req=(mode,fn)=>new Promise((resolve,reject)=>{const t=db.transaction('deliveries',mode),r=fn(t.objectStore('deliveries'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error)});
-async function load(){if(account()!==owner)throw Error('Logg inn på nytt.');rows=(await req('readonly',s=>s.getAll())).filter(x=>x.owner===owner);draw()}
-async function put(x){if(!owner||account()!==owner)throw Error('Logg inn på nytt.');await req('readwrite',s=>s.put(x));await load()}
+
+// Customers have their own Firestore record type. Actual deliveries and photos stay in IndexedDB.
+// Existing customer rows are migrated only after a server snapshot. Local edits/deletes are
+// durably queued in the same row, and remote deletions are retained as cloud tombstones.
+const CUSTOMER_KIND='delivery_customer';
+let customerSession=null,customerLocalQueue=Promise.resolve(),customerSyncLabel='',customerViewRefresh=null,customerStatusRefresh=null;
+const customerLocal=fn=>{const task=customerLocalQueue.catch(()=>{}).then(fn);customerLocalQueue=task.catch(()=>{});return task};
+const customerCurrent=s=>!!s&&customerSession===s&&owner===s.uid&&account()===s.uid;
+const customerDocId=id=>CUSTOMER_KIND+'_'+id;
+function customerData(x){return {id:String(x.id),name:String(x.name??''),address:String(x.address??''),phone:String(x.phone??''),goods:String(x.goods??''),favorite:x.favorite!==false,template:true}}
+function cloudCustomer(doc){const x=doc.data();if(!x||x.kind!==CUSTOMER_KIND||typeof x.id!=='string'||!x.id||x.id.includes('/')||doc.id!==customerDocId(x.id))return null;if(x.deleted===true)return {id:x.id,deleted:true};if(x.deleted!==false||!x.value||x.value.id!==x.id||x.value.template!==true||typeof x.value.name!=='string'||typeof x.value.address!=='string')return null;return {id:x.id,deleted:false,value:customerData(x.value)}}
+function customerFromCloud(s,c){return {...c.value,key:s.uid+':'+c.id,owner:s.uid,status:'pending',photos:[],_customerSync:'clean'}}
+function customerSyncStatus(s,message){if(!customerCurrent(s))return;customerSyncLabel=message;customerStatusRefresh?.()}
+function stopCustomerSync(){const s=customerSession;customerSession=null;customerSyncLabel='';if(s){s.unsubscribe?.();clearTimeout(s.retry)}}
+async function load(){const uid=owner;if(!uid||account()!==uid)throw Error('Logg inn på nytt.');const all=await req('readonly',s=>s.getAll());if(account()!==uid||owner!==uid)throw Error('Logg inn på nytt.');rows=all.filter(x=>x.owner===uid&&!x._customerDeleted);draw()}
+async function refreshCustomerRows(s){if(!customerCurrent(s))return;await load();if(customerCurrent(s))customerViewRefresh?.()}
+function localCustomerRows(uid){return req('readonly',store=>store.getAll()).then(all=>all.filter(x=>x.owner===uid&&x.template))}
+async function reconcileCustomers(s,records,full=false){
+ return customerLocal(async()=>{
+  if(!customerCurrent(s))return;
+  const local=await localCustomerRows(s.uid);if(!customerCurrent(s))return;
+  const localById=new Map(local.map(x=>[x.id,x])),ops=[];
+  for(const remote of records.values()){
+   const old=localById.get(remote.id);
+   if(old?._customerSync==='dirty')continue; // A local edit or deletion is not overwritten by an older snapshot.
+   if(remote.deleted){if(old)ops.push({key:old.key,remove:true});continue}
+   if(old&&!old._customerSync&&JSON.stringify(customerData(old))!==JSON.stringify(remote.value)){
+    // A first-device ID collision must preserve both versions, never silently replace unsynced data.
+    const id=crypto.randomUUID();ops.push({row:{...old,id,key:s.uid+':'+id,_customerSync:'dirty',_customerRevision:crypto.randomUUID()}});
+   }
+   if(!old||old._customerSync!=='clean'||JSON.stringify(customerData(old))!==JSON.stringify(remote.value))ops.push({row:customerFromCloud(s,remote)});
+  }
+  if(full)for(const old of local)if(old._customerSync==='clean'&&!records.has(old.id)){
+    // Only an explicit tombstone is allowed to remove a local customer.
+    ops.push({row:{...old,_customerSync:'dirty',_customerRevision:crypto.randomUUID()}});
+  }
+  if(ops.length&&customerCurrent(s)){await req('readwrite',store=>{let last;for(const op of ops)last=op.remove?store.delete(op.key):store.put(op.row);return last});await refreshCustomerRows(s)}
+ });
+}
+function customerPayload(x){const deleted=!!x._customerDeleted,data={kind:CUSTOMER_KIND,id:x.id,deleted,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(!deleted)data.value=customerData(x);return data}
+function customerStillSame(a,b){return !!a&&a._customerSync===b._customerSync&&a._customerRevision===b._customerRevision&&!!a._customerDeleted===!!b._customerDeleted&&JSON.stringify(customerData(a))===JSON.stringify(customerData(b))}
+async function ackCustomer(s,sent){
+ return customerLocal(async()=>{
+  if(!customerCurrent(s))return;
+  const now=await req('readonly',store=>store.get(sent.key));if(!customerCurrent(s)||!customerStillSame(now,sent))return;
+  if(sent._customerDeleted)await req('readwrite',store=>store.delete(sent.key));
+  else {const clean={...now,_customerSync:'clean'};delete clean._customerRevision;await req('readwrite',store=>store.put(clean))}
+  await refreshCustomerRows(s);
+ });
+}
+function scheduleCustomerSync(s){if(!customerCurrent(s)||s.retry)return;s.retry=setTimeout(()=>{s.retry=null;if(customerCurrent(s)&&!document.hidden)void flushCustomers(s)},15000)}
+async function flushCustomers(s){
+ if(!customerCurrent(s)||!s.ready||s.flushing)return;s.flushing=true;
+ try{
+  while(customerCurrent(s)&&s.ready){
+   const pending=(await localCustomerRows(s.uid)).filter(x=>x._customerSync!=='clean');
+   if(!customerCurrent(s))return;
+   if(!pending.length){customerSyncStatus(s,'Kunderegister synkronisert');break}
+   customerSyncStatus(s,'Synkroniserer kunderegister …');
+   for(const x of pending){
+    if(!customerCurrent(s)||!s.ready)return;
+    const ref=s.ref.doc(customerDocId(x.id));
+    if(x._customerSync==='dirty')await ref.set(customerPayload(x));
+    else {
+     // Legacy rows are uploaded only if there is no cloud record (including a deletion).
+     const existing=await s.firestore.runTransaction(async tx=>{if(!customerCurrent(s))throw Error('Kontoen er endret.');const doc=await tx.get(ref);if(doc.exists){const c=cloudCustomer(doc);if(!c)throw Error('Ukjent kundeformat i skyen.');return c}tx.set(ref,customerPayload(x));return null});
+     if(existing){await reconcileCustomers(s,new Map([[existing.id,existing]]));continue}
+    }
+    await ackCustomer(s,x);
+   }
+  }
+ }catch(e){customerSyncStatus(s,'Kunder lagret lokalt – synkronisering venter'+(e.code==='permission-denied'?' (mangler tilgang)':'')+'.');scheduleCustomerSync(s)}
+ finally{s.flushing=false}
+}
+function startCustomerSync(){
+ if(!owner||account()!==owner||!db)return;
+ if(customerCurrent(customerSession)&&!customerSession.failed){void flushCustomers(customerSession);return}
+ stopCustomerSync();
+ const app=window.firebase?.apps?.find(a=>a.name==='helgesen-drift-v04');
+ if(!app||app.auth().currentUser?.uid!==owner)return;
+ const firestore=app.firestore(),s={uid:owner,firestore,ref:firestore.collection('users').doc(owner).collection('records'),ready:false,flushing:false,failed:false,retry:null};
+ customerSession=s;customerSyncStatus(s,'Synkroniserer kunderegister …');
+ s.unsubscribe=s.ref.where('kind','==',CUSTOMER_KIND).onSnapshot({includeMetadataChanges:true},async snap=>{
+  if(!customerCurrent(s))return;
+  if(snap.metadata?.fromCache){s.ready=false;customerSyncStatus(s,'Kunder lagret lokalt – venter på nett.');return}
+  if(snap.metadata?.hasPendingWrites)return;
+  try{
+   const data=new Map();for(const doc of snap.docs){const c=cloudCustomer(doc);if(!c)throw Error('Ukjent kundeformat i skyen.');data.set(c.id,c)}
+   await reconcileCustomers(s,data,true);if(!customerCurrent(s))return;s.ready=true;void flushCustomers(s);
+  }catch(e){s.ready=false;customerSyncStatus(s,'Kundesynkronisering ikke klar. Lokale kunder beholdes.')}
+ },e=>{s.failed=true;s.ready=false;customerSyncStatus(s,'Kundesynkronisering ikke klar – '+(e.code==='permission-denied'?'mangler tilgang.':'kontroller internett.'))});
+}
+async function saveCustomer(x,deleted=false){
+ const uid=owner;if(!uid||account()!==uid||x.owner!==uid)throw Error('Logg inn på nytt.');
+ await customerLocal(async()=>{if(owner!==uid||account()!==uid)throw Error('Logg inn på nytt.');await req('readwrite',store=>store.put({...x,_customerSync:'dirty',_customerDeleted:deleted,_customerRevision:crypto.randomUUID()}));await load();customerViewRefresh?.()});
+ startCustomerSync();
+ if(customerCurrent(customerSession)){customerSyncStatus(customerSession,'Kunde lagret – synkroniserer …');void flushCustomers(customerSession)}
+}
+async function put(x){if(!owner||account()!==owner||x.owner!==owner)throw Error('Logg inn på nytt.');if(x.template){await saveCustomer(x);return}await req('readwrite',s=>s.put(x));await load()}
+window.addEventListener('online',()=>{if(account()===owner&&owner)startCustomerSync()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&owner){if(account()!==owner)stopCustomerSync();else startCustomerSync()}});
+
 const button=(t,fn,cls='secondary')=>{const b=el('button',t);b.type='button';b.className=cls;b.onclick=async()=>{try{await fn()}catch(e){alert('Kunne ikke fullføre: '+e.message)}};return b};
 const d=el('dialog');d.classList.add('hd-delivery-screen','hd-delivery-layout');d.id='hdDelivery';d.style.cssText='width:min(94vw,580px);max-height:90dvh;overflow:auto;background:#252628;color:white;border:1px solid #666;border-radius:16px;padding:16px';document.body.append(d);
 const heading=el('h2','Dagens leveranseliste');heading.style.color='#ffad50';heading.tabIndex=-1;heading.setAttribute('autofocus','');const dailyHead=el('div');dailyHead.className='hd-delivery-head';dailyHead.append(heading);const date=el('input');date.style.cssText='display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#34363a;color:#fff;color-scheme:dark;min-height:44px';date.type='date';date.style.setProperty('width','100%','important');date.style.setProperty('min-width','0','important');date.style.setProperty('max-width','100%','important');date.style.setProperty('margin','0','important');date.value=selected;date.onchange=()=>{selected=date.value||day();heading.textContent=selected===day()?'Dagens leveranseliste':'Leveranseliste';draw();list.scrollTop=0};dailyHead.append(date);
 const stats=el('div'), list=el('div');list.className='hd-delivery-scroll';stats.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0';d.style.boxSizing='border-box';date.style.setProperty('box-sizing','border-box','important');dailyHead.append(stats);const dailyFooter=el('div');dailyFooter.className='hd-delivery-footer';dailyFooter.append(button('＋ Legg til levering',()=>{const v=el('dialog');v.style.cssText=d.style.cssText;v.append(button('Velg fra kunder',()=>{v.close();bulk()},'primary'),button('Ny levering manuelt',()=>{v.close();form(null)}),button('Avbryt',()=>v.close()));v.onclose=()=>v.remove();document.body.append(v);v.showModal()}),button('Tilbake',()=>{d.close();showDeliveryMenu()}));d.append(dailyHead,list,dailyFooter);
 const f=el('dialog');f.classList.add('hd-delivery-screen');f.style.cssText=d.style.cssText;document.body.append(f);
-function form(x,template=null,favoriteOnly=false,customerContext={view:'fav',query:''}){edit=x;f.oncancel=favoriteOnly?e=>{e.preventDefault();f.close();favorites(customerContext)}:null;const formTitle=el('h2',favoriteOnly?(x?'Rediger kunde':'Ny kunde'):x?'Rediger levering':'Ny levering');formTitle.tabIndex=-1;formTitle.setAttribute('autofocus','');f.replaceChildren(formTitle);const fm=el('form'), fields={};for(const [k,label,type] of [['name','Mottaker','text'],['address','Adresse inkl. poststed','text'],['phone','Telefon','tel'],['order','Ordrenummer','text'],['goods','Varer / leveringsinstruks','text'],['date','Leveringsdato','date'],['time','Ønsket leveringstid','time'],['sequence','Leveringsrekkefølge (valgfritt)','number']]){if(favoriteOnly&&['order','date','time','sequence'].includes(k))continue;const l=el('label'),i=el('input'),caption=el('span',label);l.style.cssText='display:block;color:#fff;margin:10px 0 6px;font-size:14px;font-weight:600';caption.style.cssText='display:block;color:#fff;margin-bottom:5px';l.append(caption);i.style.cssText='display:block;width:100%;box-sizing:border-box;background:#34363a;color:#fff;border:1px solid #777;border-radius:8px;padding:10px;min-height:44px;font-size:16px;color-scheme:dark';i.placeholder=({name:'Navn på mottaker',address:'Søk etter gateadresse',phone:'Telefonnummer',order:'Ordrenummer',goods:'Varer eller leveringsinstruksjoner'})[k]||'';i.setAttribute('aria-label',label);i.type=type;if(k==='sequence')sequenceInput(i);i.value=x?.[k]??(k==='date'?selected:template?.[k]??'');i.required=['name','address','date'].includes(k);l.append(i);fm.append(l);fields[k]=i;if(k==='address')addressSearch(i,l)}recipientSearch(fields);const save=el('button','Lagre');save.className='primary';save.type='submit';fm.append(save);if(favoriteOnly&&x?.template){const remove=button('Slett kunde',async()=>{if(!confirm('Slette '+x.name+' fra kunderegisteret og favorittene? Tidligere og planlagte leveranser beholdes.'))return;if(!owner||account()!==owner||x.owner!==owner)throw Error('Logg inn på nytt.');remove.disabled=true;save.disabled=true;try{await req('readwrite',s=>s.delete(x.key));await load();f.close();favorites(customerContext)}finally{remove.disabled=false;save.disabled=false}});remove.style.background='#873b35';remove.style.color='#fff';fm.append(remove)}fm.append(button('Avbryt',()=>{f.close();if(favoriteOnly)favorites(customerContext)}));fm.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{const id=x?.id||crypto.randomUUID();const v={...x,id,key:owner+':'+id,owner,status:x?.status||'pending',photos:x?.photos||[]};for(const k in fields)v[k]=k==='sequence'?sequenceValue(fields[k]):fields[k].value.trim();if(favoriteOnly){if(rows.some(y=>y.template&&y.id!==v.id&&customerKey(y)===customerKey(v)))throw Error('Kunden finnes allerede.');v.template=true;v.favorite=x?isFav(x):false;await put(v);f.close();favorites(x?customerContext:{view:'all',query:''});return}await put(v);selected=v.date;date.value=selected;draw();f.close()}catch(e){alert(e.message)}finally{save.disabled=false}};f.append(fm);f.scrollTop=0;f.showModal();formTitle.focus({preventScroll:true})}
+function form(x,template=null,favoriteOnly=false,customerContext={view:'fav',query:''}){edit=x;f.oncancel=favoriteOnly?e=>{e.preventDefault();f.close();favorites(customerContext)}:null;const formTitle=el('h2',favoriteOnly?(x?'Rediger kunde':'Ny kunde'):x?'Rediger levering':'Ny levering');formTitle.tabIndex=-1;formTitle.setAttribute('autofocus','');f.replaceChildren(formTitle);const fm=el('form'), fields={};for(const [k,label,type] of [['name','Mottaker','text'],['address','Adresse inkl. poststed','text'],['phone','Telefon','tel'],['order','Ordrenummer','text'],['goods','Varer / leveringsinstruks','text'],['date','Leveringsdato','date'],['time','Ønsket leveringstid','time'],['sequence','Leveringsrekkefølge (valgfritt)','number']]){if(favoriteOnly&&['order','date','time','sequence'].includes(k))continue;const l=el('label'),i=el('input'),caption=el('span',label);l.style.cssText='display:block;color:#fff;margin:10px 0 6px;font-size:14px;font-weight:600';caption.style.cssText='display:block;color:#fff;margin-bottom:5px';l.append(caption);i.style.cssText='display:block;width:100%;box-sizing:border-box;background:#34363a;color:#fff;border:1px solid #777;border-radius:8px;padding:10px;min-height:44px;font-size:16px;color-scheme:dark';i.placeholder=({name:'Navn på mottaker',address:'Søk etter gateadresse',phone:'Telefonnummer',order:'Ordrenummer',goods:'Varer eller leveringsinstruksjoner'})[k]||'';i.setAttribute('aria-label',label);i.type=type;if(k==='sequence')sequenceInput(i);i.value=x?.[k]??(k==='date'?selected:template?.[k]??'');i.required=['name','address','date'].includes(k);l.append(i);fm.append(l);fields[k]=i;if(k==='address')addressSearch(i,l)}recipientSearch(fields);const save=el('button','Lagre');save.className='primary';save.type='submit';fm.append(save);if(favoriteOnly&&x?.template){const remove=button('Slett kunde',async()=>{if(!confirm('Slette '+x.name+' fra kunderegisteret og favorittene? Tidligere og planlagte leveranser beholdes.'))return;if(!owner||account()!==owner||x.owner!==owner)throw Error('Logg inn på nytt.');remove.disabled=true;save.disabled=true;try{await saveCustomer(x,true);f.close();favorites(customerContext)}finally{remove.disabled=false;save.disabled=false}});remove.style.background='#873b35';remove.style.color='#fff';fm.append(remove)}fm.append(button('Avbryt',()=>{f.close();if(favoriteOnly)favorites(customerContext)}));fm.onsubmit=async e=>{e.preventDefault();save.disabled=true;try{const id=x?.id||crypto.randomUUID();const v={...x,id,key:owner+':'+id,owner,status:x?.status||'pending',photos:x?.photos||[]};for(const k in fields)v[k]=k==='sequence'?sequenceValue(fields[k]):fields[k].value.trim();if(favoriteOnly){if(rows.some(y=>y.template&&y.id!==v.id&&customerKey(y)===customerKey(v)))throw Error('Kunden finnes allerede.');v.template=true;v.favorite=x?isFav(x):false;await put(v);f.close();favorites(x?customerContext:{view:'all',query:''});return}await put(v);selected=v.date;date.value=selected;draw();f.close()}catch(e){alert(e.message)}finally{save.disabled=false}};f.append(fm);f.scrollTop=0;f.showModal();formTitle.focus({preventScroll:true})}
 function draw(){list.replaceChildren();const a=rows.filter(x=>!x.template&&x.date===selected).sort(deliverySort),done=a.filter(x=>x.status==='done').length;stats.replaceChildren();for(const [n,t,c] of [[a.length,'Leveranser','#fff'],[done,'Levert','#8ee3a8'],[a.length-done,'Gjenstår','#ffad50']]){const tile=el('div');tile.style.cssText='background:#34363a;border-radius:10px;padding:10px 2px;text-align:center';const num=el('div',n);num.style.cssText='font-size:26px;font-weight:700;color:'+c;const label=el('div',t);label.style.cssText='font-size:12px;color:#bbb';tile.append(num,label);stats.append(tile)}if(a.length===done){const empty=el('p',done?'Alle dagens leveranser er utført.':'Ingen leveringer denne dagen.');empty.style.color='#fff';list.append(empty)}for(const x of a.filter(x=>x.status!=='done')){list.append(deliveryCard(x))}if(history.open)drawHistory()}
 
 function deliveryCard(x){const card=button('',()=>deliveryDetail(x.key));card.style.cssText='display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;background:#303236;border:0;border-radius:12px;padding:14px 10px;margin:8px 0;text-align:left;color:white';const time=el('span');time.style.cssText='color:#ffad50;min-width:58px;max-width:105px;overflow-wrap:anywhere;text-align:center;flex-shrink:0';const n=routeNumber(x);const actual=actualTime(x);if(n!==null&&x.status!=='done'){const nr=el('strong','Nr. '+n);nr.style.cssText='display:block;font-size:18px';time.append(nr)}const clock=el('span',x.status==='done'?(actual||'—'):(x.time||'—'));clock.style.cssText='display:block;font-size:'+(n!==null&&x.status!=='done'?'13px':'15px')+';max-width:100px;white-space:normal';time.append(clock);if(x.status==='done'){const label=el('small','Levert');label.style.cssText='display:block;color:#8ee3a8;font-size:12px';time.prepend(label)}const body=el('span');body.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';const name=el('strong',(x.status==='done'?'✓ ':x.status==='failed'?'! ':'')+x.name);name.style.cssText='display:block;color:'+(x.status==='done'?'#8ee3a8':'#fff');const place=el('span',String(x.address||'').match(/\b\d{4}\s+(.+)$/)?.[1]||x.address);place.style.cssText='display:block;color:#bbb;font-size:13px;margin-top:4px';body.append(name,place);card.append(time,body,el('span','›'));return card}
@@ -55,7 +155,7 @@ function favorites(context={view:'fav',query:''}){
    btn.setAttribute('aria-pressed',String(active));
   }
   const matches=a.filter(x=>(!only||isFav(x))&&matchCustomer(x,search.value));
-  status.textContent=matches.length+(matches.length===1?' kunde':' kunder');
+  status.textContent=matches.length+(matches.length===1?' kunde':' kunder')+(customerSyncLabel?' · '+customerSyncLabel:'');
   if(!matches.length){
    const empty=el('p',search.value.trim()?'Ingen kunder funnet.':!a.length?'Ingen kunder registrert. Trykk på Ny kunde.':'Ingen favoritter ennå. Velg Alle kunder og trykk på stjernen.');
    empty.style.cssText='color:#bbb;text-align:center;font-size:14px;padding:12px 7px;margin:0';list.append(empty);
@@ -77,7 +177,10 @@ function favorites(context={view:'fav',query:''}){
  search.oninput=()=>{render();list.scrollTop=0};
  const actions=el('div');actions.className='hd-customer-actions';actions.append(button('＋ Ny kunde',()=>{const ctx=current();v.close();form(null,null,true,ctx)},'primary'),button('Tilbake',()=>v.close()));
  v.append(h,stats,tabs,search,status,list,actions);
- v.onclose=()=>v.remove();document.body.append(v);render();v.showModal();h.focus({preventScroll:true});
+ const viewRefresh=()=>{if(v.open){const top=list.scrollTop;render();list.scrollTop=top}};
+ const statusRefresh=()=>{if(v.open){const count=rows.filter(x=>x.template&&(!only||isFav(x))&&matchCustomer(x,search.value)).length;status.textContent=count+(count===1?' kunde':' kunder')+(customerSyncLabel?' · '+customerSyncLabel:'')}};
+ customerViewRefresh=viewRefresh;customerStatusRefresh=statusRefresh;
+ v.onclose=()=>{if(customerViewRefresh===viewRefresh){customerViewRefresh=null;customerStatusRefresh=null}v.remove()};document.body.append(v);render();v.showModal();h.focus({preventScroll:true});
 }
 function recipientSearch(fields){const i=fields.name,out=el('div');out.style.cssText='display:grid;gap:5px;margin:5px 0';i.closest('label').after(out);let timer,seq=0,controller;i.autocomplete='off';i.addEventListener('input',()=>{clearTimeout(timer);controller?.abort();const n=++seq,q=i.value.trim();out.replaceChildren();if(q.length<3)return;const add=(name,address,phone,tag)=>{out.append(button(name+(address?' – '+address:'')+' ('+tag+')',()=>{i.value=name;if(address)fields.address.value=address;if(phone)fields.phone.value=phone;seq++;controller?.abort();out.replaceChildren()}))};const seen=new Set();for(const x of rows.filter(x=>x.name?.toLocaleLowerCase('nb-NO').includes(q.toLocaleLowerCase('nb-NO')))){const key=x.name+'|'+x.address;if(seen.has(key))continue;seen.add(key);add(x.name,x.address,x.phone,x.template?(isFav(x)?'Favoritt':'Kunde'):'Tidligere levering');if(seen.size>=5)break}timer=setTimeout(async()=>{controller=new AbortController();try{const url='https://data.brreg.no/enhetsregisteret/api/underenheter?navn='+encodeURIComponent(q)+'&size=8';const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error('Søk utilgjengelig');const data=await res.json();if(n!==seq||!f.open)return;for(const a of data._embedded?.underenheter||[]){const p=a.beliggenhetsadresse;if(!p?.adresse?.length)continue;const address=[p.adresse.join(' '),[p.postnummer,p.poststed].filter(Boolean).join(' ')].filter(Boolean).join(', ');const key=a.navn+'|'+address;if(seen.has(key))continue;seen.add(key);add(a.navn,address,a.telefon||a.mobil||'','Brønnøysund')}if(!out.children.length)out.append(el('small','Ingen treff. Skriv mottaker og adresse manuelt.'))}catch(e){if(n===seq&&e.name!=='AbortError')out.append(el('small','Bedriftssøk utilgjengelig. Du kan registrere manuelt.'))}},450)})}
 
@@ -138,5 +241,5 @@ menuOptions.append(button('Planlegg leveranser',()=>{menu.close();d.showModal();
 const menuFooter=el('div');menuFooter.className='hd-delivery-footer';menuFooter.append(button('Tilbake',()=>menu.close()));
 menu.append(menuHead,menuOptions,menuFooter);document.body.append(menu);
 function showDeliveryMenu(){if(!menu.open)menu.showModal();menuOptions.scrollTop=0;menuTitle.focus({preventScroll:true})}
-const b=q('hdDeliveryOpen');b.onclick=async()=>{try{owner=account();if(!owner){alert('Logg inn under Data før du bruker varelevering.');return}db ||= await openDB();selected=day();date.value=selected;await load();heading.textContent='Dagens leveranseliste';showDeliveryMenu()}catch(e){alert(e.message)}};
+const b=q('hdDeliveryOpen');b.onclick=async()=>{try{owner=account();if(!owner){alert('Logg inn under Data før du bruker varelevering.');return}db ||= await openDB();selected=day();date.value=selected;await load();startCustomerSync();heading.textContent='Dagens leveranseliste';showDeliveryMenu()}catch(e){alert(e.message)}};
 })();
