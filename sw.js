@@ -1,4 +1,4 @@
-const CACHE='helgesen-drift-production-v04-release6';
+const CACHE='helgesen-drift-production-v04-release7';
 const REMINDER_CACHE='helgesen-drift-calendar-reminders-v1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./extra.js','./improvements.js','./sync.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
@@ -28,10 +28,18 @@ self.addEventListener('push',e=>{
   let m={};try{m=e.data?.json()||{}}catch{}
   const tag=String(m.tag||'snow-alert'),id=calendarId(m,tag),stamp=Date.now();
   const record=id?{id,stamp,clickedAt:0}:null;
-  e.waitUntil(Promise.all([
-    record?rememberCalendar(record):Promise.resolve(),
-    self.registration.showNotification(String(m.title||'Helgesen Drift'),{body:String(m.body||'Nytt snøvarsel'),tag,icon:'./icon.svg',data:{url:self.registration.scope,calendarId:id,calendarStamp:stamp}})
-  ]));
+  const title=String(m.title||'Helgesen Drift');
+  const options={body:id?'Trykk på varselet for å slumre eller avslutte.':String(m.body||'Nytt snøvarsel'),tag,icon:'./icon.svg',data:{url:self.registration.scope,calendarId:id,calendarStamp:stamp}};
+  // Safari 18.5+ can open a notification's same-origin URL directly, without
+  // relying on the notificationclick event (which can fail on iOS).
+  // Other browsers ignore this optional property and use the existing handler.
+  if(record){const target=new URL(self.registration.scope);target.searchParams.set('calendarAlert',id);target.searchParams.set('calendarAlertAt',String(stamp));options.navigate=target.href;options.data.url=target.href}
+  const display=self.registration.showNotification(title,options).catch(err=>{
+    if(!record)throw err;
+    const fallback={...options};delete fallback.navigate;
+    return self.registration.showNotification(title,fallback);
+  });
+  e.waitUntil(Promise.all([record?rememberCalendar(record):Promise.resolve(),display]));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
