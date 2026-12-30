@@ -138,6 +138,16 @@ routeStyles.textContent=`
 .hd-route-screen .hd-route-address{display:block;color:#c6c6c8;font-size:11px;line-height:1.3;margin-top:3px;overflow-wrap:anywhere}
 .hd-route-screen .hd-route-warning{display:block;color:#ffbd73;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
 .hd-route-screen .hd-route-row input.hd-route-input{display:block;box-sizing:border-box;width:100%!important;min-width:0!important;max-width:100%!important;height:44px;min-height:44px;appearance:none;border:1px solid #808185;background:#34363a;color:white;border-radius:8px;text-align:center;font:inherit;font-size:16px!important;padding:5px 3px!important;margin:0!important;font-variant-numeric:tabular-nums;color-scheme:dark}
+.hd-route-screen .hd-route-time-wrap{position:relative;min-width:0;width:100%;height:44px}
+.hd-route-screen .hd-route-row input.hd-route-time{appearance:auto;-webkit-appearance:auto;min-inline-size:0!important;font-size:16px!important;padding:5px 2px!important;color-scheme:dark}
+.hd-route-screen .hd-route-time::-webkit-date-and-time-value{text-align:center;margin:0;min-width:0}
+.hd-route-screen .hd-route-time::-webkit-datetime-edit{padding:0}
+.hd-route-screen .hd-route-time::-webkit-datetime-edit-fields-wrapper{padding:0}
+.hd-route-screen .hd-route-time::-webkit-calendar-picker-indicator{margin:0;padding:0;width:12px;height:15px}
+.hd-route-screen .hd-route-empty-time{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#34363a;color:#bbb;border:1px solid #808185;border-radius:8px;box-sizing:border-box;font-size:16px;pointer-events:none}
+.hd-route-screen .hd-route-time-wrap.is-empty:not(:focus-within) .hd-route-time{opacity:0}
+.hd-route-screen .hd-route-time-wrap.is-empty:not(:focus-within) .hd-route-empty-time{display:flex}
+.hd-route-screen .hd-route-time-wrap:has(.hd-route-time:disabled) .hd-route-empty-time{opacity:.55}
 .hd-route-screen .hd-route-row input.hd-route-input[type=number]{appearance:textfield;-moz-appearance:textfield}
 .hd-route-screen .hd-route-row input.hd-route-input[type=number]::-webkit-inner-spin-button,.hd-route-screen .hd-route-row input.hd-route-input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .hd-route-screen .hd-route-input:focus-visible{outline:2px solid #ff9824;outline-offset:1px}
@@ -151,11 +161,18 @@ document.head.append(routeStyles);
 function routeHeader(){const h=el('div');h.className='hd-route-head';h.append(el('span','Kunde'),el('span','Ønsket kl.'),el('span','Nr.'));return h}
 function routeCustomer(x,warning){const body=el('span'),name=el('span',x.name),address=el('span',x.address);name.className='hd-route-name';address.className='hd-route-address';body.append(name,address);if(warning){const w=el('small',warning);w.className='hd-route-warning';body.append(w)}return body}
 function routeInputs(x,values={}){const time=el('input'),sequence=el('input');
- time.type='text';time.inputMode='numeric';time.maxLength=5;time.placeholder='–:–';time.className='hd-route-input';time.autocomplete='off';time.setAttribute('aria-label','Ønsket leveringstid for '+x.name);time.title='Skriv f.eks. 0900 eller 09:00';time.value=values.time||'';
+ time.type='time';time.step='60';time.lang='nb-NO';time.className='hd-route-input hd-route-time';time.setAttribute('aria-label','Ønsket leveringstid for '+x.name);time.title='Velg klokkeslett';time.value=values.time||'';
+ const timeControl=el('div');timeControl.className='hd-route-time-wrap';
+ const emptyTime=el('span','–:–');emptyTime.className='hd-route-empty-time';emptyTime.setAttribute('aria-hidden','true');
+ const refreshTime=()=>{timeControl.classList.toggle('is-empty',!time.value)};
+ timeControl.append(time,emptyTime);refreshTime();
+ time.addEventListener('input',refreshTime);time.addEventListener('change',refreshTime);
+ // Real native time field: Safari opens its own time selector on tap.
+ // Use the native picker explicitly where showPicker is supported.
+ time.addEventListener('click',()=>{if(!time.disabled&&typeof time.showPicker==='function'){try{time.showPicker()}catch{}}});
  sequenceInput(sequence);sequence.className='hd-route-input';sequence.placeholder='–';sequence.setAttribute('aria-label','Leveringsrekkefølge for '+x.name);sequence.value=values.sequence||'';
  for(const input of [time,sequence])input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}});
- time.addEventListener('blur',()=>{try{const v=timeText(time.value);if(v!==time.value){time.value=v;time.dispatchEvent(new Event('input'))}}catch{}});
- return {time,sequence};
+ return {time,timeControl,sequence};
 }
 function updateDailySave(){dailySave.hidden=!dailyDrafts.size;dailySave.disabled=!!dailySaving;dailySave.textContent=dailySaving?'Lagrer …':'Lagre endringer'}
 function saveDailyEdits(){
@@ -175,11 +192,11 @@ function editableDeliveryRow(x){
  const row=el('div');row.className='hd-route-row';
  const customer=button('',async()=>{await saveDailyEdits();deliveryDetail(x.key)});customer.className='hd-route-customer';customer.append(routeCustomer(x,x.status==='failed'?'Ikke levert':''));
  const original={time:x.time||'',sequence:routeNumber(x)===null?'':String(routeNumber(x))};
- const {time,sequence}=routeInputs(x,dailyDrafts.get(x.key)||original);
+ const {time,timeControl,sequence}=routeInputs(x,dailyDrafts.get(x.key)||original);
  const changed=()=>{const next={time:time.value,sequence:sequence.validity.badInput?'!':sequence.value};if(next.time===original.time&&next.sequence===original.sequence)dailyDrafts.delete(x.key);else dailyDrafts.set(x.key,next);updateDailySave()};
- time.addEventListener('input',changed);sequence.addEventListener('input',changed);
+ time.addEventListener('input',changed);time.addEventListener('change',changed);sequence.addEventListener('input',changed);
  if(dailySaving){time.disabled=true;sequence.disabled=true}
- row.append(customer,time,sequence);return row;
+ row.append(customer,timeControl,sequence);return row;
 }
 
 const d=el('dialog');d.classList.add('hd-delivery-screen','hd-delivery-layout','hd-route-screen');d.id='hdDelivery';d.style.cssText='width:min(94vw,580px);max-height:90dvh;overflow:auto;background:#252628;color:white;border:1px solid #666;border-radius:16px;padding:16px';document.body.append(d);
@@ -217,9 +234,9 @@ function bulk(initial=false){
   const row=el('div');row.className='hd-route-row';const label=el('label');label.className='hd-route-customer';
   const check=el('input');check.type='checkbox';check.className='hd-route-check';
   label.append(check,routeCustomer(x,exists?'Har allerede levering i dag':''));
-  const {time,sequence}=routeInputs(x);time.disabled=true;sequence.disabled=true;
+  const {time,timeControl,sequence}=routeInputs(x);time.disabled=true;sequence.disabled=true;
   check.onchange=()=>{time.disabled=sequence.disabled=!check.checked;update();filter()};
-  row.append(label,time,sequence);body.append(row);picks.push({x,check,time,sequence,exists,row});
+  row.append(label,timeControl,sequence);body.append(row);picks.push({x,check,time,sequence,exists,row});
  }
  all.onchange=filter;filter();
  if(!picks.length)body.append(el('p','Ingen kunder ennå. Opprett kunder i kunderegisteret.'));
