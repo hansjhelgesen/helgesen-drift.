@@ -376,10 +376,16 @@ dialog.hd-calendar-sms[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 
 #hdLiveWeather #hdwAvailability{color:#d0d7df;font-size:12px;line-height:1.35;margin:0}
 #hdLiveWeather #hdwAvailability:empty{display:none}
 #hdLiveWeather .snowExpanded{margin:0;padding:0;border:0;gap:7px}
-#hdLiveWeather .snowExpanded #hdwSnowDetails{background:#303b49;border-radius:10px;min-width:0}
-#hdLiveWeather .snowExpanded #hdwSnowDetails>summary{min-height:44px}
-#hdLiveWeather #hdwSnowDetails>div{padding:0 9px 9px;display:grid;gap:7px}
-#hdLiveWeather #hdwSnowDetails[open]>summary>.snowChevron{transform:rotate(90deg)}
+#hdLiveWeather #hdwDayDetails{background:#303b49;border:1px solid #586d82;border-radius:10px;padding:10px 11px;display:grid;gap:7px;min-width:0;color:#e4eef8;font-size:13px;line-height:1.4}
+#hdLiveWeather #hdwDayDetails[hidden]{display:none!important}
+#hdLiveWeather .hdw-detail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#hdLiveWeather .hdw-detail-head h4{font-size:15px;line-height:1.3;margin:0;color:#e4eef8}
+#hdLiveWeather .hdw-detail-close{flex:none;width:auto;min-width:44px;min-height:44px;padding:6px 10px;margin:0;background:#252e39;color:#e4eef8;border:1px solid #586d82;border-radius:8px;font-size:19px;line-height:1}
+#hdLiveWeather .hdw-detail-snow{font-size:14px;font-weight:700;color:#ff9996}
+#hdLiveWeather .hdw-detail-rows{display:grid;min-width:0}
+#hdLiveWeather .hdw-detail-row{border-top:1px solid #536476;padding:7px 0;overflow-wrap:anywhere}
+#hdLiveWeather .hdw-detail-note{color:#c7d5e3}
+#hdLiveWeather .hdw-detail-alert{color:#ffe18a}
 #hdLiveWeather .snowExpanded #snowHistorySlot>button{margin:0}
 #hdLiveWeather .snowExpanded .snowOption{min-height:44px}
 #hdLiveWeather .hdw-footer{font-size:11px;line-height:1.35;color:#c5cbd0;text-align:center}
@@ -388,7 +394,7 @@ dialog.hd-calendar-sms[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 
 @media(min-width:650px){#hdLiveWeather .hdw-days{grid-template-columns:repeat(8,minmax(0,1fr))}#hdLiveWeather .hdw-copy{padding:25px 22px}#hdLiveWeather #hdwTemp{font-size:88px}#hdLiveWeather .hdw-day{min-height:90px}}
 @media(max-width:365px){#hdLiveWeather .hdw-shell{gap:7px;padding-left:9px;padding-right:9px}#hdLiveWeather .hdw-copy{padding:11px 12px}#hdLiveWeather #hdwTemp{font-size:54px}#hdLiveWeather .hdw-day{min-height:68px}#hdLiveWeather .hdw-day small{font-size:10px}}
 @media(max-height:760px) and (max-width:600px){#hdLiveWeather .hdw-shell{gap:7px}#hdLiveWeather .hdw-copy{padding-top:10px;padding-bottom:9px}#hdLiveWeather #hdwTemp{font-size:54px}#hdLiveWeather .hdw-day{min-height:69px}}
-</style></head><body><header><div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" viewBox="0 0 150 174" width="43" height="50" style="flex:none;color:#f59b42"><path fill="currentColor" d="M0 42 23 28V65H87V47L110 61V114L87 128V89H23V148L0 134ZM46 14 69 0 150 47V127L69 174 46 160V108H69V146L127 113V61L69 27V65H46Z"/></svg><div><h1>Helgesen Drift</h1><p>Arbeid, timer og oversikt</p></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><button type="button" data-open-tab="settings" style="display:flex;align-items:center;justify-content:center;gap:5px;background:#f79428;color:#202124;border:0;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;width:auto;margin:0;min-height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</button><span style="font-size:10px;color:#ddd">Versjon 5.9</span></div></header><nav aria-label="Navigasjon"><button data-tab="menu" class="active">⌂<span>Hjem</span></button><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Klokka</span></button><button data-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span>Kjørebok</span></button><button data-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span>Timer</span></button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg><span>Data</span></button><button hidden data-tab="clients">clients</button><button hidden data-tab="products">products</button><button hidden data-tab="projects">projects</button><button hidden data-tab="monthly">Månedsoversikt</button></nav><main>
+</style></head><body><header><div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" viewBox="0 0 150 174" width="43" height="50" style="flex:none;color:#f59b42"><path fill="currentColor" d="M0 42 23 28V65H87V47L110 61V114L87 128V89H23V148L0 134ZM46 14 69 0 150 47V127L69 174 46 160V108H69V146L127 113V61L69 27V65H46Z"/></svg><div><h1>Helgesen Drift</h1><p>Arbeid, timer og oversikt</p></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><button type="button" data-open-tab="settings" style="display:flex;align-items:center;justify-content:center;gap:5px;background:#f79428;color:#202124;border:0;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;width:auto;margin:0;min-height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</button><span style="font-size:10px;color:#ddd">Versjon 6.0</span></div></header><nav aria-label="Navigasjon"><button data-tab="menu" class="active">⌂<span>Hjem</span></button><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Klokka</span></button><button data-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span>Kjørebok</span></button><button data-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span>Timer</span></button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg><span>Data</span></button><button hidden data-tab="clients">clients</button><button hidden data-tab="products">products</button><button hidden data-tab="projects">projects</button><button hidden data-tab="monthly">Månedsoversikt</button></nav><main>
 <section id="menu" class="tab active"><div class="mainMenu"><details id="snowStatus">
  <summary class="snowOverview">
   <div class="snowHeading"><span class="snowIcon"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a4 4 0 1 1 1-7.9 6 6 0 0 1 11.5 1.4A3.5 3.5 0 1 1 19 15M8 18v.1M12 17v.1M16 18v.1M10 21v.1M14 21v.1"/></svg></span><span class="snowTitle"><strong>Snøvarsling</strong><span>Vannøyaveien, Sandefjord</span></span><svg class="snowChevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
@@ -400,10 +406,6 @@ dialog.hd-calendar-sms[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 
   <div class="snowStatusLine"><span id="snowPushDot" aria-hidden="true"></span><span id="snowPushLabel">Kontrollerer varsling …</span><time id="snowUpdated" title="Prognosen er ikke hentet ennå">–</time></div>
  </summary>
  <div class="snowExpanded">
-  <h3>Forventet snøfall</h3>
-  <div id="snowDays" class="snowDays"><p>Henter værdata …</p></div>
-  <div id="snowForecastExtra" hidden></div>
-  <a class="snowCredit" href="https://developer.yr.no/doc/TermsOfService/" target="_blank" rel="noopener noreferrer">Estimert snømengde · Yr/MET (CC BY 4.0)</a>
   <div id="snowHistorySlot"></div>
   <details id="snowSettings">
    <summary class="snowOption"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3h3.4l.6 2.3 2 .9 2.1-1.2 2.4 2.4-1.2 2.1.9 2 2.3.6v3.4l-2.3.6-.9 2 1.2 2.1-2.4 2.4-2.1-1.2-2 .9-.6 2.3h-3.4l-.6-2.3-2-.9-2.1 1.2-2.4-2.4 1.2-2.1-.9-2-2.3-.6v-3.4l2.3-.6.9-2-1.2-2.1 2.4-2.4 2.1 1.2 2-.9z" transform="translate(1 0) scale(.92)"/><circle cx="12" cy="12.5" r="3"/></svg><span>Varslingsinnstillinger</span><svg class="snowChevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></summary>
@@ -441,7 +443,7 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
  const vv=window.visualViewport;function fitKeyboard(){const focus=document.activeElement;const editing=focus?.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),textarea,[contenteditable="true"]');if(vv&&editing&&vv.scale===1&&window.innerHeight-vv.height>80)document.documentElement.style.setProperty('--hd-viewport-height',Math.round(vv.height)+'px');else document.documentElement.style.removeProperty('--hd-viewport-height')}
  vv?.addEventListener('resize',fitKeyboard);document.addEventListener('focusin',fitKeyboard);document.addEventListener('focusout',()=>requestAnimationFrame(fitKeyboard));
 })();</script><script>(()=>{const status=document.getElementById('clockStatus'),clock=document.getElementById('clock'),label=document.getElementById('menuClockStatus'),time=document.getElementById('menuClockTime');const panel=document.getElementById("menuLiveEarnings"),amount=document.getElementById("menuLiveAmount"),note=document.getElementById("menuLiveNote");function update(){const s=status.textContent;const active=s.startsWith('Arbeidsøkt pågår')||s.startsWith('Arbeidsøkt på pause');const text=active?s.replace('Arbeidsøkt pågår · ','Pågår · ').replace('Arbeidsøkt på pause · ','Pause · '):'Registrer arbeidstid';if(label.textContent!==text)label.textContent=text;time.style.color=s.startsWith('Arbeidsøkt på pause')?'#783b00':'#14532d';time.hidden=!active;time.style.display=active?'block':'none';if(time.textContent!==clock.textContent)time.textContent=clock.textContent;panel.hidden=!active;panel.style.display=active?'block':'none';if(active&&typeof state!=='undefined'&&state.active){const a=state.active,p=(state.products||[]).find(p=>p.name===a.product),price=Number(p?.price),valid=!!p&&p.price!==''&&p.price!=null&&Number.isFinite(price);const secs=Math.max(0,((a.elapsedMs||0)+(a.paused?0:Date.now()-(a.segmentStart||a.started)))/1000);const value=valid?(secs/3600*price+materialTotal(a)).toLocaleString('nb-NO',{style:'currency',currency:'NOK',minimumFractionDigits:0,maximumFractionDigits:0}):'—';const message=valid?'Eks. mva.':'Velg produkt med timepris';if(amount.textContent!==value)amount.textContent=value;if(note.textContent!==message)note.textContent=message}}const observer=new MutationObserver(update);for(const el of [status,clock])observer.observe(el,{childList:true,characterData:true,subtree:true});update()})();</script><script>(()=>{const q=id=>document.getElementById(id);let month=new Date();month.setDate(1);const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');const money=n=>n.toLocaleString('nb-NO',{style:'currency',currency:'NOK',minimumFractionDigits:0,maximumFractionDigits:0});const num=n=>Number(n).toLocaleString('nb-NO',{maximumFractionDigits:2});const sum=(a,f)=>a.reduce((s,e)=>s+f(e),0);const val=e=>entryTotal(e);function draw(){if(!window.__helgesenDataReady)return;const k=key(month),entries=state.entries.filter(e=>String(e.date).startsWith(k+'-')),trips=state.trips.filter(e=>String(e.date).startsWith(k+'-')),total=sum(entries,val),days=new Set(entries.map(e=>e.date)).size,exported=sum(entries.filter(e=>e.exportedAt),val),pending=sum(entries.filter(e=>!e.exportedAt),val);q('monthLabel').textContent=month.toLocaleDateString('nb-NO',{month:'long',year:'numeric'});q('monthTotal').textContent=money(total);q('monthMetrics').innerHTML=[['Arbeidstimer',num(sum(entries,e=>Number(e.hours)||0))+' t'],['Arbeidsdager',days+' dager'],['Eksportert',money(exported)],['Ikke eksportert',money(pending)],['Kjørelengde',num(sum(trips,e=>Number(e.km)||0))+' km'],['Snitt per arbeidsdag',money(days?total/days:0)]].map(([l,v])=>'<div class="card" style="min-width:0;padding:14px"><small>'+l+'</small><h2 style="font-size:clamp(16px,4vw,23px);overflow-wrap:anywhere">'+v+'</h2></div>').join('');const groups=new Map();for(const e of entries){const n=e.client||'Uten kunde';groups.set(n,(groups.get(n)||0)+val(e))}const bar=(label,v,max)=>'<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+escapeHtml(label)+'</strong><span>'+money(v)+'</span></div><div style="background:#b8b5b1;height:10px;border-radius:8px;margin-top:6px"><div style="background:#d97400;height:10px;border-radius:8px;width:'+Math.max(0,Math.min(100,max>0?v/max*100:0))+'%"></div></div></div>';q('monthCustomers').innerHTML=[...groups].sort((a,b)=>b[1]-a[1]).map(([n,v])=>bar(n,v,total)).join('')||'<p>Ingen registreringer denne måneden.</p>';const months=Array.from({length:6},(_,i)=>{const d=new Date(month.getFullYear(),month.getMonth()-5+i,1);return [d.toLocaleDateString('nb-NO',{month:'short',year:'numeric'}),sum(state.entries.filter(e=>String(e.date).startsWith(key(d)+'-')),val)]});const max=Math.max(0,...months.map(x=>x[1]));q('monthChart').innerHTML=months.map(([n,v])=>bar(n,v,max)).join('');const missing=entries.filter(e=>!e.product||!(state.products||[]).some(p=>p.name===e.product)).length;q('monthNote').textContent='Beløp beregnes med dagens produktpriser, ikke faktiske innbetalinger. Kun lagrede timer og turer.'+(missing?' '+missing+' registreringer uten gyldig produktpris.':'');}q('monthPrev').onclick=()=>{month.setMonth(month.getMonth()-1);draw()};q('monthNext').onclick=()=>{month.setMonth(month.getMonth()+1);draw()};document.querySelector('[data-open-tab="monthly"]').addEventListener('click',()=>{month=new Date();month.setDate(1);draw()});new MutationObserver(()=>{if(q('monthly').classList.contains('active'))draw()}).observe(q('entryList'),{childList:true,subtree:true});new MutationObserver(()=>{if(q('monthly').classList.contains('active'))draw()}).observe(q('tripList'),{childList:true,subtree:true});window.addEventListener('load',draw)})();</script><script>(()=>{const target=document.getElementById('menuAmount'),note=document.getElementById('menuAmountNote');function update(){const amount=document.getElementById('totalAmount'),source=document.getElementById('amountNote');if(amount&&target.textContent!==amount.textContent)target.textContent=amount.textContent;const warning=source&&source.textContent!=='Ikke eksporterte timer'?source.textContent:'';if(note.textContent!==warning)note.textContent=warning}new MutationObserver(update).observe(document.getElementById('home'),{childList:true,subtree:true,characterData:true});update()})();</script><script>(()=>{const b=document.getElementById('clockToggle'),sw=document.getElementById('switchConfirm'),dialog=document.getElementById('switchDialog');let pending=null;b.addEventListener('click',()=>{if(typeof state!=='undefined')pending={type:state.active?'stop':'start',before:state.active}},true);sw.addEventListener('click',()=>{if(typeof state!=='undefined'&&state.active)pending={type:'switch',before:state.active}},true);function check(){if(!pending||typeof state==='undefined')return;const p=pending;if((p.type==='start'&&state.active)||(p.type==='stop'&&!state.active)||(p.type==='switch'&&state.active&&state.active!==p.before&&!dialog.open)){pending=null;showMenuOnOpen()}}const observer=new MutationObserver(check);observer.observe(document.getElementById('clockStatus'),{childList:true,characterData:true,subtree:true});observer.observe(document.getElementById('entryList'),{childList:true,subtree:true});dialog.addEventListener('close',()=>{check();if(pending?.type==='switch')pending=null})})();</script><script>(()=>{const q=id=>document.getElementById(id),group=q('menuClockGroup'),actions=q('menuClockActions'),status=q('clockStatus');function update(){const s=status.textContent,paused=s.startsWith('Arbeidsøkt på pause'),active=paused||s.startsWith('Arbeidsøkt pågår');group.classList.toggle('clock-running',active);actions.hidden=!active;actions.style.display=active?'grid':'none';q('menuPauseLabel').textContent=paused?'Fortsett':'Pause'}for(const [a,b] of [['menuPause','pauseClock'],['menuSwitch','switchClient']])q(a).addEventListener('click',()=>{if(typeof state!=='undefined'&&state.active)q(b).click()});new MutationObserver(update).observe(status,{childList:true,characterData:true,subtree:true});update()})();</script><script src="invoice.js?v=20261211-merge1" defer></script><script>(()=>{
- const q=id=>document.getElementById(id),d=q('snowStatus'),box24=q('snow24Amount'),box7=q('snowWeekAmount'),count=q('snowWeekCount'),daysBox=q('snowDays'),extra=q('snowForecastExtra'),updated=q('snowUpdated'),policy=q('snowPushPolicy'),dataInfo=q('snowDataInfo');
+ const q=id=>document.getElementById(id),d=q('snowStatus'),box24=q('snow24Amount'),box7=q('snowWeekAmount'),count=q('snowWeekCount'),updated=q('snowUpdated'),policy=q('snowPushPolicy'),dataInfo=q('snowDataInfo');
  let busy=false,lastSuccess=0;
  const num=n=>Number(n).toLocaleString('nb-NO',{maximumFractionDigits:1});
  const cm=n=>n>0&&n<0.1?'< 0,1 cm':num(n)+' cm';
@@ -473,30 +475,6 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
    const snowy=week.filter(x=>x.snow>0),total=snowy.reduce((n,x)=>n+x.snow,0);
    return {complete,snowy,total};
  }
- function drawDays(w,snowy,complete){
-   const open=new Set([...daysBox.querySelectorAll('details[data-day][open]')].map(e=>e.dataset.day));
-   daysBox.replaceChildren();
-   if(!snowy.length){note(daysBox,complete?'Ingen dager med forventet snø.':'Sju-dagersprognosen er ufullstendig.','p');return}
-   const source=Array.isArray(w.snowPeriods)?w.snowPeriods:Array.isArray(w.hours)?w.hours:[];
-   for(const day of snowy){
-     const details=document.createElement('details');details.className='snowDay';details.dataset.day=day.date;details.open=open.has(day.date);
-     const h=document.createElement('summary');h.innerHTML="<svg class=\"snowDayIcon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v20M4 7l16 10M4 17l16-10M9 4l3 3 3-3M9 20l3-3 3 3M4 4l1 4-4 1m22 6-4 1 1 4M4 20l1-4-4-1m22-6-4-1 1-4\"/></svg>";const date=note(h,dayNameFmt.format(new Date(day.date+'T12:00:00Z')),'span');date.textContent=date.textContent.charAt(0).toUpperCase()+date.textContent.slice(1);date.className='snowDayDate';
-     const amount=note(h,cm(day.snow),'strong');amount.className='snowDayAmount';h.insertAdjacentHTML('beforeend',"<svg class=\"snowChevron\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m9 18 6-6-6-6\"/></svg>");details.append(h);daysBox.append(details);
-     const content=document.createElement('div');content.className='snowDayDetails';details.append(content);
-     const rows=source.filter(Boolean).map(r=>({t:r.time??r.date??r.datetime,temp:r.temperature??r.temp??r.air_temperature,snow:Number(r.snow??r.snowCm??r.snow_cm??r.snowfall),duration:Number(r.durationHours??r.hours??1)})).filter(r=>validTime(r.t)&&localDay(r.t)===day.date&&Number.isFinite(r.snow)&&r.snow>0&&Number.isFinite(r.duration)&&r.duration>0).sort((a,b)=>Date.parse(a.t)-Date.parse(b.t));
-     if(!rows.length){note(content,'Detaljert snøvarsel er ikke tilgjengelig ennå.');continue}
-     let total=0,reached=false;
-     note(content,'Forventet snø fra kl. '+clock(rows[0].t));
-     for(const row of rows){
-       total+=row.snow;const end=new Date(Date.parse(row.t)+row.duration*3600000);
-       note(content,clock(row.t)+'–'+clock(end)+' · '+(row.temp==null?'':num(row.temp)+' °C · ')+cm(row.snow)+' · samlet '+cm(total));
-       if(w.snowAlertWindowHours!==168&&!reached&&Number.isFinite(w.threshold)&&total>=w.threshold){reached=true;note(content,'Varslingsgrensen kan nås innen kl. '+clock(end))}
-     }
-     if(Math.abs(total-day.snow)>0.15)note(content,'Delvis detaljvarsel – ikke hele dagens snømengde dekket.');
-     else note(content,'Siste varslede snøintervall slutter kl. '+clock(new Date(Date.parse(rows.at(-1).t)+rows.at(-1).duration*3600000)));
-   }
-   if(!complete)note(daysBox,'Deler av sju-dagersprognosen kan mangle.','p');
- }
  async function refresh(){
    if(busy)return;busy=true;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
    try{
@@ -514,14 +492,11 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
      updated.textContent=validTime(w.updated)?clock(w.updated):'–';updated.title='Prognose oppdatert '+time(w.updated);if(validTime(w.updated))updated.dateTime=w.updated;else updated.removeAttribute('datetime');
      policy.textContent=w.snowAlertWindowHours===168?'Mobilvarsel når samlet forventet snøfall neste 7 dager når valgt grense. Nytt varsel etter at prognosen har vært under grensen.':w.snowWeekPushEnabled?'7-dagers mobilvarsel varsler nye snødager. Grensen gjelder 24-timersvarselet.':'Mobilvarsel gjelder foreløpig neste 24 timer. Sju-dagersprognosen vises i appen.';
      dataInfo.textContent='Prognose oppdatert '+time(w.updated)+' · Hentet '+time(new Date());
-     extra.replaceChildren();if(w.snowStart)note(extra,'Snø fra: '+time(w.snowStart));if(w.thresholdTime)note(extra,(w.snowAlertWindowHours===168?'Grensen kan nås innen: ':'Grensen nås: ')+time(w.thresholdTime));extra.hidden=!extra.children.length;
-     drawDays(w,snowy,complete);
      lastSuccess=Date.now();
      d.hdLiveWeatherData=w;d.dispatchEvent(new CustomEvent('hdLiveWeatherData',{detail:w}));
    }catch(e){
      metric(box24,'–','unknown');metric(box7,'–','unknown');count.dataset.state='unknown';count.textContent='Værdata utilgjengelig – prøver igjen';
-     d.dataset.snowForecast='no';updated.textContent='–';updated.removeAttribute('datetime');updated.title='Kunne ikke hente værdata';extra.hidden=true;
-     daysBox.replaceChildren();note(daysBox,'Kunne ikke hente værdata. Prøver igjen automatisk.','p');
+     d.dataset.snowForecast='no';updated.textContent='–';updated.removeAttribute('datetime');updated.title='Kunne ikke hente værdata';
      dataInfo.textContent='Kunne ikke hente oppdaterte værdata.';renderPush();d.hdLiveWeatherData=null;d.dispatchEvent(new CustomEvent('hdLiveWeatherData',{detail:null}));
    }finally{clearTimeout(timeout);busy=false}
  }
@@ -834,14 +809,10 @@ const q=id=>document.getElementById(id),home=q('snowStatus'),summary=home?.query
 if(!summary||!expanded)return;
 const d=document.createElement('dialog');
 d.id='hdLiveWeather';d.setAttribute('aria-labelledby','hdwTitle');
-d.innerHTML='<div class="hdw-shell"><div class="hdw-head"><div><div class="hdw-brand">HELGESEN DRIFT</div><h2 id="hdwTitle">Levende vær</h2></div><button type="button" class="hdw-back" id="hdwClose">← Hovedmeny</button></div><section class="hdw-sky" data-weather="unknown"><canvas class="hdw-canvas" aria-hidden="true"></canvas><div class="hdw-shade"></div><div class="hdw-copy" aria-live="polite"><div class="hdw-place">Vannøyaveien, Sandefjord</div><div id="hdwPeriod">Vær nå · prognose</div><div id="hdwTemp">–</div><div id="hdwCondition">Henter værdata …</div><div id="hdwFeels"></div></div><div class="hdw-readings"><div><span>Vind</span><b id="hdwWind">–</b></div><div><span id="hdwPrecipLabel">Nedbør</span><b id="hdwPrecip">–</b></div><div><span>Min / maks</span><b id="hdwRange">–</b></div></div></section><section class="hdw-snow" aria-label="Snøprognose"><div class="hdw-snow-top"><div><span>Snø neste 24 timer</span><strong id="hdw24">–</strong></div><div><span>Snø neste 7 dager</span><strong id="hdw7">–</strong></div></div><div id="hdwSnowCount"></div></section><section class="hdw-forecast"><div class="hdw-forecast-head"><h3>7-dagers værvarsel</h3><small>Trykk på en dag</small></div><div class="hdw-days" id="hdwDays"></div><p id="hdwAvailability" role="status"></p></section><div id="hdwOptions"></div><div class="hdw-footer">Værprognose: <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET / Yr</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><span class="hdw-updated" id="hdwUpdated"></span></div></div>';
+d.innerHTML='<div class="hdw-shell"><div class="hdw-head"><div><div class="hdw-brand">HELGESEN DRIFT</div><h2 id="hdwTitle">Levende vær</h2></div><button type="button" class="hdw-back" id="hdwClose">← Hovedmeny</button></div><section class="hdw-sky" data-weather="unknown"><canvas class="hdw-canvas" aria-hidden="true"></canvas><div class="hdw-shade"></div><div class="hdw-copy" aria-live="polite"><div class="hdw-place">Vannøyaveien, Sandefjord</div><div id="hdwPeriod">Vær nå · prognose</div><div id="hdwTemp">–</div><div id="hdwCondition">Henter værdata …</div><div id="hdwFeels"></div></div><div class="hdw-readings"><div><span>Vind</span><b id="hdwWind">–</b></div><div><span id="hdwPrecipLabel">Nedbør</span><b id="hdwPrecip">–</b></div><div><span>Min / maks</span><b id="hdwRange">–</b></div></div></section><section class="hdw-snow" aria-label="Snøprognose"><div class="hdw-snow-top"><div><span>Snø neste 24 timer</span><strong id="hdw24">–</strong></div><div><span>Snø neste 7 dager</span><strong id="hdw7">–</strong></div></div><div id="hdwSnowCount"></div></section><section class="hdw-forecast"><div class="hdw-forecast-head"><h3>7-dagers værvarsel</h3><small>Trykk på en dag</small></div><div class="hdw-days" id="hdwDays"></div><section id="hdwDayDetails" aria-label="Detaljer for valgt dag" hidden></section><p id="hdwAvailability" role="status"></p></section><div id="hdwOptions"></div><div class="hdw-footer">Værprognose: <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET / Yr</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a><span class="hdw-updated" id="hdwUpdated"></span></div></div>';
 document.body.append(d);
 // Flytt de ekte kontrollene (ikke kopier dem), slik at varsling og historikk beholder hendelser og tilstand.
-const detail=document.createElement('details');detail.id='hdwSnowDetails';detail.innerHTML='<summary class="snowOption"><span>Forventet snøfall · detaljer</span><svg class="snowChevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg></summary><div></div>';
-expanded.querySelector('h3')?.remove();
-const content=detail.lastElementChild;
-for(const el of [q('snowDays'),q('snowForecastExtra'),expanded.querySelector('.snowCredit')])if(el)content.append(el);
-expanded.prepend(detail);q('hdwOptions').append(expanded);
+q('hdwOptions').append(expanded);
 summary.setAttribute('aria-haspopup','dialog');summary.setAttribute('aria-controls',d.id);
 const tz='Europe/Oslo',dayfmt=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}),dayname=new Intl.DateTimeFormat('nb-NO',{timeZone:tz,weekday:'long',day:'numeric',month:'long'}),shortname=new Intl.DateTimeFormat('nb-NO',{timeZone:tz,weekday:'short',day:'numeric'}),clock=new Intl.DateTimeFormat('nb-NO',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
 const date=t=>dayfmt.format(new Date(t)),dayAt=s=>new Date(s+'T12:00:00Z'),nextDay=(s,n)=>{const t=dayAt(s);t.setUTCDate(t.getUTCDate()+n);return date(t)};
@@ -858,7 +829,7 @@ function symbol(s){
  if(s.includes('cloudy'))return {mode:'cloud-day',icon:'☁️',label:'Skyet'};
  return {mode:'unknown',icon:'·',label:'Værdata mangler'};
 }
-let active='now',data=home.hdLiveWeatherData||null,tiles=[],scene=symbol(''),frame=0,lastFrame=0;
+let active='now',detailKey=null,data=home.hdLiveWeatherData||null,tiles=[],scene=symbol(''),frame=0,lastFrame=0;
 const sky=d.querySelector('.hdw-sky'),canvas=d.querySelector('canvas'),ctx=canvas.getContext('2d'),reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 function period(r,source){
  const t=Date.parse(r?.time);if(!Number.isFinite(t))return null;
@@ -891,17 +862,17 @@ function syncSnow(){
 function build(){
  const now=Date.now(),today=date(now),rows=getPeriods(data),rawDays=Array.isArray(data?.snowDays)?data.snowDays:[],snowMap=new Map(rawDays.filter(r=>typeof r?.date==='string'&&isnum(r.snow)&&r.snow>=0).map(r=>[r.date,r.snow]));
  const current=rows.find(r=>r.source!=='snow'&&r.t<=now&&r.stop>now)||rows.find(r=>r.source!=='snow'&&r.t>=now&&r.t<now+3600000)||null;
- tiles=[{key:'now',label:'Nå',day:today,row:current,snow:null,rows:rows.filter(r=>date(r.t)===today),current:true}];
+ tiles=[{key:'now',label:'Nå',day:today,row:current,snow:null,daySnow:snowMap.has(today)?snowMap.get(today):null,rows:rows.filter(r=>date(r.t)===today),current:true}];
  for(let i=1;i<=7;i++){
    const day=nextDay(today,i),list=rows.filter(r=>date(r.t)===day),snow=snowMap.has(day)?snowMap.get(day):null;
    tiles.push({key:day,label:capitalize(shortname.format(dayAt(day))),day,rows:list,row:representative(list,day,snow),snow});
  }
- if(!tiles.some(t=>t.key===active))active='now';
+ if(!tiles.some(t=>t.key===active)){active='now';detailKey=null}
  const target=q('hdwDays'),buttons=new Map([...target.children].map(b=>[b.dataset.key,b]));
  const fragment=document.createDocumentFragment();
  for(const tile of tiles){
   const info=tile.row?symbol(tile.row.symbol):tile.snow>0?{mode:'snow',icon:'❄️',label:'Forventet snø'}:symbol('');
-  const b=buttons.get(tile.key)||document.createElement('button');b.type='button';b.className='hdw-day';b.dataset.key=tile.key;b.setAttribute('aria-pressed',String(tile.key===active));b.setAttribute('aria-label',tile.label+' – '+info.label);b.onclick=()=>{active=tile.key;select()};
+  const b=buttons.get(tile.key)||document.createElement('button');b.type='button';b.className='hdw-day';b.dataset.key=tile.key;b.setAttribute('aria-pressed',String(tile.key===active));b.setAttribute('aria-label',tile.label+' – '+info.label);b.setAttribute('aria-controls','hdwDayDetails');b.setAttribute('aria-expanded',String(detailKey===tile.key));b.onclick=()=>{active=tile.key;detailKey=detailKey===tile.key?null:tile.key;select()};
   const day=document.createElement('span'),icon=document.createElement('span'),temp=document.createElement('b'),amount=document.createElement('small');
   day.textContent=tile.label;icon.className='hdw-symbol';icon.textContent=info.icon;icon.setAttribute('aria-hidden','true');temp.textContent=degrees(tile.row?.temperature);
   amount.textContent=tile.snow>0?cm(tile.snow):tile.current&&isnum(tile.row?.precipitation)?fmt(tile.row.precipitation)+' mm':tile.snow===0?'0 cm snø':'–';if(tile.snow>0)amount.className='snow';
@@ -912,6 +883,48 @@ function build(){
  q('hdwUpdated').textContent=data?.updated&&Number.isFinite(Date.parse(data.updated))?'Prognose oppdatert '+stamp(data.updated):'';
  syncSnow();select();
 }
+ function snowDetailRows(w,day){
+  const source=Array.isArray(w?.snowPeriods)?w.snowPeriods:Array.isArray(w?.weatherPeriods)?w.weatherPeriods:Array.isArray(w?.hours)?w.hours:[];
+  return source.filter(Boolean).map(r=>({t:Date.parse(r.time??r.date??r.datetime),temp:r.temperature??r.temp??r.air_temperature,snow:Number(r.snow??r.snowCm??r.snow_cm??r.snowfall),duration:Number(r.durationHours??r.hours??1)})).filter(r=>Number.isFinite(r.t)&&date(r.t)===day&&isnum(r.snow)&&r.snow>0&&isnum(r.duration)&&r.duration>0).sort((a,b)=>a.t-b.t);
+ }
+ function renderDayDetails(tile){
+  const panel=q('hdwDayDetails');panel.hidden=detailKey!==tile.key;if(panel.hidden){panel.replaceChildren();return}
+  const add=(parent,tag,txt,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;parent.append(el);return el};
+  panel.replaceChildren();
+  const heading=add(panel,'div',undefined,'hdw-detail-head');add(heading,'h4',capitalize(dayname.format(dayAt(tile.day))));
+  const close=add(heading,'button','×','hdw-detail-close');close.type='button';close.setAttribute('aria-label','Skjul detaljer');close.onclick=()=>{detailKey=null;select();[...q('hdwDays').children].find(b=>b.dataset.key===tile.key)?.focus({preventScroll:true})};
+  const total=tile.current?tile.daySnow:tile.snow,rows=snowDetailRows(data,tile.day);
+  if(isnum(total))add(panel,'div',total>0?'Estimert snøfall: '+cm(total):'Ingen snø varslet denne dagen',total>0?'hdw-detail-snow':'hdw-detail-note');
+  else add(panel,'div','Snømengde ikke tilgjengelig for dagen.','hdw-detail-note');
+  if(rows.length){
+   add(panel,'div','Forventet snø fra kl. '+clock.format(rows[0].t),'hdw-detail-note');
+   const list=add(panel,'div',undefined,'hdw-detail-rows');let sum=0,reached=false;
+   for(const r of rows){
+    sum+=r.snow;const end=r.t+r.duration*3600000;
+    add(list,'div',clock.format(r.t)+'–'+clock.format(end)+' · '+(isnum(r.temp)?fmt(r.temp)+' °C · ':'')+cm(r.snow)+' · samlet '+cm(sum),'hdw-detail-row');
+    if(data?.snowAlertWindowHours!==168&&!reached&&isnum(data?.threshold)&&sum>=data.threshold){reached=true;add(list,'div','Varslingsgrensen kan nås innen kl. '+clock.format(end),'hdw-detail-alert')}
+   }
+   if(!isnum(total)||Math.abs(sum-total)>0.15)add(panel,'div','Delvis detaljvarsel – ikke hele dagens snømengde dekket.','hdw-detail-note');
+   else add(panel,'div','Siste varslede snøintervall slutter kl. '+clock.format(rows.at(-1).t+rows.at(-1).duration*3600000),'hdw-detail-note');
+  }else if(total>0)add(panel,'div','Detaljert snøvarsel er ikke tilgjengelig ennå.','hdw-detail-note');
+  else{
+   const forecast=tile.rows.filter(r=>r.source!=='snow');
+   if(forecast.length){
+    const list=add(panel,'div',undefined,'hdw-detail-rows');
+    for(const r of forecast){
+     const values=[symbol(r.symbol).label];
+     if(isnum(r.temperature))values.push(fmt(r.temperature)+' °C');
+     if(isnum(r.precipitation))values.push(fmt(r.precipitation)+' mm');
+     if(isnum(r.wind))values.push(fmt(r.wind)+' m/s');
+     add(list,'div',clock.format(r.t)+'–'+clock.format(r.stop)+' · '+values.join(' · '),'hdw-detail-row');
+    }
+   }else add(panel,'div','Detaljert værvarsel er ikke tilgjengelig for denne dagen.','hdw-detail-note');
+  }
+  const start=Date.parse(data?.snowStart),threshold=Date.parse(data?.thresholdTime);
+  if(!rows.length&&Number.isFinite(start)&&date(start)===tile.day)add(panel,'div','Snø fra kl. '+clock.format(start),'hdw-detail-alert');
+  if(data?.snowAlertWindowHours===168&&Number.isFinite(threshold)&&date(threshold)===tile.day)add(panel,'div','Varslingsgrensen kan nås innen kl. '+clock.format(threshold),'hdw-detail-alert');
+  if(rows.length||total>0)add(panel,'div','Estimert snømengde · Yr/MET','hdw-detail-note');
+ }
 function select(){
  const t=tiles.find(t=>t.key===active)||tiles[0];if(!t)return;
  const r=t.row,info=r?symbol(r.symbol):t.snow>0?{mode:'snow',icon:'❄️',label:'Forventet snø'}:symbol('');
@@ -923,11 +936,12 @@ function select(){
  q('hdwPrecipLabel').textContent=r&&isnum(r.precipitation)?'Nedbør / '+fmt(r.duration)+' t':t.snow!==null?'Snø denne dagen':'Nedbør';
  q('hdwPrecip').textContent=r&&isnum(r.precipitation)?fmt(r.precipitation)+' mm':isnum(t.snow)?cm(t.snow):'–';
  q('hdwRange').textContent=range(t.rows.filter(p=>p.source==='full'));
- for(const b of q('hdwDays').children)b.setAttribute('aria-pressed',String(b.dataset.key===active));
+ for(const b of q('hdwDays').children){b.setAttribute('aria-pressed',String(b.dataset.key===active));b.setAttribute('aria-expanded',String(b.dataset.key===detailKey))}
+  renderDayDetails(t);
  if(d.open&&!document.hidden){draw(performance.now());start()}
 }
 function open(){
- if(d.open)return;active='now';data=home.hdLiveWeatherData||null;build();d.showModal();d.scrollTop=0;draw(performance.now());start();home.dispatchEvent(new Event('hdLiveWeatherOpen'));
+ if(d.open)return;active='now';detailKey=null;data=home.hdLiveWeatherData||null;build();d.showModal();d.scrollTop=0;draw(performance.now());start();home.dispatchEvent(new Event('hdLiveWeatherOpen'));
 }
 summary.addEventListener('click',e=>{e.preventDefault();open()});
 q('hdwClose').onclick=()=>d.close();
