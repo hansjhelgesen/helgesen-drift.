@@ -394,14 +394,86 @@ dialog.hd-calendar-sms[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 
 @media(min-width:650px){#hdLiveWeather .hdw-days{grid-template-columns:repeat(8,minmax(0,1fr))}#hdLiveWeather .hdw-copy{padding:25px 22px}#hdLiveWeather #hdwTemp{font-size:88px}#hdLiveWeather .hdw-day{min-height:90px}}
 @media(max-width:365px){#hdLiveWeather .hdw-shell{gap:7px;padding-left:9px;padding-right:9px}#hdLiveWeather .hdw-copy{padding:11px 12px}#hdLiveWeather #hdwTemp{font-size:54px}#hdLiveWeather .hdw-day{min-height:68px}#hdLiveWeather .hdw-day small{font-size:10px}}
 @media(max-height:760px) and (max-width:600px){#hdLiveWeather .hdw-shell{gap:7px}#hdLiveWeather .hdw-copy{padding-top:10px;padding-bottom:9px}#hdLiveWeather #hdwTemp{font-size:54px}#hdLiveWeather .hdw-day{min-height:69px}}
-</style></head><body><header><div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" viewBox="0 0 150 174" width="43" height="50" style="flex:none;color:#f59b42"><path fill="currentColor" d="M0 42 23 28V65H87V47L110 61V114L87 128V89H23V148L0 134ZM46 14 69 0 150 47V127L69 174 46 160V108H69V146L127 113V61L69 27V65H46Z"/></svg><div><h1>Helgesen Drift</h1><p>Arbeid, timer og oversikt</p></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><button type="button" data-open-tab="settings" style="display:flex;align-items:center;justify-content:center;gap:5px;background:#f79428;color:#202124;border:0;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;width:auto;margin:0;min-height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</button><span style="font-size:10px;color:#ddd">Versjon 6.0</span></div></header><nav aria-label="Navigasjon"><button data-tab="menu" class="active">⌂<span>Hjem</span></button><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Klokka</span></button><button data-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span>Kjørebok</span></button><button data-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span>Timer</span></button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg><span>Data</span></button><button hidden data-tab="clients">clients</button><button hidden data-tab="products">products</button><button hidden data-tab="projects">projects</button><button hidden data-tab="monthly">Månedsoversikt</button></nav><main>
+
+/* Hovedside: snøprognose og kompakt, stor trykkflate for alle arbeidsvalg. */
+#menu .mainMenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#menu #snowStatus{padding:10px 11px}
+#menu #snowStatus:not([open])>.snowOverview{gap:7px}
+#menu #snowStatus .snowHeading{gap:9px}
+#menu #snowStatus .snowTitle strong{font-size:19px}
+#menu #snowStatus .snowTitle span{font-size:12px}
+#menu #snowStatus .snowIcon,#menu #snowStatus .snowIcon>svg{width:32px;height:32px}
+#menu .snowNext{background:#222c38;border-radius:10px;padding:8px 10px;display:grid;gap:3px;min-width:0}
+#menu .snowNext>span{color:#d5e4f1;font-size:12px;font-weight:600;line-height:1.3}
+#menu .snowNext>strong{color:#c3e4ff;font-size:20px;font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+#menu .snowNext>small{font-size:12px;line-height:1.3;color:#d0dbe6;overflow-wrap:anywhere}
+#menu .snowNext>small:empty{display:none}
+#menu .snowNext[data-state="snow"]>strong,#menu .snowNext[data-state="snow"]>small{color:#ff9996}
+#menu .snowNext[data-state="safe"]>strong{color:#a3e5b1}
+#menu #snowStatus .snowMetric{padding:7px 10px;gap:3px}
+#menu #snowStatus .snowMetric strong{font-size:25px}
+#menu #snowUpcomingDays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#menu #snowUpcomingDays[hidden],#menu #snowWeekCount[hidden]{display:none!important}
+#menu #snowUpcomingDays>.snowPreviewDay{display:grid;justify-items:center;align-content:center;text-align:center;gap:3px;min-height:58px;min-width:0;background:#222c38;border-radius:9px;padding:6px 3px;color:#dceaf6}
+#menu .snowPreviewDay>span{font-size:11px;line-height:1.2;white-space:nowrap}
+#menu .snowPreviewDay svg{width:18px;height:18px;color:#cce7ff}
+#menu .snowPreviewDay>strong{font-size:14px;color:#ff9996;line-height:1.2}
+#menu #snowWeekCount{font-size:12px;font-weight:600;line-height:1.25}
+#menu #snowStatus .snowStatusLine{font-size:11.5px;padding-top:6px}
+#menu .mainMenu>.menuTile,#menu #menuClockGroup:not(.clock-running)>.menuTile{
+  min-width:0;min-height:52px;width:100%;margin:0;padding:8px 9px;gap:7px;
+  grid-template-columns:24px minmax(0,1fr);border-radius:11px;align-items:center
+}
+#menu .mainMenu>.menuTile svg,#menu #menuClockGroup:not(.clock-running)>.menuTile svg{width:24px;height:24px}
+#menu .mainMenu>.menuTile strong,#menu #menuClockGroup:not(.clock-running)>.menuTile strong{font-size:clamp(13px,3.7vw,17px);line-height:1.2;overflow-wrap:anywhere}
+#menu .mainMenu>.menuTile .chevron,#menu #menuClockGroup:not(.clock-running)>.menuTile .chevron{display:none}
+#menu .mainMenu>.menuTile small,#menu #menuClockGroup:not(.clock-running)>.menuTile small{display:none}
+#menu .mainMenu>#menuSnowPlough{
+ grid-column:1/-1;grid-template-columns:26px minmax(0,1fr) 20px;
+ background:#b9dcf8;color:#182e42;border-color:#d4eaff;min-height:49px
+}
+#menu #menuSnowPlough svg,#menu #menuSnowPlough .chevron{color:#182e42}
+#menu .mainMenu>#menuSnowPlough .chevron{display:block;text-align:right}
+#menu #menuSnowPlough strong{font-size:17px}
+#menu #menuSnowPlough:active{background:#a4cae9}
+#menu .mainMenu>div:has(>#menuAmount){padding:8px!important}
+#menu #menuAmount{font-size:25px!important;line-height:1.12;margin:2px 0!important}
+@media(min-width:650px){
+ #menu .mainMenu{gap:10px}
+ #menu .mainMenu>.menuTile,#menu #menuClockGroup:not(.clock-running)>.menuTile{min-height:64px;padding:12px;grid-template-columns:28px minmax(0,1fr);gap:10px}
+ #menu .mainMenu>#menuSnowPlough{grid-template-columns:28px minmax(0,1fr) 20px;min-height:58px}
+ #menu #snowStatus{padding:14px}
+ #menu .snowNext{padding:11px 13px}
+ #menu #snowUpcomingDays>.snowPreviewDay{min-height:65px}
+}
+@media(max-width:420px) and (max-height:830px){
+ #menu .mainMenu{gap:5px}
+ #menu .mainMenu>.menuTile,#menu #menuClockGroup:not(.clock-running)>.menuTile{min-height:46px;padding:6px 8px;gap:6px}
+ #menu #snowStatus{padding:8px 9px}
+ #menu #snowStatus:not([open])>.snowOverview{gap:6px}
+ #menu .snowNext{padding:7px 9px}
+ #menu .snowNext>strong{font-size:18px}
+ #menu #snowStatus .snowMetric{padding:6px 8px}
+ #menu #snowStatus .snowMetric strong{font-size:23px}
+ #menu #snowUpcomingDays>.snowPreviewDay{min-height:52px;padding:5px 2px}
+ #menu .mainMenu>#menuSnowPlough{min-height:46px}
+ #menu #menuAmount{font-size:23px!important}
+}
+@media(max-width:360px){
+ #menu .mainMenu>.menuTile,#menu #menuClockGroup:not(.clock-running)>.menuTile{grid-template-columns:21px minmax(0,1fr);padding-left:6px;padding-right:6px;gap:5px}
+ #menu .mainMenu>.menuTile svg,#menu #menuClockGroup:not(.clock-running)>.menuTile svg{width:21px;height:21px}
+ #menu .mainMenu>#menuSnowPlough{grid-template-columns:23px minmax(0,1fr) 18px}
+}
+</style></head><body><header><div style="display:flex;align-items:center;gap:12px"><svg aria-hidden="true" viewBox="0 0 150 174" width="43" height="50" style="flex:none;color:#f59b42"><path fill="currentColor" d="M0 42 23 28V65H87V47L110 61V114L87 128V89H23V148L0 134ZM46 14 69 0 150 47V127L69 174 46 160V108H69V146L127 113V61L69 27V65H46Z"/></svg><div><h1>Helgesen Drift</h1><p>Arbeid, timer og oversikt</p></div></div><div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:none"><button type="button" data-open-tab="settings" style="display:flex;align-items:center;justify-content:center;gap:5px;background:#f79428;color:#202124;border:0;border-radius:9px;padding:8px 10px;font-size:13px;font-weight:700;width:auto;margin:0;min-height:34px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg>Data</button><span style="font-size:10px;color:#ddd">Versjon 6.1</span></div></header><nav aria-label="Navigasjon"><button data-tab="menu" class="active">⌂<span>Hjem</span></button><button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span>Klokka</span></button><button data-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span>Kjørebok</span></button><button data-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span>Timer</span></button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg><span>Data</span></button><button hidden data-tab="clients">clients</button><button hidden data-tab="products">products</button><button hidden data-tab="projects">projects</button><button hidden data-tab="monthly">Månedsoversikt</button></nav><main>
 <section id="menu" class="tab active"><div class="mainMenu"><details id="snowStatus">
  <summary class="snowOverview">
   <div class="snowHeading"><span class="snowIcon"><svg class="" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a4 4 0 1 1 1-7.9 6 6 0 0 1 11.5 1.4A3.5 3.5 0 1 1 19 15M8 18v.1M12 17v.1M16 18v.1M10 21v.1M14 21v.1"/></svg></span><span class="snowTitle"><strong>Snøvarsling</strong><span>Vannøyaveien, Sandefjord</span></span><svg class="snowChevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+  <div class="snowNext" id="snowNext" data-state="unknown"><span>Neste forventede snøfall</span><strong id="snowNextWhen">Henter prognose …</strong><small id="snowNextAmount"></small></div>
   <div class="snowTotals">
    <div class="snowMetric"><span>Neste 24 timer</span><strong id="snow24Amount">–</strong></div>
    <div class="snowMetric"><span>Neste 7 dager</span><strong id="snowWeekAmount">–</strong></div>
   </div>
+  <div id="snowUpcomingDays" hidden></div>
   <div id="snowWeekCount" role="status">Henter værdata …</div>
   <div class="snowStatusLine"><span id="snowPushDot" aria-hidden="true"></span><span id="snowPushLabel">Kontrollerer varsling …</span><time id="snowUpdated" title="Prognosen er ikke hentet ennå">–</time></div>
  </summary>
@@ -415,7 +487,7 @@ dialog.hd-calendar-sms[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 
    </div>
   </details>
  </div>
-</details><div id="menuClockGroup" style="display:contents"><button type="button" class="menuTile" data-open-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span><strong>Klokka</strong><small id="menuClockStatus">Registrer arbeidstid</small><strong id="menuClockTime" hidden style="display:none;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px"></strong></span><span class="chevron" aria-hidden="true">›</span><span id="menuLiveEarnings" hidden style="display:none;grid-column:1/-1;background:#303236;border-radius:10px;padding:12px;text-align:center;min-width:0"><small style="color:#ddd;margin:0">Opptjent denne økten</small><strong id="menuLiveAmount" style="color:#f79428;font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:4px 0"></strong><small id="menuLiveNote" style="color:#bbb;margin:0">Eks. mva.</small></span></button><div id="menuClockActions" hidden style="display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 12px"><button type="button" id="menuPause" style="background:#303236;color:white;min-width:0;padding:12px 6px"><span aria-hidden="true" style="color:#f79428">Ⅱ</span> <span id="menuPauseLabel">Pause</span></button><button type="button" id="menuSwitch" style="background:#303236;color:white;min-width:0;padding:12px 6px"><span aria-hidden="true" style="color:#f79428">⇄</span> Bytt kunde</button><button type="button" id="clockCamera" style="grid-column:1/-1;background:#303236;color:white;padding:12px 6px"><span aria-hidden="true">📷</span> Ta bilde</button><button type="button" id="menuStop" style="grid-column:1/-1;background:#a52b2b;color:white;padding:12px 6px">■ Hold inne i 2 sek for å stoppe</button></div></div><button type="button" class="menuTile" data-open-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span><strong>Kjørebok</strong><small>Registrer kjøreturer</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 20v-3a7 7 0 0 1 14 0v3zM17 4a3 3 0 0 1 0 6m1 3c3 1 4 3 4 7"/></svg><span><strong>Kunder</strong><small>Kunderegister</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span><strong>Produkter</strong><small>Produktregister</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/></svg><span><strong>Prosjekter</strong><small>Prosjektoversikt</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span><strong>Timer</strong><small>Registreringer og historikk</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" style="grid-column:1/-1" id="hdDeliveryOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><strong>Varelevering</strong><small>Dagens leveringer og navigasjon</small></span><span class="chevron">›</span></button><button type="button" class="menuTile" style="grid-column:1/-1" data-open-tab="monthly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 17v-3M12 17v-5M17 17v-2"/></svg><span><strong>Månedsrapport</strong><small>Timer, beløp og kjørelengde</small></span><span class="chevron">›</span></button><div style="grid-column:1/-1;background:#303236;border:1px solid #f79428;border-radius:14px;padding:16px;text-align:center;min-width:0"><div style="color:#ddd;font-size:14px">Ikke eksporterte timer</div><div id="menuAmount" style="color:#f79428;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:5px 0" aria-live="polite">…</div><div style="color:#bbb;font-size:12px">Eks. mva.</div><div id="menuAmountNote" style="color:#ffad50;font-size:12px"></div></div></div></section><section id="home" class="tab"><button type="button" class="backToMenu" data-open-tab="menu">← Hovedmeny</button><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><small>ARBEIDSKLOKKE</small><button type="button" id="resetClock" class="secondary" style="width:auto;margin:0;padding:8px 12px;min-height:44px;border:1px solid #f79428">↻ Nullstill</button></div><h2 id="clock">00:00:00</h2><p id="clockStatus">Ingen aktiv arbeidsøkt</p><label>Kunde <select id="clockClient"></select></label><label hidden style="display:none">Arbeidssted <input id="clockPlace" placeholder="F.eks. byggeplass"></label><label hidden style="display:none">Prosjekt <select id="clockProject"><option value="">Ingen prosjekt</option></select></label><label>Produkt <select id="clockProduct"><option value="">Ingen produkt</option></select></label><button type="button" class="primary" id="snowClockProduct" aria-pressed="false" style="min-height:52px;margin:6px 0">❄ Snøbrøyting</button><div class="actions" style="grid-template-columns:1fr"><button class="primary" id="clockToggle" style="grid-column:1/-1">Start arbeidsdag</button><button class="secondary" id="pauseClock" type="button" style="display:none!important">Pause</button><button class="secondary" id="switchClient" type="button" style="display:none!important">Bytt kunde</button></div><p id="clockHint" class="note" style="display:none!important"></p></div><div id="clockStatsHidden" class="grid" style="display:none!important"><div class="card"><small>Registreringer</small><h2 id="totalEntries">0</h2></div><div class="card"><small>Timer totalt</small><h2 id="totalHours">0,0</h2></div></div></section>
+</details><button type="button" id="menuSnowPlough" class="menuTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 7l16 10M4 17l16-10M9 4l3 3 3-3M9 20l3-3 3 3M4 4l1 4-4 1 1 4M4 20l1-4-4-1M20 4l-1 4 4 1M20 20l-1-4 4-1"/></svg><span><strong id="menuSnowPloughLabel">Start snøbrøyting</strong></span><span class="chevron" aria-hidden="true">›</span></button><div id="menuClockGroup" style="display:contents"><button type="button" class="menuTile" data-open-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span><strong>Klokka</strong><small id="menuClockStatus">Registrer arbeidstid</small><strong id="menuClockTime" hidden style="display:none;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px"></strong></span><span class="chevron" aria-hidden="true">›</span><span id="menuLiveEarnings" hidden style="display:none;grid-column:1/-1;background:#303236;border-radius:10px;padding:12px;text-align:center;min-width:0"><small style="color:#ddd;margin:0">Opptjent denne økten</small><strong id="menuLiveAmount" style="color:#f79428;font-size:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:4px 0"></strong><small id="menuLiveNote" style="color:#bbb;margin:0">Eks. mva.</small></span></button><div id="menuClockActions" hidden style="display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 12px"><button type="button" id="menuPause" style="background:#303236;color:white;min-width:0;padding:12px 6px"><span aria-hidden="true" style="color:#f79428">Ⅱ</span> <span id="menuPauseLabel">Pause</span></button><button type="button" id="menuSwitch" style="background:#303236;color:white;min-width:0;padding:12px 6px"><span aria-hidden="true" style="color:#f79428">⇄</span> Bytt kunde</button><button type="button" id="clockCamera" style="grid-column:1/-1;background:#303236;color:white;padding:12px 6px"><span aria-hidden="true">📷</span> Ta bilde</button><button type="button" id="menuStop" style="grid-column:1/-1;background:#a52b2b;color:white;padding:12px 6px">■ Hold inne i 2 sek for å stoppe</button></div></div><button type="button" class="menuTile" id="hdDeliveryOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><strong>Varelevering</strong><small>Dagens leveringer og navigasjon</small></span><span class="chevron">›</span></button><button type="button" class="menuTile" data-open-tab="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 2-6h14l2 6v7h-3v-3H6v3H3z"/><path d="M3 12h18M7 14h1m8 0h1"/></svg><span><strong>Kjørebok</strong><small>Registrer kjøreturer</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 20v-3a7 7 0 0 1 14 0v3zM17 4a3 3 0 0 1 0 6m1 3c3 1 4 3 4 7"/></svg><span><strong>Kunder</strong><small>Kunderegister</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><span><strong>Produkter</strong><small>Produktregister</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h5"/></svg><span><strong>Prosjekter</strong><small>Prosjektoversikt</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span><strong>Timer</strong><small>Registreringer og historikk</small></span><span class="chevron" aria-hidden="true">›</span></button><button type="button" class="menuTile" data-open-tab="monthly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M7 17v-3M12 17v-5M17 17v-2"/></svg><span><strong>Månedsrapport</strong><small>Timer, beløp og kjørelengde</small></span><span class="chevron">›</span></button><div style="grid-column:1/-1;background:#303236;border:1px solid #f79428;border-radius:14px;padding:16px;text-align:center;min-width:0"><div style="color:#ddd;font-size:14px">Ikke eksporterte timer</div><div id="menuAmount" style="color:#f79428;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:5px 0" aria-live="polite">…</div><div style="color:#bbb;font-size:12px">Eks. mva.</div><div id="menuAmountNote" style="color:#ffad50;font-size:12px"></div></div></div></section><section id="home" class="tab"><button type="button" class="backToMenu" data-open-tab="menu">← Hovedmeny</button><div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><small>ARBEIDSKLOKKE</small><button type="button" id="resetClock" class="secondary" style="width:auto;margin:0;padding:8px 12px;min-height:44px;border:1px solid #f79428">↻ Nullstill</button></div><h2 id="clock">00:00:00</h2><p id="clockStatus">Ingen aktiv arbeidsøkt</p><label>Kunde <select id="clockClient"></select></label><label hidden style="display:none">Arbeidssted <input id="clockPlace" placeholder="F.eks. byggeplass"></label><label hidden style="display:none">Prosjekt <select id="clockProject"><option value="">Ingen prosjekt</option></select></label><label>Produkt <select id="clockProduct"><option value="">Ingen produkt</option></select></label><button type="button" class="primary" id="snowClockProduct" aria-pressed="false" style="min-height:52px;margin:6px 0">❄ Snøbrøyting</button><div class="actions" style="grid-template-columns:1fr"><button class="primary" id="clockToggle" style="grid-column:1/-1">Start arbeidsdag</button><button class="secondary" id="pauseClock" type="button" style="display:none!important">Pause</button><button class="secondary" id="switchClient" type="button" style="display:none!important">Bytt kunde</button></div><p id="clockHint" class="note" style="display:none!important"></p></div><div id="clockStatsHidden" class="grid" style="display:none!important"><div class="card"><small>Registreringer</small><h2 id="totalEntries">0</h2></div><div class="card"><small>Timer totalt</small><h2 id="totalHours">0,0</h2></div></div></section>
 <section id="timer" class="tab"><button type="button" class="backToMenu" data-open-tab="menu">← Hovedmeny</button><details class="card" id="manualEntryPanel"><summary style="cursor:pointer;font-size:22px;font-weight:700;color:#984500;padding:8px 0">Registrer timer manuelt</summary><form id="entryForm"><label>Dato <input type="date" name="date" required></label><label>Kunde <select name="client" id="manualClient"></select></label><label>Arbeidssted <input name="place"></label><label>Prosjekt <select name="project" id="manualProject"><option value="">Ingen prosjekt</option></select></label><label>Produkt <select name="product" id="manualProduct"><option value="">Ingen produkt</option></select></label><label>Fra kl. <input name="startTime" type="time" step="1"></label><label>Til kl. <input name="endTime" type="time" step="1"></label><label>Sluttdato (valgfritt ved samme dag) <input name="endDate" type="date"></label><label>Pause (minutter) <input name="pauseMinutes" type="number" min="0" step="1"></label><label>Timer <input name="hours" type="number" min="0.0001" max="24" step="any" required></label><label>Beskrivelse <textarea name="note" rows="2"></textarea></label><button class="primary">Lagre timer</button></form></details><div class="card"><h2>Registrerte timer</h2><button class="secondary" type="button" id="exportCsvFromTimer" onclick="document.getElementById('exportCsv').click()">Eksporter timer som CSV</button><button class="secondary" type="button" id="exportInvoicePdf">Eksporter fakturavedlegg (PDF)</button><div id="entryList"></div></div></section>
 <section id="clients" class="tab"><button type="button" class="backToMenu" data-open-tab="menu">← Hovedmeny</button><details class="card" id="clientEntryPanel"><summary style="cursor:pointer;font-size:22px;font-weight:700;color:#984500;padding:8px 0">Legg til kunde</summary><form id="clientForm"><label>Kundenavn <input name="name" type="text" required></label><label>Kundenummer <input name="number" type="text"></label><label>Organisasjonsnummer <input name="orgNumber" type="text"></label><label>Gateadresse <input name="address" type="text"></label><label>Postnummer <input name="postalCode" type="text"></label><label>Poststed <input name="city" type="text"></label><label>Kontaktperson <input name="contact" type="text"></label><label>Mobilnummer <input name="mobile" type="tel"></label><label>Telefon <input name="phone" type="tel"></label><label>E-post <input name="email" type="email"></label><label>Fakturaadresse <textarea name="invoiceAddress" rows="2"></textarea></label><label>Faktura-e-post <input name="invoiceEmail" type="email"></label><label>Notater <textarea name="notes" rows="2"></textarea></label><button class="primary">Lagre kunde</button></form></details><div class="card" id="clientList"></div></section>
 <section id="projects" class="tab"><button type="button" class="backToMenu" data-open-tab="menu">← Hovedmeny</button><details class="card" id="projectEntryPanel"><summary style="cursor:pointer;font-size:22px;font-weight:700;color:#984500;padding:8px 0">Legg til prosjekt</summary><form id="projectForm"><label>Kunde <select id="projectClient"></select></label><label>Prosjektnavn <input name="name" required></label><label>Beskrivelse <textarea name="description" rows="3" placeholder="Beskrivelse av prosjektet"></textarea></label><button class="primary">Legg til prosjekt</button></form></details><div class="card"><h2>Prosjekter</h2><div id="projectList"></div></div></section>
@@ -475,6 +547,39 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
    const snowy=week.filter(x=>x.snow>0),total=snowy.reduce((n,x)=>n+x.snow,0);
    return {complete,snowy,total};
  }
+ function renderHomePlan(w,snowy=[],complete=false,now=Date.now()){
+   const panel=q('snowNext'),when=q('snowNextWhen'),amount=q('snowNextAmount'),days=q('snowUpcomingDays');
+   const dayLabel=new Intl.DateTimeFormat('nb-NO',{timeZone:tz,weekday:'short',day:'numeric'});
+   const today=localDay(now),prettyDay=day=>day===today?'I dag':dayLabel.format(new Date(day+'T12:00:00Z')).replace(/^./,c=>c.toUpperCase());
+   days.replaceChildren();days.hidden=!snowy.length;
+   count.hidden=!!w&&complete&&snowy.length<=3;
+   panel.dataset.state=snowy.length||w?.snow24>0?'snow':complete?'safe':'unknown';
+   when.textContent=!w?'Værdata utilgjengelig':complete?'Ingen snø ventet':'Prognosen er ufullstendig';
+   amount.textContent='';
+   if(snowy.length){
+     const first=snowy[0],endWindow=now+7*86400000;
+     const source=Array.isArray(w.snowPeriods)&&w.snowPeriods.length?w.snowPeriods:Array.isArray(w.weatherPeriods)&&w.weatherPeriods.length?w.weatherPeriods:Array.isArray(w.hours)?w.hours:[];
+     const periods=source.filter(Boolean).map(r=>({start:Date.parse(r.time??r.date??r.datetime),duration:Number(r.durationHours??r.hours??1),snow:Number(r.snow??r.snowCm??r.snow_cm??r.snowfall)})).map(r=>({...r,end:r.start+r.duration*3600000})).filter(r=>Number.isFinite(r.start)&&Number.isFinite(r.end)&&r.end>r.start&&r.snow>0&&r.end>now&&r.start<endWindow&&localDay(r.start)===first.date).sort((a,b)=>a.start-b.start);
+     let start=periods[0]?.start,end=periods[0]?.end;
+     if(periods.length)for(const r of periods.slice(1)){if(r.start>end+1000)break;end=Math.max(end,r.end)}
+     const knownStart=Date.parse(w.snowStart);
+     if(!Number.isFinite(start)&&Number.isFinite(knownStart)&&localDay(knownStart)===first.date&&knownStart>=now&&knownStart<endWindow)start=knownStart;
+     when.textContent=prettyDay(first.date);
+     if(Number.isFinite(start)){
+       if(start<=now&&Number.isFinite(end)&&end>now)when.textContent='Snø varslet nå'+(localDay(end)===today?' til kl. '+clock(end):'');
+       else if(Number.isFinite(end)&&localDay(start)===localDay(end)&&end<=endWindow)when.textContent+=' kl. '+clock(start)+'–'+clock(end);
+       else when.textContent+=' fra kl. '+clock(start);
+     }
+     amount.textContent=cm(first.snow)+' forventet denne dagen'+(!Number.isFinite(start)?' · tidspunkt mangler':'');
+   }else if(w?.snow24>0){when.textContent='Snø neste 24 timer';amount.textContent=cm(w.snow24)+' forventet · tidspunkt mangler'}
+   for(const day of snowy.slice(0,3)){
+     const card=document.createElement('div');card.className='snowPreviewDay';card.dataset.weatherDay=day.date;
+     const label=document.createElement('span');label.textContent=prettyDay(day.date);
+     const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');
+     const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M12 2v20M4 7l16 10M4 17l16-10M9 4l3 3 3-3M9 20l3-3 3 3');icon.append(path);
+     const value=document.createElement('strong');value.textContent=cm(day.snow);card.append(label,icon,value);days.append(card)
+   }
+ }
  async function refresh(){
    if(busy)return;busy=true;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
    try{
@@ -485,6 +590,7 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
      metric(box7,complete?cm(total):total>0?'≥ '+cm(total):'–',total>0?'snow':complete?'safe':'unknown');
      count.dataset.state=total>0?'snow':complete?'safe':'unknown';
      count.textContent=snowy.length?'Snø forventes på '+snowy.length+(snowy.length===1?' dag':' dager')+(!complete?' (delvis prognose)':''):complete?'Ingen snø ventet neste 7 dager':'Ufullstendig sju-dagersprognose';
+     renderHomePlan(w,snowy,complete,Date.now());
      d.dataset.snowForecast=snowy.length||w.snow24>0?'yes':'no';
      if(Number.isFinite(w.threshold))d.dataset.threshold=String(w.threshold);
      d.dataset.alertWindow=String(w.snowAlertWindowHours===168?168:24);
@@ -496,6 +602,7 @@ document.querySelector('nav').addEventListener('click',()=>requestAnimationFrame
      d.hdLiveWeatherData=w;d.dispatchEvent(new CustomEvent('hdLiveWeatherData',{detail:w}));
    }catch(e){
      metric(box24,'–','unknown');metric(box7,'–','unknown');count.dataset.state='unknown';count.textContent='Værdata utilgjengelig – prøver igjen';
+     renderHomePlan(null);
      d.dataset.snowForecast='no';updated.textContent='–';updated.removeAttribute('datetime');updated.title='Kunne ikke hente værdata';
      dataInfo.textContent='Kunne ikke hente oppdaterte værdata.';renderPush();d.hdLiveWeatherData=null;d.dispatchEvent(new CustomEvent('hdLiveWeatherData',{detail:null}));
    }finally{clearTimeout(timeout);busy=false}
@@ -526,6 +633,24 @@ new MutationObserver(fold).observe(root,{childList:true});fold();
 (()=>{const q=id=>document.getElementById(id),isSnow=v=>String(v).trim().toLocaleLowerCase('nb-NO')==='snøbrøyting med traktor';
 function bind(selectId,buttonId){const select=q(selectId),button=q(buttonId);function draw(){const active=isSnow(select.value);button.setAttribute('aria-pressed',String(active));button.textContent=active?'✓ Snøbrøyting valgt':'❄ Snøbrøyting';button.style.background=active?'#287744':'#f79428';button.style.color=active?'#fff':'#202124';}function choose(){const matches=Array.from(select.options).filter(o=>isSnow(o.value));if(matches.length!==1){alert(matches.length?'Flere produkter heter Snøbrøyting med traktor. Velg riktig produkt i listen.':'Finner ikke Snøbrøyting med traktor blant timeproduktene. Kontroller produktnavn og enhet i produktregisteret.');return false}select.value=matches[0].value;select.dispatchEvent(new Event('change',{bubbles:true}));draw();return true}button.addEventListener('click',choose);select.addEventListener('change',draw);new MutationObserver(draw).observe(select,{childList:true,subtree:true});draw();return {draw,choose}}
 const main=bind('clockProduct','snowClockProduct'),next=bind('switchProduct','snowSwitchProduct');
+ 
+const shortcut=q('menuSnowPlough'),shortcutLabel=q('menuSnowPloughLabel');
+function updateShortcut(){
+ const a=window.__helgesenDataReady&&typeof state!=='undefined'?state.active:null;
+ shortcutLabel.textContent=a&&isSnow(a.product)?'Snøbrøyting pågår':'Start snøbrøyting';
+}
+shortcut.addEventListener('click',()=>{
+ if(!window.__helgesenDataReady||typeof state==='undefined')return alert('Vent til data er lastet.');
+ if(state.active){
+   document.querySelector('nav button[data-tab="home"]').click();hdResetScroll();
+   if(!isSnow(state.active.product))alert('Du har en annen arbeidsøkt pågående. Avslutt den før du starter snøbrøyting.');
+   return
+ }
+ document.querySelector('nav button[data-tab="home"]').click();hdResetScroll();
+ main.choose();
+});
+new MutationObserver(updateShortcut).observe(q('clockStatus'),{childList:true,subtree:true,characterData:true});window.addEventListener('load',updateShortcut);updateShortcut();
+
 q('clockToggle').addEventListener('click',()=>{if(typeof state!=='undefined'&&!state.active)q('clockProject').value=''},true);
 q('switchConfirm').addEventListener('click',()=>{q('switchProject').value=''},true);
 q('switchClient').addEventListener('click',()=>{queueMicrotask(()=>{if(q('switchDialog').open&&typeof state!=='undefined'&&isSnow(state.active?.product)){const option=Array.from(q('switchProduct').options).find(o=>o.value===state.active.product);if(option){q('switchProduct').value=option.value;next.draw()}}})});
@@ -862,7 +987,8 @@ function syncSnow(){
 function build(){
  const now=Date.now(),today=date(now),rows=getPeriods(data),rawDays=Array.isArray(data?.snowDays)?data.snowDays:[],snowMap=new Map(rawDays.filter(r=>typeof r?.date==='string'&&isnum(r.snow)&&r.snow>=0).map(r=>[r.date,r.snow]));
  const current=rows.find(r=>r.source!=='snow'&&r.t<=now&&r.stop>now)||rows.find(r=>r.source!=='snow'&&r.t>=now&&r.t<now+3600000)||null;
- tiles=[{key:'now',label:'Nå',day:today,row:current,snow:null,daySnow:snowMap.has(today)?snowMap.get(today):null,rows:rows.filter(r=>date(r.t)===today),current:true}];
+ const todayRows=rows.filter(r=>date(r.t)===today),todaySnow=snowMap.has(today)?snowMap.get(today):null;
+ tiles=[{key:'now',label:'I dag',day:today,row:current,snow:null,daySnow:todaySnow,dayRow:representative(todayRows,today,todaySnow),rows:todayRows,current:true}];
  for(let i=1;i<=7;i++){
    const day=nextDay(today,i),list=rows.filter(r=>date(r.t)===day),snow=snowMap.has(day)?snowMap.get(day):null;
    tiles.push({key:day,label:capitalize(shortname.format(dayAt(day))),day,rows:list,row:representative(list,day,snow),snow});
@@ -871,11 +997,13 @@ function build(){
  const target=q('hdwDays'),buttons=new Map([...target.children].map(b=>[b.dataset.key,b]));
  const fragment=document.createDocumentFragment();
  for(const tile of tiles){
-  const info=tile.row?symbol(tile.row.symbol):tile.snow>0?{mode:'snow',icon:'❄️',label:'Forventet snø'}:symbol('');
+  const total=tile.current?tile.daySnow:tile.snow,row=tile.current?(tile.dayRow||tile.row):tile.row;
+   const weather=row?symbol(row.symbol):symbol('');
+   const info=total>0&&weather.mode!=='snow'?{mode:'snow',icon:'🌨️',label:'Forventet snø'}:weather;
   const b=buttons.get(tile.key)||document.createElement('button');b.type='button';b.className='hdw-day';b.dataset.key=tile.key;b.setAttribute('aria-pressed',String(tile.key===active));b.setAttribute('aria-label',tile.label+' – '+info.label);b.setAttribute('aria-controls','hdwDayDetails');b.setAttribute('aria-expanded',String(detailKey===tile.key));b.onclick=()=>{active=tile.key;detailKey=detailKey===tile.key?null:tile.key;select()};
   const day=document.createElement('span'),icon=document.createElement('span'),temp=document.createElement('b'),amount=document.createElement('small');
-  day.textContent=tile.label;icon.className='hdw-symbol';icon.textContent=info.icon;icon.setAttribute('aria-hidden','true');temp.textContent=degrees(tile.row?.temperature);
-  amount.textContent=tile.snow>0?cm(tile.snow):tile.current&&isnum(tile.row?.precipitation)?fmt(tile.row.precipitation)+' mm':tile.snow===0?'0 cm snø':'–';if(tile.snow>0)amount.className='snow';
+  day.textContent=tile.label;icon.className='hdw-symbol';icon.textContent=info.icon;icon.setAttribute('aria-hidden','true');temp.textContent=degrees(row?.temperature);
+  amount.textContent=isnum(total)?total>0?cm(total):'0 cm snø':'–';if(total>0)amount.className='snow';
   b.replaceChildren(day,icon,temp,amount);fragment.append(b);
  }
  target.replaceChildren(fragment);
@@ -940,10 +1068,12 @@ function select(){
   renderDayDetails(t);
  if(d.open&&!document.hidden){draw(performance.now());start()}
 }
-function open(){
- if(d.open)return;active='now';detailKey=null;data=home.hdLiveWeatherData||null;build();d.showModal();d.scrollTop=0;draw(performance.now());start();home.dispatchEvent(new Event('hdLiveWeatherOpen'));
+function open(selectedDay){
+ if(d.open)return;
+ active=selectedDay?(selectedDay===date(Date.now())?'now':selectedDay):'now';detailKey=selectedDay?active:null;data=home.hdLiveWeatherData||null;
+ build();d.showModal();d.scrollTop=0;draw(performance.now());start();home.dispatchEvent(new Event('hdLiveWeatherOpen'));
 }
-summary.addEventListener('click',e=>{e.preventDefault();open()});
+summary.addEventListener('click',e=>{e.preventDefault();open(e.target.closest?.('[data-weather-day]')?.dataset.weatherDay)});
 q('hdwClose').onclick=()=>d.close();
 d.addEventListener('close',()=>{stop();home.open=false;if(!document.hidden&&!document.querySelector('dialog[open]')&&document.getElementById('menu').classList.contains('active'))summary.focus({preventScroll:true})});
 home.addEventListener('hdLiveWeatherData',e=>{data=e.detail;if(d.open)build()});
