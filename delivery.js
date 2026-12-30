@@ -348,7 +348,52 @@ function deliveryPdf(items,month){
  finish();objects[0]='<< /Type /Catalog /Pages 2 0 R >>';objects[1]='<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map(n=>n+' 0 R').join(' ')+'] >>';
  let pdf='%PDF-1.4\n',offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+objects[i]+'\nendobj\n'}const start=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF';return new File([pdf],'Helgesen-Drift-leveranser-'+month+'.pdf',{type:'application/pdf'})
 }
-function monthly(){const v=el('dialog');v.style.cssText=d.style.cssText;const h=el('h2','Månedsrapport');h.style.color='#ffad50';const m=el('input');m.type='month';m.value=day().slice(0,7);m.style.cssText='width:100%;box-sizing:border-box;background:#34363a;color:#fff;color-scheme:dark';const info=el('p','Mottaker: hansjhelgesen@icloud.com');info.style.color='#fff';const get=()=>{if(account()!==owner)throw Error('Logg inn på nytt.');const a=rows.filter(x=>!x.template&&x.date?.startsWith(m.value+'-')).sort((a,b)=>a.date.localeCompare(b.date)||deliverySort(a,b));if(!a.length)throw Error('Ingen leveranser i valgt måned.');return deliveryPdf(a,m.value)};const download=file=>{const url=URL.createObjectURL(file),a=el('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};v.append(h,m,info,button('Del PDF med e-post',async()=>{const file=get();if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Leveringsrapport '+m.value,text:'Til: hansjhelgesen@icloud.com'})}catch(e){if(e.name!=='AbortError')throw e}}else{download(file);alert('PDF lastet ned. Legg den ved e-post til hansjhelgesen@icloud.com.')}},'primary'),button('Last ned PDF',()=>download(get())),button('Lukk',()=>v.close()));v.onclose=()=>v.remove();document.body.append(v);v.showModal()}
+function reportItems(month){return rows.filter(x=>!x.template&&x.date?.startsWith(month+'-')).sort((a,b)=>a.date.localeCompare(b.date)||deliverySort(a,b))}
+function downloadDeliveryReport(file){
+ const url=URL.createObjectURL(file),a=el('a');
+ a.href=url;a.download=file.name;a.style.display='none';document.body.append(a);
+ try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)}
+}
+function monthly(){
+ const v=el('dialog');v.classList.add('hd-delivery-screen','hd-delivery-layout','hd-delivery-report');v.style.cssText=d.style.cssText;
+ const head=el('div');head.className='hd-delivery-head';
+ const h=el('h2','Månedsrapport – varelevering');h.style.cssText='color:#ffad50;margin:0 0 10px';h.tabIndex=-1;h.setAttribute('autofocus','');
+ head.append(h);
+ const body=el('div');body.className='hd-delivery-scroll';body.style.cssText='display:flex;flex-direction:column;gap:12px;min-width:0';
+ const monthLabel=el('label','Velg måned');monthLabel.style.cssText='display:block;color:#fff;font-size:14px;font-weight:600';
+ const m=el('input');m.type='month';m.value=day().slice(0,7);m.placeholder='ÅÅÅÅ-MM';m.setAttribute('aria-label','Velg måned for leveringsrapport');m.style.cssText='display:block;width:100%;box-sizing:border-box;background:#34363a;color:#fff;color-scheme:dark;min-height:44px;font-size:16px;margin-top:6px';
+ monthLabel.append(m);
+ const summary=el('p');summary.style.cssText='color:#fff;background:#34363a;border-radius:10px;padding:12px;margin:0;font-size:15px;font-weight:600';summary.setAttribute('role','status');
+ const info=el('p','Last ned PDF-filen og legg den ved EHF-fakturaen i Tripletex.');info.style.cssText='margin:0;color:#d5d5d5;font-size:14px;line-height:1.45';
+ const get=()=>{if(!owner||account()!==owner)throw Error('Logg inn på nytt.');if(!/^\d{4}-\d{2}$/.test(m.value))throw Error('Velg en måned.');const a=reportItems(m.value);if(!a.length)throw Error('Ingen leveranser i valgt måned på denne enheten.');return deliveryPdf(a,m.value)};
+ const status=el('p');status.setAttribute('role','status');status.style.cssText='margin:0;color:#bce6c6;font-size:13px;line-height:1.45;overflow-wrap:anywhere';
+ const mailLink=el('a','Åpne iCloud Mail');mailLink.href='https://www.icloud.com/mail/';mailLink.target='_blank';mailLink.rel='noopener noreferrer';mailLink.style.cssText='color:#ffad50;font-size:14px;display:block;text-decoration:underline';mailLink.hidden=true;mailLink.style.display='none';
+ const mobileApple=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const notice=file=>{status.textContent='PDF-fil: '+file.name+'. Finn den i nedlastinger, eller velg hvor den skal lagres hvis enheten spør.'};
+ const save=button('Last ned fakturavedlegg (PDF)',()=>{const file=get();downloadDeliveryReport(file);notice(file);mailLink.hidden=true;mailLink.style.display='none'},'primary');
+ const email=button(mobileApple?'Del PDF til Mail / Filer':'Last ned og åpne iCloud Mail',async()=>{
+  const file=get();
+  // On iPhone/iPad the system share sheet can hand the actual PDF to Apple Mail or Files.
+  // On a computer, skip the system sharing menu and download the attachment directly.
+  if(mobileApple&&typeof navigator.share==='function'&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file],title:'Leveringsrapport '+m.value});return}catch(e){if(e.name==='AbortError')return}
+  }
+  downloadDeliveryReport(file);
+  status.textContent='PDF-fil: '+file.name+'. Legg den ved meldingen i iCloud Mail.';
+  mailLink.hidden=false;mailLink.style.display='block';
+  try{window.open(mailLink.href,'_blank','noopener,noreferrer')}catch{}
+ });
+ for(const b of [save,email]){b.style.cssText='width:100%;min-height:44px;margin:0;white-space:normal;overflow-wrap:anywhere'}
+ function refresh(){const a=reportItems(m.value);const completed=a.filter(x=>x.status==='done').length;
+  summary.textContent=a.length?a.length+' leveranser · '+completed+' levert':'Ingen leveranser i valgt måned på denne enheten.';
+  const available=!!owner&&account()===owner&&/^\d{4}-\d{2}$/.test(m.value)&&a.length>0;
+  save.disabled=email.disabled=!available;status.textContent='';mailLink.hidden=true;mailLink.style.display='none';
+ }
+ m.addEventListener('change',refresh);m.addEventListener('input',refresh);
+ body.append(monthLabel,summary,save,info,email,status,mailLink);
+ const footer=el('div');footer.className='hd-delivery-footer';footer.append(button('Tilbake',()=>v.close()));
+ v.append(head,body,footer);refresh();v.onclose=()=>v.remove();document.body.append(v);v.showModal();h.focus({preventScroll:true})
+}
 
 const history=el('dialog');history.classList.add('hd-delivery-screen','hd-delivery-layout');history.style.cssText=d.style.cssText;const historyTitle=el('h2','Leveringshistorikk');historyTitle.style.color='#ffad50';historyTitle.tabIndex=-1;historyTitle.setAttribute('autofocus','');const historyHead=el('div');historyHead.className='hd-delivery-head';historyHead.append(historyTitle,button('Månedsrapport (PDF)',()=>monthly(),'primary'));const historyList=el('div');historyList.className='hd-delivery-scroll';const historyFooter=el('div');historyFooter.className='hd-delivery-footer';historyFooter.append(button('Tilbake',()=>history.close()));history.append(historyHead,historyList,historyFooter);document.body.append(history);
 function drawHistory(){const open=new Set([...historyList.querySelectorAll('details[data-date][open]')].map(e=>e.dataset.date));historyList.replaceChildren();const groups=new Map();for(const x of rows.filter(x=>!x.template&&x.status==='done').sort((a,b)=>b.date.localeCompare(a.date)||deliverySort(a,b))){if(!groups.has(x.date))groups.set(x.date,[]);groups.get(x.date).push(x)}if(!groups.size){const p=el('p','Ingen utførte leveranser ennå.');p.style.color='#fff';historyList.append(p)}for(const [date,items] of groups){const group=el('details');group.dataset.date=date;group.open=open.has(date);group.style.cssText='border:1px solid #508361;border-radius:12px;padding:10px;margin:12px 0;color:#8ee3a8';group.append(el('summary',date.split('-').reverse().join('.')+' · '+items.length+' utført'));for(const x of items)group.append(deliveryCard(x));historyList.append(group)}}
@@ -358,7 +403,7 @@ menu.style.cssText=d.style.cssText;menu.setAttribute('aria-labelledby','hdDelive
 const menuTitle=el('h2','Varelevering');menuTitle.id='hdDeliveryMenuTitle';menuTitle.style.color='#ffad50';menuTitle.tabIndex=-1;menuTitle.setAttribute('autofocus','');
 const menuHead=el('div');menuHead.className='hd-delivery-head';menuHead.append(menuTitle);
 const menuOptions=el('div');menuOptions.className='hd-delivery-scroll hd-delivery-menu-options';
-menuOptions.append(button('Planlegg leveranser',()=>{menu.close();d.showModal();bulk(true)},'primary'),button('Dagens leveranseliste',()=>{selected=day();date.value=selected;heading.textContent='Dagens leveranseliste';draw();list.scrollTop=0;menu.close();d.showModal();heading.focus({preventScroll:true})},'primary'),button('Kunder',()=>favorites()),button('Leveringshistorikk',()=>{drawHistory();historyList.scrollTop=0;history.showModal();historyTitle.focus({preventScroll:true})}));
+menuOptions.append(button('Planlegg leveranser',()=>{menu.close();d.showModal();bulk(true)},'primary'),button('Dagens leveranseliste',()=>{selected=day();date.value=selected;heading.textContent='Dagens leveranseliste';draw();list.scrollTop=0;menu.close();d.showModal();heading.focus({preventScroll:true})},'primary'),button('Kunder',()=>favorites()),button('Leveringshistorikk',()=>{drawHistory();historyList.scrollTop=0;history.showModal();historyTitle.focus({preventScroll:true})}),button('Månedsrapport (PDF)',()=>monthly()));
 const menuFooter=el('div');menuFooter.className='hd-delivery-footer';menuFooter.append(button('Tilbake',()=>menu.close()));
 menu.append(menuHead,menuOptions,menuFooter);document.body.append(menu);
 function showDeliveryMenu(){if(!menu.open)menu.showModal();menuOptions.scrollTop=0;menuTitle.focus({preventScroll:true})}
