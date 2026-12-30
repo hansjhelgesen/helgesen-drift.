@@ -501,6 +501,11 @@ const menuFooter=el('div');menuFooter.className='hd-delivery-footer';menuFooter.
 menu.append(menuHead,menuOptions,menuFooter);document.body.append(menu);
 function showDeliveryMenu(){if(!menu.open)menu.showModal();menuOptions.scrollTop=0;menuTitle.focus({preventScroll:true})}
 const b=q('hdDeliveryOpen');b.onclick=async()=>{try{const nextOwner=account();if(nextOwner!==owner){stopCustomerSync();stopDeliverySync();dailyDrafts.clear();rows=[];}owner=nextOwner;if(!owner){alert('Logg inn under Data før du bruker varelevering.');return}db ||= await openDB();selected=day();date.value=selected;await load();startCustomerSync();startDeliverySync();heading.textContent='Dagens leveranseliste';showDeliveryMenu()}catch(e){alert(e.message)}};
+// Felles sikkerhetskopi: bildebevis lagres lokalt, separat fra Firebase-postene.
+window.__hdBackupDelivery={
+ read:async uid=>deliveryLocal(async()=>{if(account()!==uid)throw Error('Logg inn på nytt.');db ||= await openDB();return req('readonly',s=>s.getAll()).then(all=>all.filter(x=>x.owner===uid))}),
+ restorePhotos:async(uid,id,cloudData,photos,expected,compare)=>deliveryLocal(async()=>{if(account()!==uid)throw Error('Logg inn på nytt.');db ||= await openDB();const key=uid+':'+id,current=await req('readonly',s=>s.get(key));if(current?._deliverySync==='dirty'||current?._deliveryDeleted)throw Error('Leveringen har ulagrede synkroniseringsendringer.');if(!await compare(current?.photos||[],expected))throw Error('Bildene er endret siden sikkerhetskopien ble forhåndsvist.');if(account()!==uid)throw Error('Logg inn på nytt.');await req('readwrite',s=>s.put({...cloudData,id,key,owner:uid,photos,_deliverySync:'clean'}));if(owner===uid)await load()})
+};
 // Retry while visible after temporary listener errors.
 setInterval(()=>{if(owner&&account()===owner&&!document.hidden)startDeliverySync()},30000);
 })();
