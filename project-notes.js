@@ -25,6 +25,7 @@ d.append(head,listView,editor);document.body.append(d);
 let projectId=null,editId=null,original=null,busy=false,signature='';
 const project=()=>window.__helgesenDataReady?state.projects?.find(p=>p.id===projectId):null;
 const isEditing=()=>!editor.hidden;
+d.hdCanCloseOnHome=()=>!busy&&!dirty();
 function dirty(){return isEditing()&&(noteTitle.value!==(original?.title||'')||body.value!==(original?.body||''))}
 function resetFields(){editId=null;original=null;noteTitle.value='';body.value='';remove.hidden=true}
 function controls(){for(const b of [add,back,noteTitle,body,submit,remove,cancel])b.disabled=busy}

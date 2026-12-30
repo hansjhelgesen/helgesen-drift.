@@ -36,6 +36,7 @@ const back=button('← Tilbake',()=>requestClose());footer.append(includeLabel,s
 let projectId=null,editing=null,editSnapshot=null,busy=false,lastSignature='',notice='';
 const project=()=>window.__helgesenDataReady?state.projects?.find(p=>p.id===projectId):null;
 function resetForm(){editing=null;editSnapshot=null;name.value='';qty.value='';formMessage.textContent='';submit.textContent='＋ Legg til vare';cancel.hidden=true;remove.hidden=true;d.classList.remove('is-editing');title.textContent='Handleliste';status.hidden=list.hidden=footer.hidden=false;updateControls()}
+d.hdCanCloseOnHome=()=>!busy&&!dirty();
 function dirty(){return editing?name.value!==editSnapshot?.name||qty.value!==(editSnapshot?.quantity||''):!!(name.value.trim()||qty.value.trim())}
 function requestClose(){if(busy)return;if(dirty()&&!confirm('Forkaste endringer som ikke er lagret?'))return;d.close()}
 d.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
@@ -124,7 +125,7 @@ async function shareSMS(){
 async function copyList(){
  const payload=sharePayload();if(!payload)return;
  try{await navigator.clipboard.writeText(payload.text);alert('Handlelisten er kopiert.');return}catch(e){}
- const box=make('textarea');box.value=payload.text;box.readOnly=true;box.style.cssText='width:100%;min-height:160px';const panel=make('dialog',undefined,'hd-shop-copy-dialog');panel.append(make('h2','Kopier handleliste'),box,button('Lukk',()=>panel.close()));panel.onclose=()=>panel.remove();document.body.append(panel);panel.showModal();box.focus();box.select()
+ const box=make('textarea');box.value=payload.text;box.readOnly=true;box.style.cssText='width:100%;min-height:160px';const panel=make('dialog',undefined,'hd-shop-copy-dialog');panel.hdCanCloseOnHome=()=>true;panel.append(make('h2','Kopier handleliste'),box,button('Lukk',()=>panel.close()));panel.onclose=()=>panel.remove();document.body.append(panel);panel.showModal();box.focus();box.select()
 }
 function open(id){
  if(busy||!window.__helgesenDataReady)return;
