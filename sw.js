@@ -1,4 +1,4 @@
-const CACHE='helgesen-drift-production-v04-release7';
+const CACHE='helgesen-drift-production-v04-release8';
 const REMINDER_CACHE='helgesen-drift-calendar-reminders-v1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./extra.js','./improvements.js','./sync.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));

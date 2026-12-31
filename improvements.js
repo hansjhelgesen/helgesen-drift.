@@ -4,8 +4,33 @@ const q=id=>document.getElementById(id),safe=escapeHtml;
 function select(el,items,placeholder,value=''){el.innerHTML='<option value="">'+safe(placeholder)+'</option>'+items.map(x=>'<option value="'+safe(x.name)+'">'+safe(x.name)+'</option>').join('');el.value=value;}
 function refreshProjects(el,client,value=''){select(el,state.projects.filter(p=>!p.client||p.client===client),'Ingen prosjekt',value)}
 const defs={entries:[['date','Dato','date'],['client','Kunde','client'],['place','Arbeidssted','text'],['project','Prosjekt','text'],['product','Produkt','product'],['startTime','Fra kl.','time'],['endTime','Til kl.','time'],['endDate','Sluttdato (valgfritt ved samme dag)','date'],['pauseMinutes','Pause (minutter)','number'],['hours','Timer','number'],['note','Beskrivelse','textarea']],clients:[['name','Kundenavn','text'],['number','Kundenummer','text']],projects:[['name','Prosjektnavn','text'],['client','Kunde (valgfritt)','client'],['description','Beskrivelse','textarea']],products:[['name','Produktnavn','text'],['number','Varenummer','text'],['price','Pris eks. mva.','number'],['unit','Enhet','unit'],['vat','MVA (%)','vat']],trips:[['date','Dato','date'],['from','Fra','text'],['to','Til','text'],['km','Kilometer','number'],['purpose','Formål','text']]};
-let editType=null,editId=null;
-function openEditor(type,id){const x=state[type].find(a=>a.id===id);if(!x)return;editType=type;editId=id;q('editTitle').textContent='Rediger '+({entries:'timer',clients:'kunde',projects:'prosjekt',products:'produkt',trips:'kjøretur'}[type]);q('editFields').replaceChildren();for(const [key,label,kind] of defs[type]){const wrap=document.createElement('label');wrap.textContent=label;let el;if(kind==='textarea')el=document.createElement('textarea');else if(['client','product','vat','unit'].includes(kind)){el=document.createElement('select');if(kind==='unit')el.innerHTML=units.map(u=>'<option>'+u+'</option>').join('');else if(kind==='vat')el.innerHTML=[25,15,12,0].map(n=>'<option>'+n+'</option>').join('');else select(el,kind==='client'?state.clients:state.products,'Ingen / ikke valgt');}else{el=document.createElement('input');el.type=kind;if(kind==='time')el.step='1'; if(kind==='number'){el.step='any';el.min='0';}}el.name=key;el.value=x[key]??(key==='unit'?'time':'');wrap.append(el);q('editFields').append(wrap)}if(type==='entries')wireEntryTimes(q('editDialogForm'));q('editDialog').showModal()}
+let editType=null,editId=null,editOriginal=null,editSaving=false;
+const entryFingerprint=x=>JSON.stringify([...defs.entries.map(([key])=>x[key]??''),x.roundedClock??null,x.roundingMode??null]);
+function openEditor(type,id){
+ const x=state[type].find(a=>a.id===id);if(!x||editSaving)return;
+ editType=type;editId=id;editOriginal=type==='entries'?{...x}:null;
+ q('editTitle').textContent='Rediger '+({entries:'timer',clients:'kunde',projects:'prosjekt',products:'produkt',trips:'kjøretur'}[type]);q('editFields').replaceChildren();
+ for(const [key,label,kind] of defs[type]){
+  const wrap=document.createElement('label');wrap.textContent=label;let el;
+  if(kind==='textarea')el=document.createElement('textarea');
+  else if(['client','product','vat','unit'].includes(kind)){
+   el=document.createElement('select');
+   if(kind==='unit')el.innerHTML=units.map(u=>'<option>'+u+'</option>').join('');
+   else if(kind==='vat')el.innerHTML=[25,15,12,0].map(n=>'<option>'+n+'</option>').join('');
+   else select(el,kind==='client'?state.clients:state.products,'Ingen / ikke valgt');
+   const saved=String(x[key]??(key==='unit'?'time':''));
+   if(saved&&!Array.from(el.options).some(o=>o.value===saved)){
+    const option=document.createElement('option');option.value=saved;option.textContent=saved;el.append(option);
+   }
+  }else{
+   el=document.createElement('input');el.type=kind;if(kind==='time')el.step='1';
+   if(kind==='number'){el.step='any';el.min='0';}
+  }
+  el.name=key;el.value=x[key]??(key==='unit'?'time':'');wrap.append(el);q('editFields').append(wrap);
+ }
+ if(type==='entries')wireEntryTimes(q('editDialogForm'),editOriginal);
+ q('editDialog').showModal();
+}
 function addEditButtons(){for(const [type,container] of [['entries','entryList'],['clients','clientList'],['projects','projectList'],['products','productList'],['trips','tripList']]){const root=q(container);const rows=[...root.querySelectorAll('.item')];rows.forEach((row,i)=>{if(row.querySelector('[data-edit-item]'))return;const del=row.querySelector('[data-delete],[data-extra-delete]');const id=del?.dataset.id;if(!id)return;const btn=document.createElement('button');btn.type='button';btn.className='edit';btn.textContent='Rediger';btn.dataset.editItem=type;btn.dataset.id=id;row.insertBefore(btn,del||null);const old=row.querySelector('[data-edit-project]');if(old)old.remove()})}}
 function decorate(){addEditButtons();const pc=q('projectClient');if(pc){const v=pc.value;select(pc,state.clients,'Ingen kunde (kan velges senere)',v)}const client=state.active?.client||q('clockClient').value;refreshProjects(q('clockProject'),client,q('clockProject').value);refreshProjects(q('manualProject'),q('manualClient').value,q('manualProject').value);if(state.active){q('clockProject').disabled=false;q('clockProduct').disabled=false;q('clockHint').textContent='Bytt kunde lagrer tiden på forrige kunde. Velg prosjekt og produkt for ny kunde i byttevinduet.'}}
 function customerPicker(items,selected,onPick){
@@ -23,8 +48,27 @@ const start=()=>{if(!window.__helgesenDataReady){setTimeout(start,150);return}fo
 q('clockPickButton').onclick=()=>customerPicker(state.clients,q('clockClient').value,chooseClock);
 q('switchPickButton').onclick=()=>customerPicker(state.clients.filter(c=>c.name!==state.active?.client),q('switchSelect').value,name=>{q('switchSelect').value=name;q('switchSelect').dispatchEvent(new Event('change'));q('switchPickButton').textContent=name});
 const previous=render;render=function(){previous();decorate();decorateCustomers()};decorate();decorateCustomers();
-q('editCancel').onclick=()=>q('editDialog').close();
-q('editDialogForm').onsubmit=async e=>{e.preventDefault();const x=state[editType].find(a=>a.id===editId);if(!x)return;const form=new FormData(e.currentTarget);const data=Object.fromEntries(form);if(!String(data.name??'x').trim())return alert('Navn kan ikke være tomt.');if(editType==='entries'){const changed=['date','startTime','endTime','endDate','pauseMinutes'].some(k=>String(data[k]??'')!==String(x[k]??''));if(changed||(!data.startTime&&!data.endTime&&Number(data.hours)!==Number(x.hours))){data.hours=calculateEntryHours(data);x.roundedClock=!!(data.startTime&&data.endTime);x.roundingMode=roundingMode()}else data.hours=x.hours;if((data.startTime||data.endTime)&&(!data.startTime||!data.endTime))return alert('Oppgi begge klokkeslett.')}if(editType==='entries'&&!(Number(data.hours)>0&&Number(data.hours)<=24))return alert('Timer må være større enn 0.');if(editType==='trips'&&(!Number.isFinite(Number(data.km))||Number(data.km)<0))return alert('Kilometer kan ikke være negativt.');if(editType==='products'&&(!Number.isFinite(Number(data.price))||Number(data.price)<0))return alert('Prisen må være 0 eller høyere.');const oldName=x.name, oldClient=x.client;
+q('editCancel').onclick=()=>{if(!editSaving)q('editDialog').close()};
+q('editDialog').addEventListener('cancel',e=>{if(editSaving)e.preventDefault()});
+q('editDialogForm').onsubmit=async e=>{
+ e.preventDefault();if(editSaving)return;
+ const x=state[editType].find(a=>a.id===editId);if(!x)return alert('Registreringen finnes ikke lenger.');
+ const form=e.currentTarget,data=Object.fromEntries(new FormData(form));if(!String(data.name??'x').trim())return alert('Navn kan ikke være tomt.');
+ if(editType==='entries'){
+  if(!editOriginal||entryFingerprint(x)!==entryFingerprint(editOriginal))return alert('Timene er endret på en annen enhet. Lukk redigeringen og åpne registreringen på nytt.');
+  let times;try{times=form._hdEntryTimes.resolve()}catch(err){return alert(err.message)}
+  const next={...x};for(const [k,v] of Object.entries(data))if(!['hours','endTime','endDate','pauseMinutes'].includes(k))next[k]=String(v).trim();
+  next.hours=times.hours;next.endTime=times.endTime;next.endDate=times.endDate;next.pauseMinutes=times.pauseMinutes;
+  if(times.roundedClock!==undefined)next.roundedClock=times.roundedClock;if(times.roundingMode!==undefined)next.roundingMode=times.roundingMode;
+  // Mutate only after validation. Keep attachments, export status, and record ID.
+  editSaving=true;const buttons=[...form.querySelectorAll('button')];for(const b of buttons)b.disabled=true;
+  Object.assign(x,next);
+  try{await save();q('editDialog').close();render()}
+  catch(err){editOriginal={...x};alert('Lagringen kunne ikke bekreftes. Prøv Lagre endringer igjen før du lukker redigeringen.')}
+  finally{editSaving=false;for(const b of buttons)b.disabled=false}
+  return;
+ }
+ if(editType==='trips'&&(!Number.isFinite(Number(data.km))||Number(data.km)<0))return alert('Kilometer kan ikke være negativt.');if(editType==='products'&&(!Number.isFinite(Number(data.price))||Number(data.price)<0))return alert('Prisen må være 0 eller høyere.');const oldName=x.name, oldClient=x.client;
 if(editType==='products'&&state.products.some(p=>p.id!==x.id&&p.name.toLowerCase()===data.name.trim().toLowerCase()))return alert('Produktnavnet finnes allerede.');
 if(editType==='clients'){
  const newName=data.name.trim();
