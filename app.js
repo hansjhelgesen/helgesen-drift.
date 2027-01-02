@@ -134,8 +134,12 @@ function makeDrivewayEntry(customer, date, products, id){
  return {id,date,client:customer,place:'',project:'',product:'',note:'',hours:0,quickUnitProduct:true,materials:[{name:p.name,number:p.number||'',unit:'stk.',quantity:1,price,vat}]};
 }
 (function(){
- const b=$('#drivewayQuickSave'),status=$('#drivewayQuickStatus');let busy=false,pending=null;
- const show=(message,ok=false)=>{status.textContent=message;status.hidden=false;status.style.color=ok?'#176638':'#8a3100'};
+ const b=$('#drivewayQuickSave'),status=$('#drivewayQuickStatus');let busy=false,pending=null,lastSavedId=null,statusTimer=null;
+ const clearStatus=()=>{clearTimeout(statusTimer);statusTimer=null;lastSavedId=null;status.hidden=true;status.textContent=''};
+ const show=(message,ok=false,savedId=null)=>{clearStatus();status.textContent=message;status.hidden=false;status.style.color=ok?'#176638':'#8a3100';if(ok){lastSavedId=savedId;statusTimer=setTimeout(clearStatus,3000)}};
+ new MutationObserver(()=>{if(lastSavedId&&!state.entries.some(e=>e.id===lastSavedId))clearStatus()}).observe($('#entryList'),{childList:true,subtree:true});
+ $('#clockClient').addEventListener('change',()=>{if(lastSavedId)clearStatus()});
+ $('#resetClock').addEventListener('click',()=>{if(lastSavedId)clearStatus()});
  b.addEventListener('click',async()=>{
   if(busy)return;
   if(!window.__helgesenDataReady)return show('Vent til registreringene er lastet.');
@@ -151,7 +155,7 @@ function makeDrivewayEntry(customer, date, products, id){
    await save();pending=null;
   }catch(err){show('Lagringen er ikke bekreftet. Trykk på knappen igjen for å prøve på nytt.');busy=false;b.disabled=false;return}
   try{render();if($('#clockClient').value===customer){$('#clockClient').value='';$('#clockClient').dispatchEvent(new Event('change'));const picker=$('#clockPickButton');if(picker)picker.textContent='Velg kunde'}}catch(err){console.error('Visning etter lagring:',err)}
-  show('✓ Lagret: '+customer+' · 1 stk. · '+money(entryTotal(entry)),true);
+  show('✓ Lagret: '+customer+' · 1 stk. · '+money(entryTotal(entry)),true,entry.id);
   setTimeout(()=>{busy=false;b.disabled=false},750);
  });
 })();
