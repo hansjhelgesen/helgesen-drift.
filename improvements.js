@@ -5,12 +5,13 @@ function select(el,items,placeholder,value=''){el.innerHTML='<option value="">'+
 function refreshProjects(el,client,value=''){select(el,state.projects.filter(p=>!p.client||p.client===client),'Ingen prosjekt',value)}
 const defs={entries:[['date','Dato','date'],['client','Kunde','client'],['place','Arbeidssted','text'],['project','Prosjekt','text'],['product','Produkt','product'],['startTime','Fra kl.','time'],['endTime','Til kl.','time'],['endDate','Sluttdato (valgfritt ved samme dag)','date'],['pauseMinutes','Pause (minutter)','number'],['hours','Timer','number'],['note','Beskrivelse','textarea']],clients:[['name','Kundenavn','text'],['number','Kundenummer','text']],projects:[['name','Prosjektnavn','text'],['client','Kunde (valgfritt)','client'],['description','Beskrivelse','textarea']],products:[['name','Produktnavn','text'],['number','Varenummer','text'],['price','Pris eks. mva.','number'],['unit','Enhet','unit'],['vat','MVA (%)','vat']],trips:[['date','Dato','date'],['from','Fra','text'],['to','Til','text'],['km','Kilometer','number'],['purpose','Formål','text']]};
 let editType=null,editId=null,editOriginal=null,editSaving=false;
-const entryFingerprint=x=>JSON.stringify([...defs.entries.map(([key])=>x[key]??''),x.roundedClock??null,x.roundingMode??null]);
+const entryFingerprint=x=>JSON.stringify([...defs.entries.map(([key])=>x[key]??''),x.roundedClock??null,x.roundingMode??null,x.quickUnitProduct??null]);
 function openEditor(type,id){
  const x=state[type].find(a=>a.id===id);if(!x||editSaving)return;
  editType=type;editId=id;editOriginal=type==='entries'?{...x}:null;
  q('editTitle').textContent='Rediger '+({entries:'timer',clients:'kunde',projects:'prosjekt',products:'produkt',trips:'kjøretur'}[type]);q('editFields').replaceChildren();
  for(const [key,label,kind] of defs[type]){
+  if(type==='entries'&&isQuickUnit(x)&&!['date','client','project','note'].includes(key))continue;
   const wrap=document.createElement('label');wrap.textContent=label;let el;
   if(kind==='textarea')el=document.createElement('textarea');
   else if(['client','product','vat','unit'].includes(kind)){
@@ -28,7 +29,7 @@ function openEditor(type,id){
   }
   el.name=key;el.value=x[key]??(key==='unit'?'time':'');wrap.append(el);q('editFields').append(wrap);
  }
- if(type==='entries')wireEntryTimes(q('editDialogForm'),editOriginal);
+ if(type==='entries'&&!isQuickUnit(x))wireEntryTimes(q('editDialogForm'),editOriginal);
  q('editDialog').showModal();
 }
 function addEditButtons(){for(const [type,container] of [['entries','entryList'],['clients','clientList'],['projects','projectList'],['products','productList'],['trips','tripList']]){const root=q(container);const rows=[...root.querySelectorAll('.item')];rows.forEach((row,i)=>{if(row.querySelector('[data-edit-item]'))return;const del=row.querySelector('[data-delete],[data-extra-delete]');const id=del?.dataset.id;if(!id)return;const btn=document.createElement('button');btn.type='button';btn.className='edit';btn.textContent='Rediger';btn.dataset.editItem=type;btn.dataset.id=id;row.insertBefore(btn,del||null);const old=row.querySelector('[data-edit-project]');if(old)old.remove()})}}
@@ -56,7 +57,7 @@ q('editDialogForm').onsubmit=async e=>{
  const form=e.currentTarget,data=Object.fromEntries(new FormData(form));if(!String(data.name??'x').trim())return alert('Navn kan ikke være tomt.');
  if(editType==='entries'){
   if(!editOriginal||entryFingerprint(x)!==entryFingerprint(editOriginal))return alert('Timene er endret på en annen enhet. Lukk redigeringen og åpne registreringen på nytt.');
-  let times;try{times=form._hdEntryTimes.resolve()}catch(err){return alert(err.message)}
+  let times;try{times=isQuickUnit(x)?{hours:0,endTime:'',endDate:'',pauseMinutes:''}:form._hdEntryTimes.resolve();if(isQuickUnit(x)&&(!data.date||!state.clients.some(c=>c.name===data.client)))throw Error('Velg dato og kunde.')}catch(err){return alert(err.message)}
   const next={...x};for(const [k,v] of Object.entries(data))if(!['hours','endTime','endDate','pauseMinutes'].includes(k))next[k]=String(v).trim();
   next.hours=times.hours;next.endTime=times.endTime;next.endDate=times.endDate;next.pauseMinutes=times.pauseMinutes;
   if(times.roundedClock!==undefined)next.roundedClock=times.roundedClock;if(times.roundingMode!==undefined)next.roundingMode=times.roundingMode;
