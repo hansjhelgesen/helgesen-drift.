@@ -3,7 +3,7 @@
    A separate active clock is intentionally local to each device. */
 (function(){
 'use strict';
-const TYPES=['clients','entries','trips','projects','products'];
+const TYPES=['clients','entries','trips','projects','products','snowGroups'];
 const q=id=>document.getElementById(id);
 const clone=x=>JSON.parse(JSON.stringify(x));
 let auth=null, store=null, unsubscribe=null, running=false, baseline={}, initialized=false, syncBusy=false, connectBusy=false, generation=0;

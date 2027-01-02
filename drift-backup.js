@@ -1,8 +1,8 @@
 /* Helgesen Drift adapter for the shared backup interface. */
 (()=>{
 'use strict';
-const kinds=['clients','entries','trips','projects','products','calendar','delivery_customer','delivery'];
-const names={clients:'Kunder',entries:'Timer',trips:'Kjørebok',projects:'Prosjekter',products:'Produkter',calendar:'Kalender',delivery_customer:'Leveringskunder',delivery:'Vareleveringer'};
+const kinds=['clients','entries','trips','projects','products','snowGroups','calendar','delivery_customer','delivery'];
+const names={clients:'Kunder',entries:'Timer',trips:'Kjørebok',projects:'Prosjekter',products:'Produkter',snowGroups:'Brøytegrupper',calendar:'Kalender',delivery_customer:'Leveringskunder',delivery:'Vareleveringer'};
 const app=()=>window.firebase?.apps?.find(a=>a.name==='helgesen-drift-v04');
 const account=()=>app()?.auth().currentUser?.uid||'';
 const col=uid=>app().firestore().collection('users').doc(uid).collection('records');
@@ -17,19 +17,19 @@ function decode(v){if(!validBlob(v))throw Error('Ugyldig bilde.');const str=atob
 async function workData(x){return {id:x.id,session:x.session,phase:x.phase||'',at:x.at||0,name:x.name||'',blob:await encode(x.blob)}}
 const photoData=async photos=>({photos:await Promise.all((photos||[]).map(encode))});
 const groupWork='Arbeidsbilder',groupDelivery='Leveringsbilder',groupLocal='Lokale innstillinger';
-const valid=r=>{const v=r.data;if(r.group===groupWork)return r.id===v.id&&B().safeId(v.session)&&validBlob(v.blob)&&typeof v.phase==='string'&&Number.isFinite(v.at);if(r.group===groupDelivery)return Array.isArray(v.photos)&&v.photos.length>0&&v.photos.every(validBlob);if(r.group===groupLocal)return r.id==='timeRounding'&&['exact','5','15','up15','min15'].includes(v.mode);return kinds.includes(v.kind)&&names[v.kind]===r.group&&r.id===v.kind+'_'+v.id&&B().safeId(v.id)&&v.value?.id===v.id};
+const valid=r=>{const v=r.data;if(r.group===groupWork)return r.id===v.id&&B().safeId(v.session)&&validBlob(v.blob)&&typeof v.phase==='string'&&Number.isFinite(v.at);if(r.group===groupDelivery)return Array.isArray(v.photos)&&v.photos.length>0&&v.photos.every(validBlob);if(r.group===groupLocal)return r.id==='timeRounding'&&['exact','5','15','up15','min15','min15up5'].includes(v.mode);return kinds.includes(v.kind)&&names[v.kind]===r.group&&r.id===v.kind+'_'+v.id&&B().safeId(v.id)&&v.value?.id===v.id};
 function guardReady(uid){if(!window.__helgesenDataReady||state.syncAccount!==uid||Object.keys(state.syncOutbox||{}).length)throw Error('Vent til synkronisering under Data er ferdig.');if(!window.__hdBackupDelivery)throw Error('Varelevering er ikke klar. Åpne appen på nytt.')}
 async function read(uid){
  guardReady(uid);const snap=await col(uid).get({source:'server'});if(account()!==uid)throw Error('Kontoen er endret.');const records=[];
  for(const s of snap.docs){const x=cloudValue(s);if(x)records.push(rec(x.kind,x.id,x.value))}
  // Refuse a potentially incomplete backup when a newer local change is not in Firebase.
  const cloud=new Map(records.map(r=>[r.id,r.data.value]));
- for(const kind of kinds.slice(0,5))for(const x of state[kind]||[])if(!B().same(x,cloud.get(kind+'_'+x.id)))throw Error('Lokale registreringer venter på synkronisering. Trykk Synkroniser nå under Data.');
+ for(const kind of kinds.slice(0,6))for(const x of state[kind]||[])if(!B().same(x,cloud.get(kind+'_'+x.id)))throw Error('Lokale registreringer venter på synkronisering. Trykk Synkroniser nå under Data.');
  const deliveries=await window.__hdBackupDelivery.read(uid);for(const x of deliveries){if(x.template?x._customerSync!=='clean'||x._customerDeleted:x._deliverySync!=='clean'||x._deliveryDeleted)throw Error('Åpne Varelevering og vent til Leveranser synkronisert.')}
  for(const x of deliveries)if(!x.template&&x.photos?.length&&cloud.has('delivery_'+x.id))records.push(B().record(groupDelivery,x.id,await photoData(x.photos),x.name));
  const sessions=new Set(records.filter(r=>r.data.kind==='entries').map(r=>r.data.value.photoSession).filter(Boolean));
  const photos=await workOp('readonly',s=>s.getAll());for(const x of photos)if(sessions.has(x.session))records.push(B().record(groupWork,x.id,await workData(x),x.name||'Arbeidsbilde'));
- const mode=localStorage.getItem('helgesenTimeRoundingV2');if(['exact','5','15','up15','min15'].includes(mode))records.push(B().record(groupLocal,'timeRounding',{mode},'Tidsavrunding'));
+ const mode=localStorage.getItem('helgesenTimeRoundingV2');if(['exact','5','15','up15','min15','min15up5'].includes(mode))records.push(B().record(groupLocal,'timeRounding',{mode},'Tidsavrunding'));
  guardReady(uid);return records;
 }
 async function restore(uid,selected,latest,guard){
